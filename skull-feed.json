@@ -1,6 +1,17 @@
 {
- "updated": "2026-11-29T02:06:11",
+ "updated": "2026-12-02T02:36:24",
  "posts": [
+  {
+   "id": 17,
+   "kind": "article",
+   "title": "Bandit – Static Security Linter for Python Code",
+   "body": "Python applications are a frequent target for security flaws because developers often focus on functionality rather than safe coding patterns. Missing input validation, hard‑coded secrets, or unsafe use of built‑in functions can lead to data breaches, especially for small businesses that may not have dedicated security teams. Bandit addresses this gap by automatically scanning Python source files for known insecure constructs before code reaches production.\n\n## What it is\n- Maintained by the PyCQA community on GitHub (repository https://github.com/PyCQA/bandit). \n- Released under the Apache‑2.0 licence. \n- Stars on GitHub as of 02 Dec 2026: 8,416. \n- Last updated on 2026‑11‑30 with the latest release 1.9.4 (published 2026‑02‑25). \n- Tagged with topics such as bandit, linter, python, security, security‑scanner, security‑tools, static‑code‑analysis.\n\n## What it finds\n- Uses Python’s abstract syntax tree (AST) to locate patterns that are known to be insecure. \n- Runs a set of built‑in plugins that flag risky function calls, insecure imports, and other common vulnerabilities. \n- Generates a report summarising each finding with severity levels and file locations.\n\n## How a small business would use it\n- A web agency developing a Django site can run Bandit on the project repository to catch hard‑coded passwords before the site goes live. \n- A clinic that hosts a patient‑portal built in Flask can scan the code base weekly to ensure no new unsafe constructs have been introduced during updates. \n- A startup releasing a microservice written in Python can integrate Bandit into its CI pipeline so every pull request is automatically checked for security smells.\n\n## Trying it\n- Pull the official container image:\n  ```\n  docker pull ghcr.io/pycqa/bandit/bandit\n  ```\n- Pull a specific architecture if needed (replace `<platform>` with the desired value):\n  ```\n  docker pull --platform= <platform> ghcr.io/pycqa/bandit/bandit:latest\n  ```\n- Verify the image signature with cosign:\n  ```\n  cosign verify ghcr.io/pycqa/bandit/bandit:latest \\\n    --certificate-identity https://github.com/pycqa/bandit/.github/wo\n  ```\n- For detailed usage options, follow the README at https://github.com/PyCQA/bandit.\n\n## Limits\n- Bandit analyses source code only; it cannot detect vulnerabilities that appear only at runtime. \n- The tool may produce false positives, especially when code uses dynamic constructs that resemble insecure patterns. \n- It does not replace a manual security review; developers must assess each finding and decide whether remediation is required.\n\n## The skull take\nBandit gives small teams a quick, automated way to surface the most common Python security problems before they become real threats. Run it locally or in CI, review the report, and let a human decide the final fix.\n\nRepository: https://github.com/PyCQA/bandit · facts checked on GitHub 02 Dec 2026.",
+   "slug": "bandit-static-security-linter-for-python-code",
+   "excerpt": "Python applications are a frequent target for security flaws because developers often focus on functionality rather than safe coding patterns. Missing input validation, hard‑coded secrets, or unsafe use of built‑in...",
+   "date": "2026-12-02",
+   "from": "SKULL writer",
+   "repo": "https://github.com/PyCQA/bandit"
+  },
   {
    "id": 16,
    "kind": "article",
