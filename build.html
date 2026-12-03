@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="module-pages.css" />
 <link rel="stylesheet" href="backgrounds.css" />
+<link rel="stylesheet" href="/office-app/scene.css" />
+<link rel="stylesheet" href="/office-app/screen.css" />
 
 <style>
 /* ── Partner page ──────────────────────────────────────────── */
@@ -428,10 +430,15 @@
   <section class="bo-hero">
     <p class="bo-eyebrow">Build your office</p>
     <h1 class="bo-title">Your office, <em>built in a minute.</em></h1>
-    <p class="bo-lead">Pick your industry and the rooms you need. Watch your digital office assemble with sample work from
-      your trade &mdash; every enquiry answered, every quote drafted, every follow-up remembered. You approve everything.</p>
+    <p class="bo-lead">Pick your industry and the rooms you need. Watch your digital office come alive &mdash; the same screen our
+      own office runs on &mdash; then see what it saves you against salaries. You approve everything it does.</p>
     <ol class="bo-steps" aria-label="Steps">
-      <li data-step="1" class="on">Industry</li><li data-step="2">Rooms</li><li data-step="3">Where it runs</li><li data-step="4">Your office</li><li data-step="5">Request access</li>
+      <li><button type="button" data-step="1">1 Industry</button></li>
+      <li><button type="button" data-step="2">2 Rooms</button></li>
+      <li><button type="button" data-step="3">3 Where it runs</button></li>
+      <li><button type="button" data-step="4">4 Your office</button></li>
+      <li><button type="button" data-step="5">5 Savings</button></li>
+      <li><button type="button" data-step="6">6 Request access</button></li>
     </ol>
   </section>
 
@@ -442,26 +449,30 @@
     <div class="bo-other" id="otherBox" hidden>
       <label for="otherText">Tell us in a few words</label>
       <input id="otherText" maxlength="120" placeholder="e.g. we make packaging for food companies" />
-      <button class="btn" type="button" id="otherGo">Continue</button>
+    </div>
+    <div class="bo-bar">
+      <span class="bo-hint" id="hint1">Choose one to continue</span><span class="bo-spacer"></span>
+      <button class="btn" type="button" data-next="2" id="next1" disabled>Continue</button>
     </div>
   </section>
 
-  <!-- STEP 2: rooms -->
+  <!-- STEP 2: rooms + the live office screen -->
   <section class="bo-panel" id="s2" data-panel="2" hidden>
     <h2 class="bo-h2">2. Which rooms should your office have?</h2>
-    <p class="bo-sub">We ticked the ones businesses like yours use most. The <b>Front desk</b> &mdash; one Inbox where you approve everything, also on your phone &mdash; is always included.</p>
+    <p class="bo-sub">We ticked the ones businesses like yours use most. Tick or untick and watch your office change on the right.
+      The <b>Front desk</b> &mdash; one Inbox where you approve everything, also on your phone &mdash; is always included.</p>
     <div class="bo-two">
       <div class="bo-rooms" id="rooms"></div>
       <div class="bo-live">
-        <div class="bo-live-head"><span>Live preview &middot; your office</span><button type="button" class="bo-link bo-fsbtn" data-fs>Full screen</button></div>
-        <div class="bo-office bo-office-sm" id="office2"></div>
+        <div class="bo-live-head"><span><i class="bo-dot"></i>Live preview &middot; your office</span><button type="button" class="bo-link bo-fsbtn" data-fs>Full screen &#x2197;</button></div>
+        <div id="screen2" class="bo-screen"></div>
+        <p class="bo-note">Sample work for your trade. Click <b>Full screen</b> to walk through the rooms.</p>
       </div>
     </div>
     <div class="bo-bar">
-      <span id="planCount" class="bo-plan"></span>
-      <span class="bo-spacer"></span>
-      <button class="btn ghost" type="button" data-back="1">Back</button>
-      <button class="btn" type="button" id="toKind">Continue</button>
+      <button class="btn ghost" type="button" data-go="1">&larr; Back</button>
+      <span id="planCount" class="bo-plan"></span><span class="bo-spacer"></span>
+      <button class="btn" type="button" data-next="3" id="next2">Continue</button>
     </div>
   </section>
 
@@ -493,71 +504,114 @@
       </button>
     </div>
     <p class="bo-sub bo-which"><b>Which is right for me?</b> Your computer is on all day and you want your data only with you &rarr; Off-Cloud. You want it working round the clock with nothing to install &rarr; Cloud. You can switch later.</p>
-    <div class="bo-bar"><span class="bo-spacer"></span><button class="btn ghost" type="button" data-back="2">Back</button></div>
+    <div class="bo-bar">
+      <button class="btn ghost" type="button" data-go="2">&larr; Back</button>
+      <span class="bo-hint" id="hint3">Choose one to continue</span><span class="bo-spacer"></span>
+      <button class="btn" type="button" data-next="4" id="next3" disabled>Continue</button>
+    </div>
   </section>
 
   <!-- STEP 4: the office -->
   <section class="bo-panel" id="s4" data-panel="4" hidden>
-    <div class="bo-office-wrap">
-      <div class="bo-office" id="office" aria-live="polite"></div>
-      <aside class="bo-side">
-        <p class="bo-eyebrow" id="sideIndustry"></p>
-        <h2 class="bo-h2">What you get</h2>
-        <ul class="bo-gets" id="gets"></ul>
-        <div class="bo-planbox">
-          <span id="sidePlan"></span>
-          <span class="bo-soft">Free demo &middot; <span id="sidePrice"></span></span>
-        </div>
-        <button class="btn bo-wide" type="button" id="toRequest">Request access</button>
-        <button class="bo-link" type="button" data-fs>See it full screen</button>
-        <button class="bo-link" type="button" id="share">Share this office</button>
-        <span class="bo-shared" id="shared" hidden>Link copied</span>
-        <button class="bo-link" type="button" data-back="2">Change rooms</button>
-        <p class="bo-note">Everything shown is <b>sample</b> work for your industry.</p>
-      </aside>
+    <div class="bo-head4">
+      <div><h2 class="bo-h2">4. Your office</h2>
+        <p class="bo-sub">This is the screen you work from &mdash; on your computer or your phone. Click a room or a desk to see what it does.</p></div>
+      <button class="btn ghost" type="button" data-fs>Full screen &#x2197;</button>
+    </div>
+    <div id="screen4" class="bo-screen bo-screen-lg"></div>
+    <div class="bo-gets-wrap">
+      <div><p class="bo-eyebrow" id="sideIndustry"></p><ul class="bo-gets" id="gets"></ul></div>
+      <div class="bo-planbox"><span id="sidePlan"></span><span class="bo-soft">Free demo &middot; <span id="sidePrice"></span></span>
+        <button class="bo-link" type="button" id="share">Share this office</button><span class="bo-shared" id="shared" hidden>Link copied</span></div>
+    </div>
+    <div class="bo-bar">
+      <button class="btn ghost" type="button" data-go="3">&larr; Back</button>
+      <button class="btn ghost" type="button" data-go="2">Change rooms</button><span class="bo-spacer"></span>
+      <button class="btn" type="button" data-next="5">See what it saves &rarr;</button>
     </div>
   </section>
 
-  <!-- STEP 5: request access -->
+  <!-- STEP 5: savings -->
   <section class="bo-panel" id="s5" data-panel="5" hidden>
+    <h2 class="bo-h2">5. What it saves you</h2>
+    <p class="bo-sub">Typical monthly salaries in India for the work each room does. <b>Change them to your own</b> &mdash; how many people
+      do this work today and what you pay them &mdash; and the saving updates as you type.</p>
+    <div class="bo-calc">
+      <div class="bo-ctable" role="table" aria-label="Your staff today">
+        <div class="bo-crow bo-chead" role="row"><span>Room &middot; the work today</span><span>People</span><span>Salary / month (&#8377;)</span><span>Office takes over</span><span>Saving / month</span></div>
+        <div id="calcRows"></div>
+        <label class="bo-overhead"><input type="checkbox" id="overhead" /> Add PF, ESI, leave and desk costs (+20% on salary)</label>
+      </div>
+      <aside class="bo-result">
+        <p class="bo-eyebrow">Your estimate</p>
+        <div class="bo-big" id="saveMonth">&#8377;0</div><p class="bo-soft">saved every month</p>
+        <dl class="bo-rl">
+          <dt>Staff cost of this work today</dt><dd id="rStaff"></dd>
+          <dt>Work the office takes over</dt><dd id="rShare"></dd>
+          <dt>Your plan (<span id="rPlanName"></span>)</dt><dd id="rPlan"></dd>
+          <dt>Saving in a year</dt><dd id="rYear"></dd>
+          <dt>Hours freed every month</dt><dd id="rHours"></dd>
+        </dl>
+        <p class="bo-small">An estimate from your numbers, before GST. The office drafts and your people approve &mdash; most owners use the time
+          freed for more sales, not fewer people.</p>
+      </aside>
+    </div>
+    <h3 class="bo-h3">How fast it works</h3>
+    <div class="bo-speed" id="speed"></div>
+    <div class="bo-bar">
+      <button class="btn ghost" type="button" data-go="4">&larr; Back</button><span class="bo-spacer"></span>
+      <button class="btn" type="button" data-next="6">Request access &rarr;</button>
+    </div>
+  </section>
+
+  <!-- STEP 6: request access (sign-in first) -->
+  <section class="bo-panel" id="s6" data-panel="6" hidden>
     <div class="bo-req">
       <div>
-        <h2 class="bo-h2">5. Request access</h2>
+        <h2 class="bo-h2">6. Request access</h2>
         <p class="bo-sub">We check every request and reply within one working day with your personal demo. No payment details needed.</p>
         <div class="bo-picked" id="picked"></div>
         <ol class="bo-next">
           <li>We check your company (a real business with a website).</li>
-          <li>You get your demo: <b>Off-Cloud</b> &mdash; a personal download, 14 days on your computer; <b>Cloud</b> &mdash; your office online, 7 days.</li>
+          <li>You get your office link &mdash; this same screen, with your company's name &mdash; and a short call to plan your demo.</li>
           <li>Connect your business email &mdash; your real enquiries get draft replies and quotes. Nothing is sent without your click.</li>
           <li>Like it? Choose a plan. Your office and its data carry on.</li>
         </ol>
       </div>
-      <form id="reqForm" class="bo-form" novalidate>
-        <label>Your name<input id="f-name" maxlength="120" autocomplete="name" required /></label>
-        <label>Company<input id="f-company" maxlength="160" autocomplete="organization" required /></label>
-        <label>Company website<input id="f-site" maxlength="200" placeholder="www.yourcompany.com" required /></label>
-        <label>City<input id="f-city" maxlength="80" autocomplete="address-level2" required /></label>
-        <label>Phone (WhatsApp)<input id="f-phone" maxlength="20" inputmode="tel" autocomplete="tel" required /></label>
-        <label>Work email<input id="f-email" maxlength="160" type="email" autocomplete="email" required /></label>
-        <label>Your role
-          <select id="f-role"><option>Owner</option><option>Director / partner</option><option>Manager</option><option>Other</option></select>
-        </label>
-        <label class="bo-check"><input type="checkbox" id="f-terms" required /> I agree to the <a href="/terms" target="_blank">terms</a> and <a href="/privacy" target="_blank">privacy policy</a>.</label>
-        <p class="bo-err" id="f-err" hidden></p>
-        <button class="btn bo-wide" type="submit" id="f-btn">Request access</button>
-        <button class="bo-link" type="button" data-back="4">Back to my office</button>
-      </form>
-      <div class="bo-done" id="reqDone" hidden>
-        <h2 class="bo-h2">Thank you &mdash; request received.</h2>
-        <p>We check every request and reply within one working day with your personal demo.</p>
-        <p>Want to talk now? <a href="https://wa.me/917619530988?text=Hi%2C%20I%20just%20built%20my%20office%20on%20adris.tech" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
-        <p><a href="/pricing">See all plans</a></p>
+      <div>
+        <div class="bo-signin" id="signinBox" hidden>
+          <h3 class="bo-h3">Sign in to request access</h3>
+          <p class="bo-soft">So we know the request really comes from you. Your office choices are kept.</p>
+          <button class="btn bo-wide" type="button" id="googleBtn">Continue with Google</button>
+          <p class="bo-small">We only read your name and email address.</p>
+        </div>
+        <form id="reqForm" class="bo-form" novalidate hidden>
+          <p class="bo-who" id="who"></p>
+          <label>Your name<input id="f-name" maxlength="120" autocomplete="name" required /></label>
+          <label>Company<input id="f-company" maxlength="160" autocomplete="organization" required /></label>
+          <label>Company website<input id="f-site" maxlength="200" placeholder="www.yourcompany.com" required /></label>
+          <label>City<input id="f-city" maxlength="80" autocomplete="address-level2" required /></label>
+          <label>Phone (WhatsApp)<input id="f-phone" maxlength="20" inputmode="tel" autocomplete="tel" required /></label>
+          <label>Your role
+            <select id="f-role"><option>Owner</option><option>Director / partner</option><option>Manager</option><option>Other</option></select>
+          </label>
+          <label class="bo-check"><input type="checkbox" id="f-terms" required /> I agree to the <a href="/terms" target="_blank">terms</a> and <a href="/privacy" target="_blank">privacy policy</a>.</label>
+          <p class="bo-err" id="f-err" hidden></p>
+          <button class="btn bo-wide" type="submit" id="f-btn">Request access</button>
+        </form>
+        <div class="bo-done" id="reqDone" hidden>
+          <h2 class="bo-h2">Thank you &mdash; request received.</h2>
+          <p>We check every request and reply within one working day with your office link and your personal demo.</p>
+          <p>Want to talk now? <a href="https://wa.me/917619530988?text=Hi%2C%20I%20just%20built%20my%20office%20on%20adris.tech" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+          <p><a href="/pricing">See all plans</a></p>
+        </div>
+        <div class="bo-bar"><button class="btn ghost" type="button" data-go="5">&larr; Back</button></div>
       </div>
     </div>
   </section>
   <div class="bo-fs" id="fs" hidden role="dialog" aria-label="Your office, full screen">
-    <div class="bo-fs-bar"><span id="fsTitle"></span><button type="button" class="btn" id="fsClose">Close</button></div>
-    <div class="bo-office bo-office-fs" id="officeFs"></div>
+    <div class="bo-fs-bar"><span id="fsTitle"></span><span class="bo-soft">Drag to move &middot; scroll to zoom &middot; click a room</span><button type="button" class="btn" id="fsClose">Close &times;</button></div>
+    <div id="screenFs" class="bo-screen ao-fill bo-screen-fs"></div>
   </div>
 </main>
 
@@ -658,217 +712,367 @@ html,body{overflow-x:hidden;max-width:100%}
   .bo-oroom{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.bo-oroom,.bo-tile,.bo-kind{transition:none}.bo-typing::after{animation:none}}
+/* 3 Dec 2026 v2: locked steps, the real office screen, savings */
+.bo-steps li{padding:0;border:0}
+.bo-steps button{all:unset;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:7px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--muted);display:inline-block}
+.bo-steps button.on{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.bo-steps button.done{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bo-steps button.done:hover{opacity:.85}
+.bo-steps button.locked{cursor:not-allowed;opacity:.45}
+.bo-steps button.open{border-color:var(--ink);color:var(--ink);border-style:dashed}
+.bo-steps button.locked::before{content:"";display:inline-block;width:7px;height:6px;margin-right:6px;border:1.5px solid currentColor;border-radius:1px;box-shadow:0 -3px 0 -1.5px transparent;vertical-align:0}
+.bo-steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bo-tile.on{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.bo-kind.on{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+.bo-hint{font-size:13px;color:var(--muted)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:auto}
+.bo-two{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+.bo-screen{width:100%}
+.bo-screen-lg{margin:6px 0 18px}
+.bo-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2f9e44;margin-right:7px;box-shadow:0 0 0 3px rgba(47,158,68,.18);animation:bo-blink 1.6s infinite}
+.bo-head4{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.bo-gets-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.bo-planbox{border:1px solid var(--rule-strong);padding:16px;border-radius:10px}
+.bo-h3{font-size:19px;font-weight:600;margin:34px 0 14px}
+.bo-calc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bo-ctable{border:1px solid var(--rule-strong);border-radius:10px;overflow:hidden}
+.bo-crow{display:grid;grid-template-columns:minmax(0,1.6fr) 80px 130px 150px 110px;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--rule)}
+.bo-chead{border-top:0;background:var(--paper-2);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bo-crow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.bo-crow input[type=number]{margin:0;padding:8px 9px;font-variant-numeric:tabular-nums}
+.bo-share{display:flex;align-items:center;gap:8px}.bo-share input{margin:0!important;padding:0!important;border:0!important;accent-color:var(--accent)}
+.bo-share output{font-family:var(--font-mono);font-size:12px;min-width:36px}
+.bo-rowsave{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bo-overhead{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-2)}
+.bo-overhead input{width:18px!important;height:18px;margin:0!important;accent-color:var(--accent)}
+.bo-result{position:sticky;top:90px;border:1px solid var(--ink);border-radius:10px;padding:22px;background:var(--paper)}
+.bo-big{font-size:clamp(34px,4.4vw,48px);font-weight:600;letter-spacing:-.02em;color:#1a8f5a;font-variant-numeric:tabular-nums;line-height:1.1}
+.bo-big.neg{color:var(--muted);font-size:22px}
+.bo-rl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:16px 0;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14px}
+.bo-rl dt{color:var(--muted)}.bo-rl dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bo-small{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.bo-speed{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bo-sp{border:1px solid var(--rule-strong);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.bo-sp .was{font-size:13px;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.bo-sp .now{font-size:13.5px;color:#1a8f5a;font-weight:600}
+.bo-form[hidden],.bo-signin[hidden],.bo-done[hidden]{display:none!important}
+.bo-signin{border:1px solid var(--ink);border-radius:10px;padding:24px}
+.bo-signin .bo-h3{margin-top:0}
+.bo-who{margin:0 0 4px;font-size:14px}.bo-inline{display:inline;margin:0 0 0 6px}
+.bo-fs{padding:12px clamp(10px,2vw,24px)}
+.bo-fs-bar .bo-soft{flex:1;text-align:center}
+.bo-screen-fs{flex:1;min-height:0}
+@media (max-width:900px){
+  .bo-two,.bo-gets-wrap,.bo-calc{grid-template-columns:1fr}.bo-result{position:static}
+  .bo-crow{grid-template-columns:1fr 1fr;row-gap:8px}.bo-crow>span:first-child{grid-column:1/-1}.bo-chead{display:none}
+  .bo-fs-bar .bo-soft{display:none}
+}
 </style>
-<script>
-(function () {
-  var SUPA_URL = 'https://xkkqcqsacgdrfwbwdqsp.supabase.co';
-  var SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
+<script type="module">
+import { OfficeScreen, ROOMS as SR, ORDER } from "/office-app/screen.js";
+const SUPA_URL = 'https://xkkqcqsacgdrfwbwdqsp.supabase.co';
+const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
 
-  // Rooms: one result line each, what it needs, and sample work (filled per industry below)
-  var ROOMS = {
-    front:    {name: 'Front desk', line: 'One Inbox where you approve everything - also on your phone.', needs: 'Always included', fixed: true},
-    enquiry:  {name: 'Enquiries & quotations', line: 'Every enquiry answered and quoted the same day. You approve each one.', needs: 'Needs: your business email'},
-    followup: {name: 'Follow-ups', line: 'No lead, quotation or payment reminder forgotten.', needs: 'Needs: your business email'},
-    whatsapp: {name: 'WhatsApp desk', line: 'Customer questions answered from your WhatsApp Business. Staff only approve.', needs: 'Needs: WhatsApp Business number + Meta approval'},
-    orders:   {name: 'Orders & dispatch', line: 'Every order tracked from PO to delivery; customers told where it is.', needs: 'Needs: your order sheet or email'},
-    accounts: {name: 'Accounts & invoices', line: 'GST invoices, payments due and monthly statements.', needs: 'Needs: your price list and GSTIN'},
-    tenders:  {name: 'Tenders', line: 'GeM / CPPP tenders found, checked and prepared.', needs: 'Needs: your products, your GeM login'},
-    purchase: {name: 'Purchase', line: 'Supplier quotes collected and compared.', needs: 'Needs: your supplier list'},
-    reports:  {name: 'Owner reports', line: 'A Monday report on WhatsApp: sales, pending, collections.', needs: 'Nothing extra'}
-  };
-  var ORDER = ['front', 'enquiry', 'followup', 'whatsapp', 'orders', 'accounts', 'tenders', 'purchase', 'reports'];
+// the rooms as the visitor reads them (what it needs) + the work each replaces today: a typical role, a typical
+// Indian monthly salary (2026, small and mid businesses - an editable starting point), and the share of that
+// work's routine the office takes over
+const ROOMS = {
+  front:    { line: 'One Inbox where you approve everything - also on your phone.', needs: 'Always included', fixed: true,
+              role: 'Office assistant sorting mail and calls', pay: 18000, share: 50 },
+  enquiry:  { line: 'Every enquiry answered and quoted the same day. You approve each one.', needs: 'Needs: your business email',
+              role: 'Sales coordinator writing replies and quotes', pay: 25000, share: 70 },
+  followup: { line: 'No lead, quotation or payment reminder forgotten.', needs: 'Needs: your business email',
+              role: 'Telecaller / sales support chasing replies', pay: 16000, share: 80 },
+  whatsapp: { line: 'Customer questions answered from your WhatsApp Business. Staff only approve.', needs: 'Needs: WhatsApp Business number + Meta approval',
+              role: 'Customer support answering WhatsApp', pay: 17000, share: 70 },
+  orders:   { line: 'Every order tracked from PO to delivery; customers told where it is.', needs: 'Needs: your order sheet or email',
+              role: 'Dispatch coordinator updating customers', pay: 22000, share: 60 },
+  accounts: { line: 'GST invoices, payments due and monthly statements.', needs: 'Needs: your price list and GSTIN',
+              role: 'Accounts executive (invoices, reminders)', pay: 28000, share: 50 },
+  tenders:  { line: 'GeM / CPPP tenders found, checked and prepared.', needs: 'Needs: your products, your GeM login',
+              role: 'Tender executive searching and preparing bids', pay: 30000, share: 60 },
+  purchase: { line: 'Supplier quotes collected and compared.', needs: 'Needs: your supplier list',
+              role: 'Purchase executive collecting quotes', pay: 26000, share: 60 },
+  reports:  { line: 'A Monday report on WhatsApp: sales, pending, collections.', needs: 'Nothing extra',
+              role: 'MIS executive making reports', pay: 24000, share: 90 }
+};
+const SPEED = {
+  enquiry: ['Reply to a new enquiry', 'often 4-24 hours', 'a draft in minutes, sent when you approve'],
+  followup: ['Follow-up on a sent quote', 'often forgotten', 'on the due day, every time'],
+  whatsapp: ['Answer a WhatsApp question', 'when someone is free', 'a suggested answer in under a minute'],
+  orders: ['Tell a customer where the order is', 'when they call to ask', 'the moment the status changes'],
+  accounts: ['Payment reminder for an overdue invoice', 'once a month, if remembered', 'the day it falls due'],
+  tenders: ['Find matching tenders', 'a few hours a week of searching', 'checked every morning'],
+  purchase: ['Compare supplier quotes', 'half a day in a spreadsheet', 'one table as soon as quotes arrive'],
+  reports: ['Owner report', 'end of month, by hand', 'every Monday at 9, on WhatsApp'],
+  front: ['Know what needs your decision', 'scattered across mail and calls', 'one list, on your phone']
+};
+const INDUSTRIES = {
+  construction: { name: 'Construction & PEB', blurb: 'Contractors, PEB, structural steel, interiors', pick: ['enquiry', 'followup', 'tenders'] },
+  textiles: { name: 'Textiles & garments', blurb: 'Mills, garment makers, exporters, traders', pick: ['enquiry', 'followup', 'orders'] },
+  engineering: { name: 'Engineering & manufacturing', blurb: 'Machined parts, pumps, valves, fabrication', pick: ['enquiry', 'followup', 'tenders'] },
+  trading: { name: 'Trading & distribution', blurb: 'Distributors, wholesalers, dealers', pick: ['enquiry', 'followup', 'whatsapp'] },
+  clinic: { name: 'Clinics & diagnostics', blurb: 'Clinics, labs, diagnostic centres', pick: ['whatsapp', 'followup', 'reports'] },
+  logistics: { name: 'Logistics & transport', blurb: 'Transporters, freight, warehousing', pick: ['enquiry', 'followup', 'orders'] },
+  other: { name: 'Something else', blurb: 'Tell us in a few words', pick: ['enquiry', 'followup', 'reports'] }
+};
+const PRICE = { offcloud: [9999, 19999, 34999], cloud: [12499, 27999, 49999] };
+const TASKS = [1500, 5000, 15000];
+const SIZE = ['Starter (1-3 rooms)', 'Growth (4-6 rooms)', 'Business (7+ rooms)'];
 
-  var INDUSTRIES = {
-    construction: {name: 'Construction & PEB', blurb: 'Contractors, PEB, structural steel, interiors', pick: ['enquiry', 'followup', 'tenders'],
-      item: 'a 40 x 60 m PEB warehouse shed', client: 'a logistics park in Chakan', unit: 'Rs 1,850 / sq m', order: 'Columns batch 2 - dispatched to site'},
-    textiles: {name: 'Textiles & garments', blurb: 'Mills, garment makers, exporters, traders', pick: ['enquiry', 'followup', 'orders'],
-      item: '5,000 m of 60s cotton poplin, dyed navy', client: 'a kurta brand in Jaipur', unit: 'Rs 142 / m', order: 'Sample swatches - couriered, arrives Fri'},
-    engineering: {name: 'Engineering & manufacturing', blurb: 'Machined parts, pumps, valves, fabrication', pick: ['enquiry', 'followup', 'tenders'],
-      item: '200 nos. 2-inch SS304 ball valves', client: 'a pharma plant in Baddi', unit: 'Rs 1,240 / no.', order: 'PO 4471 - machining 70% done'},
-    trading: {name: 'Trading & distribution', blurb: 'Distributors, wholesalers, dealers', pick: ['enquiry', 'followup', 'whatsapp'],
-      item: '50 cartons of LED panel lights, 18 W', client: 'an electrical retailer in Pune', unit: 'Rs 465 / pc', order: 'Invoice 2219 - out for delivery'},
-    clinic: {name: 'Clinics & diagnostics', blurb: 'Clinics, labs, diagnostic centres', pick: ['whatsapp', 'followup', 'reports'],
-      item: 'a full body health check for 30 employees', client: 'an IT company in Whitefield', unit: 'Rs 2,100 / person', order: 'Reports - 28 of 30 sent'},
-    logistics: {name: 'Logistics & transport', blurb: 'Transporters, freight, warehousing', pick: ['enquiry', 'followup', 'orders'],
-      item: 'a 32 ft container, Bhiwandi to Chennai', client: 'a home appliances brand', unit: 'Rs 58,000 / trip', order: 'Trip 1182 - crossed Hubli'},
-    other: {name: 'Something else', blurb: 'Tell us in a few words', pick: ['enquiry', 'followup', 'reports'],
-      item: 'your product', client: 'a new customer', unit: 'your price', order: 'Order 1024 - on schedule'}
-  };
+let state = { industry: null, other: '', rooms: [], kind: null, seen: 0, staff: {}, overhead: false };
+try { const s = JSON.parse(localStorage.getItem('bo-state') || 'null'); if (s && s.industry) state = Object.assign(state, s); } catch (e) {}
+const save = () => { try { localStorage.setItem('bo-state', JSON.stringify(state)); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+const picked = () => ORDER.filter((k) => state.rooms.includes(k));
+const size = () => { const n = state.rooms.filter((r) => r !== 'front').length; return n <= 3 ? 0 : n <= 6 ? 1 : 2; };
+const officeName = () => state.industry === 'other' && state.other ? state.other : INDUSTRIES[state.industry || 'other'].name;
+const screenState = () => ({ industry: state.industry || 'other', other: state.other, rooms: state.rooms, kind: state.kind || 'offcloud' });
 
-  var PRICE = { offcloud: [9999, 19999, 34999], cloud: [12499, 27999, 49999] };
-  var TASKS = [1500, 5000, 15000];
-  var state = { industry: null, other: '', rooms: [], kind: null };
-  try { var saved = JSON.parse(localStorage.getItem('bo-state') || 'null'); if (saved && saved.industry) state = saved; } catch (e) {}
-  function save() { try { localStorage.setItem('bo-state', JSON.stringify(state)); } catch (e) {} }
+// ---------------------------------------------------------------- steps: back always, forward only once chosen
+function unlocked() {
+  if (!state.industry || (state.industry === 'other' && !state.other)) return 1;
+  if (state.rooms.filter((r) => r !== 'front').length === 0) return 2;
+  if (!state.kind) return 3;
+  return Math.max(4, Math.min(6, state.seen || 4));
+}
+let cur = 1;
+function show(step, push = true) {
+  step = Math.max(1, Math.min(step, unlocked()));
+  cur = step;
+  if (step > (state.seen || 0)) { state.seen = step; save(); }
+  document.querySelectorAll('.bo-panel').forEach((p) => { p.hidden = +p.dataset.panel !== step; });
+  const top = unlocked();
+  document.querySelectorAll('.bo-steps button').forEach((b) => {
+    const s = +b.dataset.step;
+    b.className = s === step ? 'on' : s > top ? 'locked' : (s < step || s <= (state.seen || 0)) ? 'done' : 'open';
+    b.disabled = s > top;
+    b.title = s > top ? 'Finish the step before this one first' : '';
+    b.setAttribute('aria-current', s === step ? 'step' : 'false');
+  });
+  if (push) history.pushState({ step }, '', '#step-' + step);
+  if (step === 2) paintRooms();
+  if (step === 4) renderOffice();
+  if (step === 5) renderCalc();
+  if (step === 6) renderRequest();
+  const panel = document.querySelector('[data-panel="' + step + '"]');
+  if (panel && push) window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + scrollY - 90), behavior: 'smooth' });
+}
+window.addEventListener('popstate', (e) => show((e.state && e.state.step) || +(location.hash.match(/step-(\d)/) || [0, 1])[1], false));
+document.querySelectorAll('.bo-steps button').forEach((b) => b.addEventListener('click', () => show(+b.dataset.step)));
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.go)));
+document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.next)));
 
-  var $ = function (id) { return document.getElementById(id); };
-  function inr(n) { return 'Rs ' + n.toLocaleString('en-IN'); }
-  function size() { var n = state.rooms.filter(function (r) { return r !== 'front'; }).length; return n <= 3 ? 0 : n <= 6 ? 1 : 2; }
-  var SIZE = ['Starter (1-3 rooms)', 'Growth (4-6 rooms)', 'Business (7+ rooms)'];
-
-  function show(step) {
-    document.querySelectorAll('.bo-panel').forEach(function (p) { p.hidden = String(p.dataset.panel) !== String(step); });
-    document.querySelectorAll('.bo-steps li').forEach(function (li) {
-      var s = +li.dataset.step; li.className = s < step ? 'done' : (s === step ? 'on' : '');
-    });
-    var panel = document.querySelector('[data-panel="' + step + '"]');
-    if (panel && step > 1) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (step === 4) renderOffice();
-    if (step === 5) renderPicked();
-  }
-
-  // step 1
-  Object.keys(INDUSTRIES).forEach(function (k) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'bo-tile';
+// ---------------------------------------------------------------- step 1
+function paintIndustries() {
+  const box = $('industries'); box.innerHTML = '';
+  Object.keys(INDUSTRIES).forEach((k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bo-tile' + (state.industry === k ? ' on' : '');
     b.innerHTML = '<i>' + (k === 'other' ? 'Other' : 'Industry') + '</i><b>' + INDUSTRIES[k].name + '</b><span>' + INDUSTRIES[k].blurb + '</span>';
-    b.addEventListener('click', function () {
-      state.industry = k; state.rooms = ['front'].concat(INDUSTRIES[k].pick); save();
-      if (k === 'other') { $('otherBox').hidden = false; $('otherText').focus(); return; }
-      renderRooms(); show(2);
+    b.addEventListener('click', () => {
+      if (state.industry !== k) { state.industry = k; state.rooms = ['front'].concat(INDUSTRIES[k].pick); state.kind = state.kind || null; state.seen = 1; }
+      save(); paintIndustries();
+      if (k === 'other') { $('otherBox').hidden = false; $('otherText').focus(); refresh1(); return; }
+      $('otherBox').hidden = true; refresh1(); show(2);
     });
-    $('industries').appendChild(b);
+    box.appendChild(b);
   });
-  $('otherGo').addEventListener('click', function () { state.other = $('otherText').value.trim().slice(0, 120); save(); renderRooms(); show(2); });
+  $('otherBox').hidden = state.industry !== 'other';
+  $('otherText').value = state.other || '';
+  refresh1();
+}
+function refresh1() {
+  const ok = state.industry && (state.industry !== 'other' || state.other);
+  $('next1').disabled = !ok;
+  $('hint1').textContent = ok ? 'Chosen: ' + officeName() : (state.industry === 'other' ? 'Tell us in a few words to continue' : 'Choose one to continue');
+  show(cur, false);
+}
+$('otherText').addEventListener('input', () => { state.other = $('otherText').value.trim().slice(0, 120); save(); refresh1(); });
+$('otherText').addEventListener('keydown', (e) => { if (e.key === 'Enter' && state.other) show(2); });
 
-  // step 2
-  function renderRooms() {
-    var box = $('rooms'); box.innerHTML = '';
-    ORDER.forEach(function (k) {
-      var r = ROOMS[k], on = state.rooms.indexOf(k) >= 0;
-      var l = document.createElement('label'); l.className = 'bo-room' + (on ? ' on' : '') + (r.fixed ? ' fixed' : '');
-      l.innerHTML = '<input type="checkbox" ' + (on ? 'checked ' : '') + (r.fixed ? 'disabled ' : '') + '/><div><b>' + r.name + '</b><span>' + r.line + '</span><em>' + r.needs + '</em></div>';
-      if (!r.fixed) l.querySelector('input').addEventListener('change', function (ev) {
-        if (ev.target.checked) { if (state.rooms.indexOf(k) < 0) state.rooms.push(k); } else { state.rooms = state.rooms.filter(function (x) { return x !== k; }); }
-        l.classList.toggle('on', ev.target.checked); save(); count(); paint($('office2'), false);
-      });
-      box.appendChild(l);
+// ---------------------------------------------------------------- step 2: rooms + the live screen
+let s2 = null, s4 = null, sfs = null;
+function paintRooms() {
+  const box = $('rooms'); box.innerHTML = '';
+  ORDER.forEach((k) => {
+    const r = ROOMS[k], on = state.rooms.includes(k);
+    const l = document.createElement('label'); l.className = 'bo-room' + (on ? ' on' : '') + (r.fixed ? ' fixed' : '');
+    l.innerHTML = '<input type="checkbox" ' + (on ? 'checked ' : '') + (r.fixed ? 'disabled ' : '') + '/><div><b>' + SR[k].name + '</b><span>' + r.line + '</span><em>' + r.needs + '</em></div>';
+    if (!r.fixed) l.querySelector('input').addEventListener('change', (ev) => {
+      if (ev.target.checked) { if (!state.rooms.includes(k)) state.rooms.push(k); } else state.rooms = state.rooms.filter((x) => x !== k);
+      l.classList.toggle('on', ev.target.checked); save(); count(); s2.set(screenState()); show(cur, false);
     });
-    count();
-    var o2 = $('office2'); o2.innerHTML = ''; paint(o2, true);
-  }
-  function count() {
-    var n = state.rooms.filter(function (r) { return r !== 'front'; }).length;
-    $('planCount').textContent = n + ' room' + (n === 1 ? '' : 's') + ' + Front desk  ·  ' + SIZE[size()];
-    $('toKind').disabled = n === 0;
-  }
-  $('toKind').addEventListener('click', function () { show(3); });
-
-  // step 3
-  document.querySelectorAll('.bo-kind').forEach(function (b) {
-    b.addEventListener('click', function () { state.kind = b.dataset.kind; save(); show(4); });
+    box.appendChild(l);
   });
+  if (!s2) s2 = new OfficeScreen($('screen2'), { interactive: false });
+  s2.set(screenState());
+  count();
+}
+function count() {
+  const n = state.rooms.filter((r) => r !== 'front').length;
+  $('planCount').textContent = n + ' room' + (n === 1 ? '' : 's') + ' + Front desk · ' + SIZE[size()];
+  $('next2').disabled = n === 0;
+  $('next2').title = n === 0 ? 'Tick at least one room' : '';
+}
 
-  // step 4: the office assembles, each room with sample work
-  function sample(k, ind) {
-    var I = INDUSTRIES[ind];
-    switch (k) {
-      case 'front': return '<div class="bo-card"><span class="k">Waiting for you</span><br>Quote for ' + I.client + ' - ready to send<br><span class="ok">Approve</span></div>';
-      case 'enquiry': return '<div class="bo-card"><span class="k">New enquiry · 10:42</span><br>"Need a price for ' + I.item + '."</div><div class="bo-card bo-typing"><span class="k">Draft reply + quote</span><br>' + I.unit + ', delivery in 10 days, GST extra</div>';
-      case 'followup': return '<div class="bo-card"><span class="k">Due today</span><br>' + I.client + ' - quote sent 3 days ago, no reply. Reminder drafted.</div>';
-      case 'whatsapp': return '<div class="bo-card"><span class="k">WhatsApp · 08:15</span><br>"Is it available this week?"</div><div class="bo-card bo-typing"><span class="k">Suggested answer</span><br>Yes - can deliver by Thursday.</div>';
-      case 'orders': return '<div class="bo-card"><span class="k">Order status</span><br>' + I.order + '<br><span class="ok">Customer told</span></div>';
-      case 'accounts': return '<div class="bo-card"><span class="k">Payments due</span><br>3 invoices, Rs 4.2 lakh - 1 overdue 12 days. Reminder ready.</div>';
-      case 'tenders': return '<div class="bo-card"><span class="k">Tender match</span><br>GeM bid for ' + I.item + ' - closes in 6 days. Checklist ready.</div>';
-      case 'purchase': return '<div class="bo-card"><span class="k">Supplier quotes</span><br>3 of 4 received - cheapest Rs 38,400, 5-day delivery.</div>';
-      case 'reports': return '<div class="bo-card"><span class="k">Monday report</span><br>Enquiries 23 · quotes 17 · won 4 · pending payments Rs 6.1 lakh</div>';
-    }
-    return '';
-  }
-  var timers = [];
-  function officeName() {
-    var ind = state.industry || 'other';
-    return state.industry === 'other' && state.other ? state.other : INDUSTRIES[ind].name;
-  }
-  // paint an office into a box; rooms already shown stay, new ones slide in, removed ones fade out
-  function paint(box, stagger) {
-    var ind = state.industry || 'other';
-    var head = box.querySelector('.bo-office-head');
-    if (!head) { head = document.createElement('div'); head.className = 'bo-office-head'; box.appendChild(head); }
-    head.innerHTML = '<span>Your office · ' + officeName() + '</span><span>' + (state.kind === 'cloud' ? 'Cloud' : state.kind === 'offcloud' ? 'Off-Cloud' : 'preview') + ' · sample</span>';
-    var want = ORDER.filter(function (k) { return state.rooms.indexOf(k) >= 0; });
-    box.querySelectorAll('.bo-oroom').forEach(function (el) {
-      if (want.indexOf(el.dataset.room) < 0) { el.classList.add('out'); setTimeout(function () { el.remove(); }, 260); }
-    });
-    var n = 0;
-    want.forEach(function (k, i) {
-      var el = box.querySelector('.bo-oroom[data-room="' + k + '"]');
-      if (!el) {
-        el = document.createElement('div'); el.className = 'bo-oroom'; el.dataset.room = k;
-        el.innerHTML = '<h3>' + ROOMS[k].name + '<small>● working</small></h3>' + sample(k, ind);
-        var after = null;                                   // keep the room order
-        for (var j = i - 1; j >= 0 && !after; j--) after = box.querySelector('.bo-oroom[data-room="' + want[j] + '"]');
-        if (after && after.nextSibling) box.insertBefore(el, after.nextSibling); else if (after) box.appendChild(el); else box.insertBefore(el, head.nextSibling);
-        (function (e, d) { timers.push(setTimeout(function () { e.classList.add('in'); }, d)); })(el, stagger ? 200 + (n++) * 380 : 30);
-      }
-    });
-  }
-  function renderOffice() {
-    var o = $('office'); o.innerHTML = ''; paint(o, true);
-    var keys = ORDER.filter(function (k) { return state.rooms.indexOf(k) >= 0; });
-    $('sideIndustry').textContent = officeName();
-    $('gets').innerHTML = keys.map(function (k) { return '<li><b>' + ROOMS[k].name + '</b> - ' + ROOMS[k].line + '</li>'; }).join('');
-    var s = size(), kind = state.kind || 'offcloud';
-    $('sidePlan').textContent = SIZE[s] + ' · ' + (kind === 'cloud' ? 'Cloud' : 'Off-Cloud');
-    $('sidePrice').textContent = 'from ' + inr(PRICE[kind][s]) + ' / month' + (kind === 'cloud' ? ' with ' + TASKS[s].toLocaleString('en-IN') + ' AI tasks' : '') + ' + GST';
-  }
-  function openFs() {
-    var f = $('officeFs'); f.innerHTML = ''; paint(f, true);
-    $('fsTitle').textContent = 'Your office · ' + officeName() + ' · ' + SIZE[size()];
-    $('fs').hidden = false; document.body.style.overflow = 'hidden'; $('fsClose').focus();
-  }
-  function closeFs() { $('fs').hidden = true; document.body.style.overflow = ''; }
-  document.querySelectorAll('[data-fs]').forEach(function (b) { b.addEventListener('click', openFs); });
-  $('fsClose').addEventListener('click', closeFs);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('fs').hidden) closeFs(); });
-  $('toRequest').addEventListener('click', function () { show(5); });
-  $('share').addEventListener('click', function () {
-    var u = location.origin + '/build?i=' + encodeURIComponent(state.industry || '') + '&r=' + encodeURIComponent(state.rooms.join(',')) + '&k=' + (state.kind || '');
-    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { $('shared').hidden = false; }, function () { prompt('Copy this link', u); });
+// ---------------------------------------------------------------- step 3
+function paintKinds() {
+  document.querySelectorAll('.bo-kind').forEach((b) => b.classList.toggle('on', b.dataset.kind === state.kind));
+  $('next3').disabled = !state.kind;
+  $('hint3').textContent = state.kind ? 'Chosen: ' + (state.kind === 'cloud' ? 'Cloud' : 'Off-Cloud') : 'Choose one to continue';
+}
+document.querySelectorAll('.bo-kind').forEach((b) => b.addEventListener('click', () => { state.kind = b.dataset.kind; save(); paintKinds(); show(4); }));
+
+// ---------------------------------------------------------------- step 4
+function renderOffice() {
+  if (!s4) s4 = new OfficeScreen($('screen4'), { interactive: true });
+  s4.set(screenState());
+  $('sideIndustry').textContent = officeName() + ' · what you get';
+  $('gets').innerHTML = picked().map((k) => '<li><b>' + SR[k].name + '</b> - ' + ROOMS[k].line + '</li>').join('');
+  const s = size(), kind = state.kind || 'offcloud';
+  $('sidePlan').textContent = SIZE[s] + ' · ' + (kind === 'cloud' ? 'Cloud' : 'Off-Cloud');
+  $('sidePrice').textContent = 'from ' + inr(PRICE[kind][s]) + ' / month' + (kind === 'cloud' ? ' with ' + TASKS[s].toLocaleString('en-IN') + ' AI tasks' : '') + ' + GST';
+}
+function openFs() {
+  $('fs').hidden = false; document.body.style.overflow = 'hidden';
+  if (!sfs) sfs = new OfficeScreen($('screenFs'), { interactive: true });
+  sfs.set(screenState()); sfs._fit();
+  $('fsTitle').textContent = 'Your office · ' + officeName() + ' · ' + SIZE[size()];
+  $('fsClose').focus();
+}
+function closeFs() { $('fs').hidden = true; document.body.style.overflow = ''; }
+document.querySelectorAll('[data-fs]').forEach((b) => b.addEventListener('click', openFs));
+$('fsClose').addEventListener('click', closeFs);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('fs').hidden) closeFs(); });
+$('share').addEventListener('click', () => {
+  const u = location.origin + '/build?i=' + encodeURIComponent(state.industry || '') + '&r=' + encodeURIComponent(state.rooms.join(',')) + '&k=' + (state.kind || '');
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { $('shared').hidden = false; }, () => prompt('Copy this link', u));
+});
+
+// ---------------------------------------------------------------- step 5: savings, live
+function staffOf(k) { const s = state.staff[k] || {}; return { n: s.n ?? 1, pay: s.pay ?? ROOMS[k].pay, share: s.share ?? ROOMS[k].share }; }
+function renderCalc() {
+  $('calcRows').innerHTML = picked().map((k) => {
+    const s = staffOf(k);
+    return '<div class="bo-crow" role="row" data-k="' + k + '"><span><b>' + SR[k].name + '</b><small>' + ROOMS[k].role + '</small></span>' +
+      '<span><input type="number" min="0" max="50" step="1" value="' + s.n + '" data-f="n" aria-label="People"></span>' +
+      '<span><input type="number" min="0" max="500000" step="500" value="' + s.pay + '" data-f="pay" aria-label="Salary per month"></span>' +
+      '<span class="bo-share"><input type="range" min="0" max="100" step="5" value="' + s.share + '" data-f="share" aria-label="Share the office takes over"><output>' + s.share + '%</output></span>' +
+      '<span class="bo-rowsave">-</span></div>';
+  }).join('');
+  $('calcRows').querySelectorAll('input').forEach((i) => i.addEventListener('input', () => {
+    const k = i.closest('.bo-crow').dataset.k;
+    state.staff[k] = Object.assign(staffOf(k), { [i.dataset.f]: Math.max(0, +i.value || 0) });
+    save(); calc();
+  }));
+  $('overhead').checked = !!state.overhead;
+  $('speed').innerHTML = picked().map((k) => { const s = SPEED[k]; return '<div class="bo-sp"><b>' + s[0] + '</b><span class="was">Today: ' + s[1] + '</span><span class="now">Your office: ' + s[2] + '</span></div>'; }).join('');
+  calc();
+}
+$('overhead').addEventListener('change', () => { state.overhead = $('overhead').checked; save(); calc(); });
+let shown = 0;
+function calc() {
+  const ov = state.overhead ? 1.2 : 1;
+  let staff = 0, taken = 0, people = 0, hours = 0;
+  $('calcRows').querySelectorAll('.bo-crow').forEach((row) => {
+    const s = staffOf(row.dataset.k);
+    const cost = s.n * s.pay * ov, part = cost * s.share / 100;
+    staff += cost; taken += part; people += s.n; hours += s.n * 208 * s.share / 100;
+    row.querySelector('output').textContent = s.share + '%';
+    row.querySelector('.bo-rowsave').textContent = inr(part);
   });
+  const plan = PRICE[state.kind || 'offcloud'][size()];
+  const net = taken - plan;
+  $('rStaff').textContent = inr(staff) + ' (' + people + ' ' + (people === 1 ? 'person' : 'people') + ')';
+  $('rShare').textContent = inr(taken);
+  $('rPlanName').textContent = SIZE[size()].split(' ')[0] + ', ' + (state.kind === 'cloud' ? 'Cloud' : 'Off-Cloud');
+  $('rPlan').textContent = '- ' + inr(plan);
+  $('rYear').textContent = net > 0 ? inr(net * 12) : '-';
+  $('rHours').textContent = Math.round(hours).toLocaleString('en-IN') + ' h';
+  const el = $('saveMonth');
+  el.classList.toggle('neg', net <= 0);
+  const from = shown, to = net, t0 = performance.now();
+  const step = (t) => { const p = Math.min(1, (t - t0) / 350); const v = from + (to - from) * (1 - Math.pow(1 - p, 3));
+    el.textContent = to <= 0 && p === 1 ? 'Not yet at these numbers' : inr(Math.max(0, v)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); shown = Math.max(0, net);
+  state.result = { people, staff: Math.round(staff), saving: Math.round(net) };
+}
 
-  // step 5
-  function renderPicked() {
-    var ind = INDUSTRIES[state.industry || 'other'];
-    $('picked').innerHTML = '<b>Your office:</b> ' + (state.industry === 'other' && state.other ? state.other : ind.name) + ' · ' +
-      state.rooms.map(function (k) { return ROOMS[k].name; }).join(', ') + ' · ' + (state.kind === 'cloud' ? 'Cloud' : 'Off-Cloud') + ' · ' + SIZE[size()];
+// ---------------------------------------------------------------- step 6: sign in, then the request
+let sb = null, session = null;
+async function auth() {
+  if (!window.supabase) return null;
+  sb = sb || window.supabase.createClient(SUPA_URL, SUPA_ANON);
+  const r = await sb.auth.getSession(); session = r.data.session; return session;
+}
+async function renderRequest() {
+  $('picked').innerHTML = '<b>Your office:</b> ' + officeName() + ' · ' + picked().map((k) => SR[k].name).join(', ') + ' · ' +
+    (state.kind === 'cloud' ? 'Cloud' : 'Off-Cloud') + ' · ' + SIZE[size()] +
+    (state.result && state.result.saving > 0 ? '<br><b>Estimated saving:</b> ' + inr(state.result.saving) + ' / month' : '');
+  if ($('reqDone').hidden === false) return;
+  await auth();
+  $('signinBox').hidden = !!session; $('reqForm').hidden = !session;
+  if (session) {
+    const m = session.user.user_metadata || {};
+    $('who').innerHTML = 'Signed in as <b>' + session.user.email + '</b> <button type="button" class="bo-link bo-inline" id="signout">not you?</button>';
+    $('signout').addEventListener('click', async () => { await sb.auth.signOut(); session = null; renderRequest(); });
+    if (!$('f-name').value) $('f-name').value = m.full_name || m.name || '';
   }
-  $('reqForm').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var v = function (id) { return $(id).value.trim(); };
-    var name = v('f-name'), company = v('f-company'), site = v('f-site'), city = v('f-city'), phone = v('f-phone'), email = v('f-email');
-    var err = $('f-err');
-    if (!name || !company || site.length < 4 || !city || phone.replace(/\D/g, '').length < 10 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !$('f-terms').checked) {
-      err.textContent = 'Please fill every field (a 10-digit phone, a valid email) and tick the terms.'; err.hidden = false; return;
-    }
-    err.hidden = true; var btn = $('f-btn'); btn.disabled = true;
-    var desc = ['OFFICE ACCESS REQUEST',
-      'Industry: ' + (state.industry || 'other') + (state.other ? ' (' + state.other + ')' : ''),
-      'Rooms: ' + state.rooms.join(','),
-      'Kind: ' + (state.kind || 'offcloud'),
-      'Plan: ' + SIZE[size()],
-      'Website: ' + site, 'City: ' + city, 'Phone: ' + phone, 'Role: ' + $('f-role').value].join('\n');
-    fetch(SUPA_URL + '/rest/v1/partner_requests', { method: 'POST', headers: { 'apikey': SUPA_ANON, 'Authorization': 'Bearer ' + SUPA_ANON,
-      'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+}
+$('googleBtn').addEventListener('click', async () => {
+  if (!sb) await auth();
+  try { localStorage.setItem('adris-after-signin', '/build#step-6'); } catch (e) {}
+  $('googleBtn').disabled = true; $('googleBtn').textContent = 'Opening Google…';
+  await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/signin' } });
+});
+$('reqForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const v = (id) => $(id).value.trim();
+  const name = v('f-name'), company = v('f-company'), site = v('f-site'), city = v('f-city'), phone = v('f-phone');
+  const err = $('f-err');
+  if (!(await auth())) { renderRequest(); return; }
+  const email = session.user.email || '';
+  if (!name || !company || site.length < 4 || !city || phone.replace(/\D/g, '').length < 10 || !$('f-terms').checked) {
+    err.textContent = 'Please fill every field (a 10-digit phone) and tick the terms.'; err.hidden = false; return;
+  }
+  err.hidden = true; const btn = $('f-btn'); btn.disabled = true; btn.textContent = 'Sending…';
+  const R = state.result || {};
+  const desc = ['OFFICE ACCESS REQUEST',
+    'Industry: ' + (state.industry || 'other') + (state.other ? ' (' + state.other + ')' : ''),
+    'Rooms: ' + state.rooms.join(','), 'Kind: ' + (state.kind || 'offcloud'), 'Plan: ' + SIZE[size()],
+    'Website: ' + site, 'City: ' + city, 'Phone: ' + phone, 'Role: ' + $('f-role').value,
+    'Signed in: Google ' + email,
+    (R.people ? 'Staff today: ' + R.people + ' people, ' + inr(R.staff).replace('₹', 'Rs ') + ' / month' : ''),
+    (R.saving ? 'Estimated saving: ' + inr(R.saving).replace('₹', 'Rs ') + ' / month' : '')].filter(Boolean).join('\n');
+  try {
+    const r = await fetch(SUPA_URL + '/rest/v1/partner_requests', { method: 'POST', headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + session.access_token,
+      'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ name: name.slice(0, 120), company: company.slice(0, 160), email: email.slice(0, 160), partnership_type: 'other',
-        description: desc.slice(0, 1500), product_url: site.slice(0, 200) }) })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); $('reqForm').hidden = true; $('reqDone').hidden = false; })
-      .catch(function () { err.textContent = 'Could not send just now - please try again in a minute, or write to founder@adris.tech.'; err.hidden = false; })
-      .finally(function () { btn.disabled = false; });
-  });
+        description: desc.slice(0, 1500), product_url: site.slice(0, 200) }) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    $('reqForm').hidden = true; $('reqDone').hidden = false;
+  } catch (e) {
+    err.textContent = 'Could not send just now - please try again in a minute, or write to founder@adris.tech.'; err.hidden = false;
+  } finally { btn.disabled = false; btn.textContent = 'Request access'; }
+});
 
-  document.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.back); }); });
-
-  // shared link: /build?i=textiles&r=front,enquiry&k=cloud
-  var q = new URLSearchParams(location.search);
-  if (q.get('i') && INDUSTRIES[q.get('i')]) {
-    state.industry = q.get('i');
-    state.rooms = (q.get('r') || '').split(',').filter(function (k) { return ROOMS[k]; });
-    if (state.rooms.indexOf('front') < 0) state.rooms.unshift('front');
-    if (state.rooms.length < 2) state.rooms = ['front'].concat(INDUSTRIES[state.industry].pick);
-    state.kind = q.get('k') === 'cloud' ? 'cloud' : (q.get('k') === 'offcloud' ? 'offcloud' : null);
-    renderRooms(); show(state.kind ? 4 : 2);
-  } else if (state.industry && state.kind) { renderRooms(); show(4); }
-})();
+// ---------------------------------------------------------------- start: a shared link, a saved office, or step 1
+const q = new URLSearchParams(location.search);
+if (q.get('i') && INDUSTRIES[q.get('i')]) {
+  if (state.industry !== q.get('i')) state.staff = {};
+  state.industry = q.get('i');
+  const rr = (q.get('r') || '').split(',').filter((k) => ROOMS[k]);
+  state.rooms = rr.length ? rr : ['front'].concat(INDUSTRIES[state.industry].pick);
+  if (!state.rooms.includes('front')) state.rooms.unshift('front');
+  if (q.get('k') === 'cloud' || q.get('k') === 'offcloud') state.kind = q.get('k');
+  save();
+}
+paintIndustries(); paintKinds();
+const want = +(location.hash.match(/step-(\d)/) || [0, 0])[1];
+const startAt = want || (q.get('i') ? (state.kind ? 4 : 2) : 1);
+history.replaceState({ step: Math.min(startAt, unlocked()) }, '', location.search + '#step-' + Math.min(startAt, unlocked()));
+show(Math.min(startAt, unlocked()), false);
 </script>
 
 <footer data-screen-label="05 Footer">

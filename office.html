@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your office · adris.tech</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="stylesheet" href="/office-app/scene.css" />
+<link rel="stylesheet" href="/office-app/screen.css" />
+<style>
+  html,body{margin:0;height:100%;background:#f2f2ef;font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#26262a}
+  body{display:flex;flex-direction:column}
+  .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;background:#26262a;color:#f2f2ef}
+  .bar b{font-weight:600}.bar span{opacity:.75;font-size:13px}.bar .sp{flex:1}
+  .bar a{color:#26262a;background:#fbfbfa;text-decoration:none;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600}
+  .bar a.g{background:none;color:#f2f2ef;border:1px solid rgba(255,255,255,.35)}
+  #screen{flex:1;min-height:0;margin:10px;border-radius:12px}
+  .empty{margin:auto;max-width:460px;text-align:center;padding:40px}
+  .empty a{color:inherit}
+</style>
+</head>
+<body>
+<div class="bar"><b id="title">Your office</b><span>Demo · sample work for your trade · your real enquiries appear here once your email is connected</span>
+  <span class="sp"></span><a class="g" id="edit" href="/build">Change rooms</a><a href="https://wa.me/917619530988?text=Hi%2C%20about%20my%20adris%20office" target="_blank" rel="noopener">Talk to us</a></div>
+<div id="screen" class="ao-fill"></div>
+<script type="module">
+import { OfficeScreen, INDUSTRIES, ROOMS } from "/office-app/screen.js";
+const q = new URLSearchParams(location.search);
+const ind = INDUSTRIES[q.get("i")] ? q.get("i") : "other";
+const rooms = (q.get("r") || "").split(",").filter((k) => ROOMS[k]);
+const company = (q.get("c") || "").slice(0, 60);
+if (!rooms.length) {
+  document.getElementById("screen").outerHTML = '<div class="empty"><h2>No office here yet</h2><p><a href="/build">Build your office</a> in a minute.</p></div>';
+} else {
+  if (!rooms.includes("front")) rooms.unshift("front");
+  const kind = q.get("k") === "cloud" ? "cloud" : "offcloud";
+  document.getElementById("title").textContent = (company || INDUSTRIES[ind].name) + " · adris Office";
+  document.title = (company || "Your") + " office · adris.tech";
+  document.getElementById("edit").href = "/build?i=" + ind + "&r=" + rooms.join(",") + "&k=" + kind;
+  const s = new OfficeScreen(document.getElementById("screen"), { interactive: true });
+  s.set({ company, industry: ind, rooms, kind });
+}
+</script>
+</body>
+</html>

@@ -320,6 +320,11 @@ async function signOut() {
 }
 
 async function showAccount(session) {
+  // 3 Dec 2026: a visitor who signed in from "Build your office" goes straight back to their request
+  try {
+    const back = localStorage.getItem('adris-after-signin');
+    if (back && back.charAt(0) === '/' && back.charAt(1) !== '/') { localStorage.removeItem('adris-after-signin'); location.replace(back); return; }
+  } catch (_) {}
   document.getElementById('signedOut').style.display = 'none';
   document.getElementById('signedIn').style.display  = 'block';
 

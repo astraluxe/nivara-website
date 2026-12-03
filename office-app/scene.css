@@ -1,0 +1,200 @@
+/* The office scene (office.js), 18 Oct 2026 redraw: ink on paper - white and pale grey surfaces, black outlines,
+   colour only for meaning (failed red, needs-you amber, running green dot). Loaded after style.css. */
+.scene .sc-slab .top { fill: var(--s3); stroke: var(--mid); }
+.scene .sc-slab .sx { fill: var(--s1); }
+.scene .sc-slab .sy { fill: var(--s0); }
+.scene .sc-corr-line { stroke: var(--faint); fill: none; stroke-dasharray: 5 7; }
+.scene .sc-mat { fill: var(--s1); stroke: var(--mid); }
+.scene .floor { fill: var(--face); stroke: var(--mid); }
+.scene .sc-tiles .tile { stroke: var(--grid-major); }
+.scene .wall .top { fill: var(--face); }
+.scene .wall .sx { fill: var(--s2); }
+.scene .wall .sy { fill: var(--s1); }
+.scene .wall-in-y { fill: var(--s3); }
+.scene .wall-in-x { fill: var(--s2); }
+.scene .wall.low .top { fill: var(--face); }
+.scene .sc-skirt { fill: none; stroke: var(--mid); }
+.scene .sc-floor-label { font-size: 9px; font-weight: 700; letter-spacing: .14em; fill: var(--mid); stroke: none; text-transform: uppercase; }
+.scene .sc-floor-label.more { fill: var(--muted); }
+
+/* wall decor */
+.scene .sc-glass { fill: var(--s2); }
+.scene .sc-shine { stroke: var(--face); stroke-width: 1.4px; }
+.scene .sc-door-leaf { fill: var(--s1); }
+.scene .sc-knob { fill: var(--hi); stroke: none; }
+.scene .sc-board-face { fill: var(--face); }
+.scene .sc-ink { stroke: var(--hi); fill: none; }
+.scene .sc-candle-d { fill: var(--hi); }
+.scene .sc-node { fill: var(--face); }
+.scene .sc-note { fill: var(--s2); }
+.scene .sc-plate { fill: var(--face); stroke-width: 1.2px; }
+.scene .sc-sign-text { font-family: var(--sans); font-size: 13.5px; font-weight: 800; letter-spacing: .1em; fill: var(--hi); stroke: none; paint-order: normal; }
+.scene .sc-counter-text { font-size: 9.5px; }
+.scene .sc-line { stroke: var(--mid); fill: none; }
+
+/* furniture: <use> copies inherit paint from the <use> element (page rules do not reach inside them) */
+.scene use { fill: var(--face); color: var(--s1); stroke: var(--hi); stroke-width: .8px; stroke-linejoin: round; stroke-linecap: round; }
+.scene .sc-desktop .top { fill: var(--face); }
+.scene .sc-post .sx, .scene .sc-post .sy, .scene .sc-stand-r .sx, .scene .sc-stand-r .sy { fill: var(--s1); }
+.scene .sc-monitor .top { fill: var(--s1); }
+.scene .sc-monitor .sx { fill: var(--s2); }
+.scene .sc-monitor .sy { fill: var(--s1); }
+.scene .scr { fill: var(--s3); stroke: var(--hi); }
+.scene .scr-line { stroke: var(--lo); }
+.scene .sc-kbd .top { fill: var(--s2); }
+.scene .sc-cup .top { fill: var(--s1); }
+.scene .sc-table-top { fill: var(--face); }
+.scene .sc-rim { fill: var(--s1); }
+.scene .sc-table-foot { fill: none; stroke: var(--lo); }
+.scene .sc-counter .top { fill: var(--face); }
+.scene .sc-counter .sx { fill: var(--s2); }
+.scene .sc-counter .sy { fill: var(--s3); }
+.scene .sc-tray .top { fill: var(--s2); }
+.scene .sc-rug { fill: var(--s2); stroke: var(--mid); }
+.scene .sc-rug-in { fill: none; stroke: var(--lo); stroke-dasharray: 2 3; }
+
+/* people: white / pale / mid-grey shirts, black hair, simple faces */
+.scene .fig .sc-body { fill: var(--face); }
+.scene .fig.tone-1 .sc-body { fill: var(--s1); }
+.scene .fig.tone-2 .sc-body { fill: var(--lo); }
+.scene .sc-head { fill: var(--face); }
+.scene .sc-hair { fill: var(--hi); }
+.scene .sc-eye { fill: var(--hi); stroke: none; }
+.scene .sc-smile, .scene .sc-collar { fill: none; }
+.scene .sc-glass-l { fill: none; }
+.scene .sc-tie { fill: var(--hi); }
+.scene .sc-badge-id { fill: var(--face); }
+.scene .sc-arm, .scene .sc-hand, .scene .sc-leg { fill: var(--face); }
+.scene .fig.tone-1 .sc-arm { fill: var(--s1); }
+.scene .fig.tone-2 .sc-arm { fill: var(--lo); }
+.scene .sc-arms .sc-arm { fill: var(--s1); }
+.scene .sc-leg { fill: var(--mid); }
+.scene .sc-shoe { fill: var(--hi); }
+.scene .sc-headset { fill: none; stroke-width: 1.6px; }
+.scene .sc-pulse { display: none; }
+.scene .sc-pulse circle { fill: var(--working, #2f9e44); stroke: none; }
+.scene .sc-led { fill: var(--face); stroke: var(--mid); }
+.scene .sc-badge { fill: var(--face); }
+.scene .sc-sel-ring { fill: none; stroke: none; }
+.scene .sc-done, .scene .sc-xflash, .scene .desk .xmark { display: none; }
+
+/* desks: hover, selection, real states */
+.scene .desk { cursor: pointer; outline: none; }
+.scene .desk:hover .sc-head, .scene .desk:focus-visible .sc-head { fill: var(--s3); }
+.scene .desk:hover .sc-sel-ring, .scene .desk:focus-visible .sc-sel-ring { stroke: var(--mid); stroke-dasharray: 3 3; }
+.scene .desk.selected .sc-sel-ring { fill: var(--s1); stroke: var(--hi); stroke-width: 1.4px; }
+.scene .desk.selected .sc-head { stroke-width: 1.8px; }
+.scene .desk.running .sc-led { fill: var(--working, #2f9e44); stroke: var(--hi); }
+.scene .desk.running .scr { fill: var(--hi); }
+.scene .desk.running .scr-line { stroke: var(--face); stroke-dasharray: 3 2; animation: sc-scroll 1.4s linear infinite; }
+.scene .desk.running .sc-pulse { display: inline; }
+.scene .desk.running .sc-pulse circle { animation: sc-blink 1.2s steps(1, end) infinite; }
+.scene .desk.running .sc-pulse circle:nth-child(2) { animation-delay: .4s; }
+.scene .desk.running .sc-pulse circle:nth-child(3) { animation-delay: .8s; }
+.scene .desk.running .sc-arm-l, .scene .desk.running .sc-arm-r { animation: sc-type .42s steps(2, jump-none) infinite; transform-box: fill-box; transform-origin: 50% 0%; }
+.scene .desk.running .sc-arm-r { animation-delay: .21s; }
+.scene .desk.failed .xmark { display: inline; }
+.scene .desk .xmark path { stroke: var(--failed); stroke-width: 1.8px; }
+.scene .desk .xmark .sc-badge { stroke: var(--failed); }
+.scene .desk.justdone .sc-done { display: inline; animation: sc-fade 4.5s forwards; }
+.scene .desk.justdone .sc-done .sc-badge { stroke: var(--working, #2f9e44); }
+.scene .desk.justfailed .sc-xflash { display: inline; animation: sc-fade 4.5s forwards; }
+.scene .head.running .sc-arm-up { animation: sc-wave .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0% 0%; }
+
+/* rooms: the sign plate and the floor follow the state */
+.scene .room { cursor: pointer; outline: none; }
+.scene .room:hover .floor, .scene .room:focus-visible .floor { fill: var(--s3); }
+.scene .room.selected .floor { fill: var(--s3); stroke: var(--hi); stroke-width: 2px; }
+.scene .room.selected .sc-plate { fill: var(--hi); }
+.scene .room.selected .sc-sign-text { fill: var(--paper); }
+.scene .room.st-needs .sc-plate { stroke: var(--needs); stroke-width: 1.8px; }
+.scene .room.st-failed .sc-plate { stroke: var(--failed); stroke-width: 1.8px; }
+.scene .room.st-held .sc-sign-text { fill: var(--muted); }
+.scene .room.st-held .sc-plate { stroke-dasharray: 3 2; }
+.scene .room.st-held .fig { opacity: .45; }
+.scene .room .flag circle { fill: var(--needs); stroke: var(--needs); }
+.scene .room .flag text { fill: #fff; font-size: 11px; font-weight: 800; font-family: var(--sans); }
+.scene .room > .xmark path { stroke: var(--failed); stroke-width: 1.8px; }
+.scene .room > .xmark .sc-badge { stroke: var(--failed); }
+.scene .room-line { font-family: var(--sans); font-size: 9.5px; fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; vector-effect: none; }
+
+/* 11 Nov 2026: the Media room - SKULL's pixel look (hard pixel edges, violet #7C5CFF, motion in steps) */
+.scene .sc-px { fill: var(--hi); shape-rendering: crispEdges; }
+.scene .sc-px-v { fill: #7C5CFF; shape-rendering: crispEdges; }
+.scene .sc-px-off { fill: var(--s2); shape-rendering: crispEdges; }
+.scene .sc-px-frame { stroke: var(--hi); stroke-width: 1px; shape-rendering: crispEdges; }
+.scene .sc-px-head { fill: #7C5CFF; shape-rendering: crispEdges; animation: sc-play 3.2s steps(8, end) infinite; }
+.scene .sc-rec { fill: #e5484d; shape-rendering: crispEdges; animation: sc-blink 1.2s steps(1, end) infinite; }
+@keyframes sc-play { from { transform: translateX(0); } to { transform: translateX(26px); } }
+
+@keyframes sc-type { from { transform: rotate(0deg); } to { transform: rotate(-14deg); } }
+@keyframes sc-wave { from { transform: rotate(-150deg); } to { transform: rotate(-115deg); } }
+@keyframes sc-blink { 0% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes sc-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sc-scroll { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -10; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene *::before, .scene *::after { animation: none !important; }
+}
+
+/* the storage room + the office map board: buttons in the drawing */
+.scene .sc-link { cursor: pointer; outline: none; }
+.scene .sc-storage .sc-store-floor { fill: var(--s3); }
+.scene .sc-storage:hover .sc-store-floor, .scene .sc-storage:focus-visible .sc-store-floor { fill: var(--s1); }
+.scene .sc-storage:hover .sc-plate, .scene .sc-storage:focus-visible .sc-plate,
+.scene .sc-board.sc-link:hover .sc-board-face, .scene .sc-board.sc-link:focus-visible .sc-board-face { fill: var(--s1); }
+.scene .sc-storage:hover .outline { stroke: var(--hi); stroke-dasharray: 4 3; stroke-width: 1.4px; }
+
+/* from the office's style.css (isometric drawing, rooms, desks) - 3 Dec 2026 */
+/* ---------- isometric drawing ---------- */
+.iso polygon, .iso path, .iso line, .iso circle, .iso ellipse, .iso rect {
+  stroke: var(--hi); stroke-width: var(--w); vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round;
+}
+.iso .top { fill: var(--face); }
+.iso .sx { fill: var(--s1); }      /* face looking +x */
+.iso .sy { fill: var(--s0); }      /* face looking +y */
+.iso .wall-in-x { fill: var(--s2); }
+.iso .wall-in-y { fill: var(--s3); }
+.iso .floor { fill: var(--face); stroke: var(--mid); }
+.iso .tile { stroke: var(--faint); fill: none; }
+.iso .halo { opacity: .28; fill: var(--halo); stroke: none; }   /* no blur filter: it re-rendered on every pan */
+.iso .screen { fill: var(--s3); }
+.iso .screen-line { stroke: var(--lo); fill: none; }
+.iso .person { fill: var(--face); }
+.iso .chair { fill: var(--s1); }
+.iso text { fill: var(--text); stroke: none; font-family: var(--mono); }
+.iso .room-title, .iso .room-line, .iso .more {
+  paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; vector-effect: none;
+}
+.iso .room-title { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.iso .room-line { font-size: 10px; fill: var(--muted); }
+.iso .more { font-size: 10px; fill: var(--muted); }
+.iso .outline { fill: none; stroke: none; }
+.iso .hatch-floor { fill: url(#hatch); stroke: none; display: none; }
+.iso .hatch-line { stroke: var(--mid); stroke-width: .7; }
+.iso .flag, .iso .xmark, .iso .check { display: none; }
+.iso .flag circle { fill: var(--needs); stroke: var(--needs); }
+.iso .flag text { fill: #fff; font-size: 11px; font-weight: 700; }
+.iso .xmark path { stroke: var(--failed); stroke-width: 1.6; }
+.iso .check path { stroke: var(--hi); stroke-width: 1.6; }
+.ao .room { cursor: pointer; outline: none; }
+.ao .room:hover .outline, .ao .room:focus-visible .outline { stroke: var(--hi); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.ao .room.selected .outline { stroke: var(--hi); stroke-width: 1.8; stroke-dasharray: none; }
+.ao .room.st-held .hatch-floor { display: inline; }
+.ao .room.st-held .room-title { fill: var(--muted); }
+.ao .room.st-needs > .flag { display: inline; }
+.ao .room.st-needs .outline { stroke: var(--needs); stroke-width: 1.4; stroke-dasharray: none; }
+.ao .room.st-needs.pulse .outline { animation: ao-pulse 1.6s var(--ease) 2; }
+.ao .room.st-failed > .xmark { display: inline; }
+.ao .room.st-failed .outline { stroke: var(--failed); stroke-width: 1.4; stroke-dasharray: none; }
+.ao .room.justdone > .check { display: inline; animation: ao-fadeout 4s forwards; }
+.ao .desk { cursor: pointer; }
+.ao .desk:hover .top, .ao .desk:focus-visible .top { fill: var(--s3); }
+.ao .desk.failed .xmark { display: inline; }
+.ao .desk.running .screen, .ao .head.running .screen { fill: var(--hi); }
+.ao .desk.running .screen-line { stroke: var(--paper); animation: ao-scan 1.4s linear infinite; }
+.ao .desk.running .arm, .ao .head.running .arm { animation: ao-type .5s steps(2, jump-none) infinite; transform-box: fill-box; transform-origin: 0% 100%; }
+.ao .desk.selected .top { fill: var(--s2); stroke-width: 1.6; }
+@keyframes ao-type { from { transform: rotate(0deg); } to { transform: rotate(-14deg); } }
+@keyframes ao-scan { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -12; } }
+@keyframes ao-pulse { 0% { stroke-opacity: 1; } 50% { stroke-opacity: .2; } 100% { stroke-opacity: 1; } }
+@keyframes ao-fadeout { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
