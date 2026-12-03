@@ -452,7 +452,7 @@
     </div>
     <div class="bo-bar">
       <span class="bo-hint" id="hint1">Choose one to continue</span><span class="bo-spacer"></span>
-      <button class="btn" type="button" data-next="2" id="next1" disabled>Continue</button>
+      <button class="btn" type="button" data-next="2" id="next1">Continue</button>
     </div>
   </section>
 
@@ -507,7 +507,7 @@
     <div class="bo-bar">
       <button class="btn ghost" type="button" data-go="2">&larr; Back</button>
       <span class="bo-hint" id="hint3">Choose one to continue</span><span class="bo-spacer"></span>
-      <button class="btn" type="button" data-next="4" id="next3" disabled>Continue</button>
+      <button class="btn" type="button" data-next="4" id="next3">Continue</button>
     </div>
   </section>
 
@@ -521,9 +521,11 @@
     <div id="screen4" class="bo-screen bo-screen-lg"></div>
     <div class="bo-gets-wrap">
       <div><p class="bo-eyebrow" id="sideIndustry"></p><ul class="bo-gets" id="gets"></ul></div>
-      <div class="bo-planbox"><span id="sidePlan"></span><span class="bo-soft">Free demo &middot; <span id="sidePrice"></span></span>
+      <div class="bo-planbox"><span id="sidePlan"></span><span class="bo-soft">Free demo first &middot; no payment details</span>
         <button class="bo-link" type="button" id="share">Share this office</button><span class="bo-shared" id="shared" hidden>Link copied</span></div>
     </div>
+    <h3 class="bo-h3">What it costs &mdash; and what you need</h3>
+    <div class="bo-opts" id="opts"></div>
     <div class="bo-bar">
       <button class="btn ghost" type="button" data-go="3">&larr; Back</button>
       <button class="btn ghost" type="button" data-go="2">Change rooms</button><span class="bo-spacer"></span>
@@ -552,6 +554,8 @@
           <dt>Saving in a year</dt><dd id="rYear"></dd>
           <dt>Hours freed every month</dt><dd id="rHours"></dd>
         </dl>
+        <div class="bo-seg" role="group" aria-label="Where it runs"><button type="button" data-k="offcloud">Own hardware</button><button type="button" data-k="cloud">Cloud</button></div>
+        <p class="bo-alt" id="rOther"></p>
         <p class="bo-small">An estimate from your numbers, before GST. The office drafts and your people approve &mdash; most owners use the time
           freed for more sales, not fewer people.</p>
       </aside>
@@ -609,6 +613,7 @@
       </div>
     </div>
   </section>
+  <div class="bo-toast" id="boToast" role="status" aria-live="polite" hidden></div>
   <div class="bo-fs" id="fs" hidden role="dialog" aria-label="Your office, full screen">
     <div class="bo-fs-bar"><span id="fsTitle"></span><span class="bo-soft">Drag to move &middot; scroll to zoom &middot; click a room</span><button type="button" class="btn" id="fsClose">Close &times;</button></div>
     <div id="screenFs" class="bo-screen ao-fill bo-screen-fs"></div>
@@ -718,14 +723,16 @@ html,body{overflow-x:hidden;max-width:100%}
 .bo-steps button.on{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 .bo-steps button.done{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .bo-steps button.done:hover{opacity:.85}
-.bo-steps button.locked{cursor:not-allowed;opacity:.45}
+.bo-steps button.locked{cursor:pointer;opacity:.5}
 .bo-steps button.open{border-color:var(--ink);color:var(--ink);border-style:dashed}
-.bo-steps button.locked::before{content:"";display:inline-block;width:7px;height:6px;margin-right:6px;border:1.5px solid currentColor;border-radius:1px;box-shadow:0 -3px 0 -1.5px transparent;vertical-align:0}
+.bo-steps button.locked::before{content:"";display:inline-block;width:9px;height:11px;margin-right:6px;vertical-align:-1px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 14%27%3E%3Crect x=%271%27 y=%276%27 width=%2710%27 height=%278%27 rx=%271.5%27 fill=%27%2326262a%27/%3E%3Cpath d=%27M3.5 6V4a2.5 2.5 0 0 1 5 0v2%27 fill=%27none%27 stroke=%27%2326262a%27 stroke-width=%271.6%27/%3E%3C/svg%3E")}
 .bo-steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .bo-tile.on{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
 .bo-kind.on{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
 .bo-hint{font-size:13px;color:var(--muted)}
-.btn[disabled]{opacity:.4;cursor:not-allowed;pointer-events:auto}
+.btn[disabled],.btn.is-off{opacity:.4}
+.bo-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1100;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.2);max-width:min(92vw,520px);text-align:center}
+.bo-toast[hidden]{display:none}
 .bo-two{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
 .bo-screen{width:100%}
 .bo-screen-lg{margin:6px 0 18px}
@@ -767,6 +774,23 @@ html,body{overflow-x:hidden;max-width:100%}
   .bo-crow{grid-template-columns:1fr 1fr;row-gap:8px}.bo-crow>span:first-child{grid-column:1/-1}.bo-chead{display:none}
   .bo-fs-bar .bo-soft{display:none}
 }
+.bo-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bo-opt{border:1px solid var(--rule-strong);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
+.bo-opt.on{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+.bo-opt-top{display:flex;flex-direction:column;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.bo-opt-top b{font-size:19px}
+.bo-opt-price{font-size:26px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.bo-opt-price small{font-size:13px;font-weight:400;color:var(--muted)}
+.bo-opt p{margin:6px 0 0;color:var(--ink-2)}
+.bo-opt .bo-opt-k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.bo-opt ul{margin:2px 0 10px;padding-left:18px;font-size:14px;line-height:1.6}
+.bo-opt-sel{margin-top:auto;font-size:13px;font-weight:600;color:#1a8f5a}
+.bo-opt .bo-switch{margin-top:auto;align-self:flex-start}
+.bo-seg{display:inline-flex;border:1px solid var(--rule-strong);border-radius:999px;padding:3px;margin:4px 0 8px}
+.bo-seg button{all:unset;cursor:pointer;font-size:13px;padding:6px 14px;border-radius:999px;color:var(--muted)}
+.bo-seg button.on{background:var(--ink);color:var(--paper)}
+.bo-alt{font-size:13.5px;margin:0 0 6px;color:var(--ink-2)}
+@media (max-width:900px){.bo-opts{grid-template-columns:1fr}}
 </style>
 <script type="module">
 import { OfficeScreen, ROOMS as SR, ORDER } from "/office-app/screen.js";
@@ -835,7 +859,7 @@ function unlocked() {
   if (!state.industry || (state.industry === 'other' && !state.other)) return 1;
   if (state.rooms.filter((r) => r !== 'front').length === 0) return 2;
   if (!state.kind) return 3;
-  return Math.max(4, Math.min(6, state.seen || 4));
+  return Math.min(6, Math.max(4, (state.seen || 4) + 1));
 }
 let cur = 1;
 function show(step, push = true) {
@@ -847,7 +871,7 @@ function show(step, push = true) {
   document.querySelectorAll('.bo-steps button').forEach((b) => {
     const s = +b.dataset.step;
     b.className = s === step ? 'on' : s > top ? 'locked' : (s < step || s <= (state.seen || 0)) ? 'done' : 'open';
-    b.disabled = s > top;
+    b.setAttribute('aria-disabled', s > top ? 'true' : 'false');
     b.title = s > top ? 'Finish the step before this one first' : '';
     b.setAttribute('aria-current', s === step ? 'step' : 'false');
   });
@@ -860,9 +884,26 @@ function show(step, push = true) {
   if (panel && push) window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + scrollY - 90), behavior: 'smooth' });
 }
 window.addEventListener('popstate', (e) => show((e.state && e.state.step) || +(location.hash.match(/step-(\d)/) || [0, 1])[1], false));
-document.querySelectorAll('.bo-steps button').forEach((b) => b.addEventListener('click', () => show(+b.dataset.step)));
+function need() {
+  const u = unlocked();
+  return u === 1 ? (state.industry === 'other' ? 'Tell us in a few words what your business does.' : 'First choose your industry.')
+    : u === 2 ? 'Tick at least one room besides the Front desk.'
+    : u === 3 ? 'Choose where it should run: Off-Cloud (your computer) or Cloud.'
+    : 'Finish this step first.';
+}
+let tt = 0;
+function tellNeed(msg) {
+  const t = $('boToast'); t.textContent = msg || need(); t.hidden = false;
+  clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3200);
+  const p = document.querySelector('[data-panel="' + unlocked() + '"]'); if (p && unlocked() !== cur) show(unlocked());
+}
+document.querySelectorAll('.bo-steps button').forEach((b) => b.addEventListener('click', () => {
+  if (+b.dataset.step > unlocked()) { tellNeed(); return; } show(+b.dataset.step);
+}));
 document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.go)));
-document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.next)));
+document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => {
+  if (+b.dataset.next > unlocked()) { tellNeed(); return; } show(+b.dataset.next);
+}));
 
 // ---------------------------------------------------------------- step 1
 function paintIndustries() {
@@ -884,7 +925,7 @@ function paintIndustries() {
 }
 function refresh1() {
   const ok = state.industry && (state.industry !== 'other' || state.other);
-  $('next1').disabled = !ok;
+  $('next1').classList.toggle('is-off', !ok);
   $('hint1').textContent = ok ? 'Chosen: ' + officeName() : (state.industry === 'other' ? 'Tell us in a few words to continue' : 'Choose one to continue');
   show(cur, false);
 }
@@ -912,14 +953,14 @@ function paintRooms() {
 function count() {
   const n = state.rooms.filter((r) => r !== 'front').length;
   $('planCount').textContent = n + ' room' + (n === 1 ? '' : 's') + ' + Front desk · ' + SIZE[size()];
-  $('next2').disabled = n === 0;
+  $('next2').classList.toggle('is-off', n === 0);
   $('next2').title = n === 0 ? 'Tick at least one room' : '';
 }
 
 // ---------------------------------------------------------------- step 3
 function paintKinds() {
   document.querySelectorAll('.bo-kind').forEach((b) => b.classList.toggle('on', b.dataset.kind === state.kind));
-  $('next3').disabled = !state.kind;
+  $('next3').classList.toggle('is-off', !state.kind);
   $('hint3').textContent = state.kind ? 'Chosen: ' + (state.kind === 'cloud' ? 'Cloud' : 'Off-Cloud') : 'Choose one to continue';
 }
 document.querySelectorAll('.bo-kind').forEach((b) => b.addEventListener('click', () => { state.kind = b.dataset.kind; save(); paintKinds(); show(4); }));
@@ -932,7 +973,33 @@ function renderOffice() {
   $('gets').innerHTML = picked().map((k) => '<li><b>' + SR[k].name + '</b> - ' + ROOMS[k].line + '</li>').join('');
   const s = size(), kind = state.kind || 'offcloud';
   $('sidePlan').textContent = SIZE[s] + ' · ' + (kind === 'cloud' ? 'Cloud' : 'Off-Cloud');
-  $('sidePrice').textContent = 'from ' + inr(PRICE[kind][s]) + ' / month' + (kind === 'cloud' ? ' with ' + TASKS[s].toLocaleString('en-IN') + ' AI tasks' : '') + ' + GST';
+  renderOpts();
+}
+const NEEDS = {
+  offcloud: { title: 'Own hardware (Off-Cloud)', line: 'Runs on your computer. Your files and records stay there; only the text being drafted goes to your own AI key.',
+    needs: ['A Windows 10/11 computer, 8 GB RAM (16 GB better), 10 GB free', 'It stays on during office hours, with steady internet',
+            'A free AI key - our setup gets you one in 2 minutes', 'You can use the office from your phone while the computer is on'] },
+  cloud: { title: 'Cloud', line: 'We run it for you on our servers in India, 24 x 7.',
+    needs: ['Nothing to install - your phone or browser', 'Your business email login (to read enquiries)',
+            'AI included: ' + '{T}' + ' tasks a month on your plan (top-up only with your click)', 'Encrypted; delete your data any time'] }
+};
+function renderOpts() {
+  const s = size(), kind = state.kind || 'offcloud';
+  $('opts').innerHTML = ['offcloud', 'cloud'].map((k) => {
+    const n = NEEDS[k], on = k === kind;
+    return '<div class="bo-opt' + (on ? ' on' : '') + '"><div class="bo-opt-top"><span class="bo-kind-tag">' + (on ? 'Your choice' : 'Other option') + '</span>' +
+      '<b>' + n.title + '</b><span class="bo-opt-price">' + inr(PRICE[k][s]) + '<small> / month + GST</small></span>' +
+      '<span class="bo-soft">' + SIZE[s] + ' &middot; yearly = 10 months</span></div><p>' + n.line + '</p><p class="bo-opt-k">What you need</p><ul>' +
+      n.needs.map((x) => '<li>' + x.replace('{T}', TASKS[s].toLocaleString('en-IN')) + '</li>').join('') + '</ul>' +
+      (on ? '<span class="bo-opt-sel">&#10003; Selected</span>' : '<button type="button" class="btn ghost bo-switch" data-k="' + k + '">Switch to ' + (k === 'offcloud' ? 'own hardware' : 'Cloud') + '</button>') + '</div>';
+  }).join('');
+  $('opts').querySelectorAll('.bo-switch').forEach((x) => x.addEventListener('click', () => switchKind(x.dataset.k)));
+}
+function switchKind(k) {
+  state.kind = k; save(); paintKinds();
+  if (cur === 4) renderOffice(); if (cur === 5) calc();
+  [s2, s4, sfs].forEach((x) => x && x.set(screenState()));
+  tellNeed(k === 'cloud' ? 'Switched to Cloud - we run it for you.' : 'Switched to your own hardware (Off-Cloud).');
 }
 function openFs() {
   $('fs').hidden = false; document.body.style.overflow = 'hidden';
@@ -970,6 +1037,7 @@ function renderCalc() {
   $('speed').innerHTML = picked().map((k) => { const s = SPEED[k]; return '<div class="bo-sp"><b>' + s[0] + '</b><span class="was">Today: ' + s[1] + '</span><span class="now">Your office: ' + s[2] + '</span></div>'; }).join('');
   calc();
 }
+document.querySelectorAll('.bo-seg button').forEach((x) => x.addEventListener('click', () => switchKind(x.dataset.k)));
 $('overhead').addEventListener('change', () => { state.overhead = $('overhead').checked; save(); calc(); });
 let shown = 0;
 function calc() {
@@ -990,6 +1058,10 @@ function calc() {
   $('rPlan').textContent = '- ' + inr(plan);
   $('rYear').textContent = net > 0 ? inr(net * 12) : '-';
   $('rHours').textContent = Math.round(hours).toLocaleString('en-IN') + ' h';
+  const other = (state.kind === 'cloud') ? 'offcloud' : 'cloud', onet = taken - PRICE[other][size()];
+  $('rOther').innerHTML = (other === 'cloud' ? 'With <b>Cloud</b>' : 'With <b>your own hardware</b>') + ': ' +
+    (onet > 0 ? inr(onet) + ' / month saved' : 'no saving at these numbers') + ' (' + inr(PRICE[other][size()]) + ' / month).';
+  document.querySelectorAll('.bo-seg button').forEach((x) => x.classList.toggle('on', x.dataset.k === (state.kind || 'offcloud')));
   const el = $('saveMonth');
   el.classList.toggle('neg', net <= 0);
   const from = shown, to = net, t0 = performance.now();

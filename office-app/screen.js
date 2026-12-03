@@ -96,6 +96,12 @@ export class OfficeScreen {
     host.appendChild(this.stage);
     this.$ = (s) => this.stage.querySelector(s);
     this.floor = new OfficeFloor(this.$(".ao-floor"), { onSelectDept: (k) => this._inspect(k), onSelectJob: (_j, k) => this._inspect(k) });
+    // 3 Dec 2026 (the owner: "the preview keeps blinking"): the floor was rebuilt every tick because a working desk
+    // moves to the front of the seat order; the structure now only changes when the rooms change
+    this.floor._signature = (depts) => JSON.stringify(depts.map((d) => [d.key, d.label, (d.jobs || []).map((j) => j.key).sort()]));
+    const seated = this.floor._seated.bind(this.floor);
+    this.floor._seated = (d) => seated({ ...d, jobs: (d.jobs || []).map((j) => ({ ...j, running: false, last_ok: true })) })
+      .map((j) => (d.jobs || []).find((x) => x.key === j.key));
     this.done = 0; this.feed = []; this.pending = 2;
     this._fit(); new ResizeObserver(() => this._fit()).observe(host);
     this._tick = setInterval(() => this._live(), 1600);
