@@ -450,7 +450,13 @@
   <section class="bo-panel" id="s2" data-panel="2" hidden>
     <h2 class="bo-h2">2. Which rooms should your office have?</h2>
     <p class="bo-sub">We ticked the ones businesses like yours use most. The <b>Front desk</b> &mdash; one Inbox where you approve everything, also on your phone &mdash; is always included.</p>
-    <div class="bo-rooms" id="rooms"></div>
+    <div class="bo-two">
+      <div class="bo-rooms" id="rooms"></div>
+      <div class="bo-live">
+        <div class="bo-live-head"><span>Live preview &middot; your office</span><button type="button" class="bo-link bo-fsbtn" data-fs>Full screen</button></div>
+        <div class="bo-office bo-office-sm" id="office2"></div>
+      </div>
+    </div>
     <div class="bo-bar">
       <span id="planCount" class="bo-plan"></span>
       <span class="bo-spacer"></span>
@@ -503,6 +509,7 @@
           <span class="bo-soft">Free demo &middot; <span id="sidePrice"></span></span>
         </div>
         <button class="btn bo-wide" type="button" id="toRequest">Request access</button>
+        <button class="bo-link" type="button" data-fs>See it full screen</button>
         <button class="bo-link" type="button" id="share">Share this office</button>
         <span class="bo-shared" id="shared" hidden>Link copied</span>
         <button class="bo-link" type="button" data-back="2">Change rooms</button>
@@ -548,6 +555,10 @@
       </div>
     </div>
   </section>
+  <div class="bo-fs" id="fs" hidden role="dialog" aria-label="Your office, full screen">
+    <div class="bo-fs-bar"><span id="fsTitle"></span><button type="button" class="btn" id="fsClose">Close</button></div>
+    <div class="bo-office bo-office-fs" id="officeFs"></div>
+  </div>
 </main>
 
 <style>
@@ -628,6 +639,18 @@ html,body{overflow-x:hidden;max-width:100%}
 .bo-check input{width:18px !important;height:18px;margin:2px 0 0 !important;flex:none}
 .bo-err{color:#c0392b;font-size:13px;margin:0}
 .bo-done{border:1px solid var(--ink);padding:24px}
+.bo-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.bo-two .bo-rooms{grid-template-columns:1fr}
+.bo-live{position:sticky;top:84px}
+.bo-live-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.bo-fsbtn{margin:0;font-family:var(--font-sans);text-transform:none;letter-spacing:0}
+.bo-office-sm{min-height:320px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.bo-oroom.out{opacity:0;transform:scale(.96)}
+.bo-fs{position:fixed;inset:0;z-index:1000;background:var(--paper);display:flex;flex-direction:column;padding:18px clamp(14px,3vw,36px)}
+.bo-fs[hidden]{display:none}
+.bo-fs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:600}
+.bo-office-fs{flex:1;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media (max-width:900px){.bo-two{grid-template-columns:1fr}.bo-live{position:static}}
 @media (max-width:900px){
   .bo-office-wrap,.bo-req{grid-template-columns:1fr}
   .bo-side{position:static}
@@ -716,11 +739,12 @@ html,body{overflow-x:hidden;max-width:100%}
       l.innerHTML = '<input type="checkbox" ' + (on ? 'checked ' : '') + (r.fixed ? 'disabled ' : '') + '/><div><b>' + r.name + '</b><span>' + r.line + '</span><em>' + r.needs + '</em></div>';
       if (!r.fixed) l.querySelector('input').addEventListener('change', function (ev) {
         if (ev.target.checked) { if (state.rooms.indexOf(k) < 0) state.rooms.push(k); } else { state.rooms = state.rooms.filter(function (x) { return x !== k; }); }
-        l.classList.toggle('on', ev.target.checked); save(); count();
+        l.classList.toggle('on', ev.target.checked); save(); count(); paint($('office2'), false);
       });
       box.appendChild(l);
     });
     count();
+    var o2 = $('office2'); o2.innerHTML = ''; paint(o2, true);
   }
   function count() {
     var n = state.rooms.filter(function (r) { return r !== 'front'; }).length;
@@ -751,24 +775,51 @@ html,body{overflow-x:hidden;max-width:100%}
     return '';
   }
   var timers = [];
-  function renderOffice() {
-    timers.forEach(clearTimeout); timers = [];
-    var ind = state.industry || 'other', o = $('office');
-    var name = state.industry === 'other' && state.other ? state.other : INDUSTRIES[ind].name;
-    o.innerHTML = '<div class="bo-office-head"><span>Your office · ' + name + '</span><span>' + (state.kind === 'cloud' ? 'Cloud' : 'Off-Cloud') + ' · sample</span></div>';
-    var keys = ORDER.filter(function (k) { return state.rooms.indexOf(k) >= 0; });
-    keys.forEach(function (k, i) {
-      var d = document.createElement('div'); d.className = 'bo-oroom';
-      d.innerHTML = '<h3>' + ROOMS[k].name + '<small>● working</small></h3>' + sample(k, ind);
-      o.appendChild(d);
-      timers.push(setTimeout(function () { d.classList.add('in'); }, 250 + i * 380));
+  function officeName() {
+    var ind = state.industry || 'other';
+    return state.industry === 'other' && state.other ? state.other : INDUSTRIES[ind].name;
+  }
+  // paint an office into a box; rooms already shown stay, new ones slide in, removed ones fade out
+  function paint(box, stagger) {
+    var ind = state.industry || 'other';
+    var head = box.querySelector('.bo-office-head');
+    if (!head) { head = document.createElement('div'); head.className = 'bo-office-head'; box.appendChild(head); }
+    head.innerHTML = '<span>Your office · ' + officeName() + '</span><span>' + (state.kind === 'cloud' ? 'Cloud' : state.kind === 'offcloud' ? 'Off-Cloud' : 'preview') + ' · sample</span>';
+    var want = ORDER.filter(function (k) { return state.rooms.indexOf(k) >= 0; });
+    box.querySelectorAll('.bo-oroom').forEach(function (el) {
+      if (want.indexOf(el.dataset.room) < 0) { el.classList.add('out'); setTimeout(function () { el.remove(); }, 260); }
     });
-    $('sideIndustry').textContent = name;
+    var n = 0;
+    want.forEach(function (k, i) {
+      var el = box.querySelector('.bo-oroom[data-room="' + k + '"]');
+      if (!el) {
+        el = document.createElement('div'); el.className = 'bo-oroom'; el.dataset.room = k;
+        el.innerHTML = '<h3>' + ROOMS[k].name + '<small>● working</small></h3>' + sample(k, ind);
+        var after = null;                                   // keep the room order
+        for (var j = i - 1; j >= 0 && !after; j--) after = box.querySelector('.bo-oroom[data-room="' + want[j] + '"]');
+        if (after && after.nextSibling) box.insertBefore(el, after.nextSibling); else if (after) box.appendChild(el); else box.insertBefore(el, head.nextSibling);
+        (function (e, d) { timers.push(setTimeout(function () { e.classList.add('in'); }, d)); })(el, stagger ? 200 + (n++) * 380 : 30);
+      }
+    });
+  }
+  function renderOffice() {
+    var o = $('office'); o.innerHTML = ''; paint(o, true);
+    var keys = ORDER.filter(function (k) { return state.rooms.indexOf(k) >= 0; });
+    $('sideIndustry').textContent = officeName();
     $('gets').innerHTML = keys.map(function (k) { return '<li><b>' + ROOMS[k].name + '</b> - ' + ROOMS[k].line + '</li>'; }).join('');
     var s = size(), kind = state.kind || 'offcloud';
     $('sidePlan').textContent = SIZE[s] + ' · ' + (kind === 'cloud' ? 'Cloud' : 'Off-Cloud');
     $('sidePrice').textContent = 'from ' + inr(PRICE[kind][s]) + ' / month' + (kind === 'cloud' ? ' with ' + TASKS[s].toLocaleString('en-IN') + ' AI tasks' : '') + ' + GST';
   }
+  function openFs() {
+    var f = $('officeFs'); f.innerHTML = ''; paint(f, true);
+    $('fsTitle').textContent = 'Your office · ' + officeName() + ' · ' + SIZE[size()];
+    $('fs').hidden = false; document.body.style.overflow = 'hidden'; $('fsClose').focus();
+  }
+  function closeFs() { $('fs').hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-fs]').forEach(function (b) { b.addEventListener('click', openFs); });
+  $('fsClose').addEventListener('click', closeFs);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('fs').hidden) closeFs(); });
   $('toRequest').addEventListener('click', function () { show(5); });
   $('share').addEventListener('click', function () {
     var u = location.origin + '/build?i=' + encodeURIComponent(state.industry || '') + '&r=' + encodeURIComponent(state.rooms.join(',')) + '&k=' + (state.kind || '');
@@ -865,6 +916,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </footer>
 
 <script src="shared.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/nav-auth.js" defer></script>
 </body>
 </html>
