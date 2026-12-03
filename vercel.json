@@ -101,6 +101,10 @@
   ],
   "rewrites": [
     {
+      "source": "/build",
+      "destination": "/build.html"
+    },
+    {
       "source": "/sales-partners",
       "destination": "/sales-partners.html"
     },

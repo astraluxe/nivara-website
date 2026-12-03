@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="/icon.png" />
+<link rel="apple-touch-icon" href="/icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Build your office · adris.tech</title>
+<meta name="description" content="Pick your industry and rooms and watch your digital office assemble - enquiries answered, quotes drafted, follow-ups remembered. Free demo, from Rs 9,999 a month." />
+
+<meta property="og:type"        content="website" />
+<meta property="og:title"       content="Build your office" />
+<meta property="og:description" content="Pick your industry and rooms - your digital office builds itself on screen." />
+<meta property="og:url"         content="https://adris.tech/build" />
+<meta property="og:image"       content="https://adris.tech/og-cover.png" />
+<meta name="twitter:card"       content="summary_large_image" />
+<meta name="twitter:creator"    content="@Amogh_Misra_" />
+<meta name="twitter:title"      content="Build your office" />
+<meta name="twitter:description" content="Your digital office, built in a minute." />
+<meta name="twitter:image"      content="https://adris.tech/og-cover.png" />
+<link rel="canonical" href="https://adris.tech/build" />
+<meta name="robots" content="index, follow" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="module-pages.css" />
+<link rel="stylesheet" href="backgrounds.css" />
+
+<style>
+/* ── Partner page ──────────────────────────────────────────── */
+
+/* Crumb: tighten top gap on this page */
+.crumb { padding-top: 10px; }
+
+/* Hero layout */
+.mhero { padding-top: clamp(24px,3vw,40px); padding-bottom: clamp(32px,4vw,56px); }
+.mhero-inner { max-width: 780px; }
+
+/* Eyebrow row inside hero */
+.ptnr-meta {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.ptnr-meta .sep { color: var(--muted-2); }
+
+.mhero-h {
+  font-size: clamp(44px, 7.5vw, 88px);
+  line-height: 0.91; letter-spacing: -0.04em;
+  font-weight: 500; color: var(--ink);
+  margin: 20px 0 22px;
+}
+.mhero-h em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+}
+.mhero-sub {
+  font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55;
+  color: var(--ink-2); max-width: 58ch; margin: 0 0 28px;
+}
+.mhero-ctas {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+
+/* Chevron background SVG positioning */
+.chevron-bg {
+  position: absolute; inset: 0;
+  overflow: hidden; pointer-events: none; z-index: 0;
+  opacity: 0.09; color: var(--ink);
+}
+.chevron-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ── Stats grid (same pattern as affiliates.html) ── */
+.aff-stats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px; background: var(--rule-strong);
+  border: 1px solid var(--rule-strong);
+}
+@media (max-width: 880px) { .aff-stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) { .aff-stats { grid-template-columns: 1fr; } }
+.aff-stat {
+  background: var(--paper); padding: 24px 28px 22px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.aff-stat .lbl {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted-2);
+}
+.aff-stat .val {
+  font-size: clamp(40px,5vw,64px); font-weight: 500;
+  letter-spacing: -0.04em; line-height: 0.95; color: var(--ink);
+}
+.aff-stat .sub {
+  margin-top: 4px; font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: 0.06em; color: var(--muted);
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule-strong);
+  border: 1px solid var(--rule-strong);
+  margin: clamp(48px, 6vw, 80px) 0;
+}
+@media (max-width: 640px) { .partner-grid { grid-template-columns: 1fr; } }
+.ptype-card.ptype-wide { grid-column: 1 / -1; }
+
+.ptype-card {
+  background: var(--paper);
+  padding: 32px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+  transition: background 0.18s;
+  position: relative;
+}
+.ptype-card:hover { background: var(--paper-2); }
+.ptype-card.selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.ptype-card input[type="radio"] { display: none; }
+
+.ptype-icon {
+  width: 36px; height: 36px;
+  background: var(--rule-strong);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-2);
+}
+.ptype-card.selected .ptype-icon {
+  background: rgba(255,255,255,.18);
+  color: var(--accent-ink);
+}
+.ptype-label {
+  font-size: 15px; font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ptype-card.selected .ptype-label { color: var(--accent-ink); }
+.ptype-desc {
+  font-size: 13px; line-height: 1.55;
+  color: var(--ink-2);
+}
+.ptype-card.selected .ptype-desc { color: rgba(255,255,255,.78); }
+.ptype-check {
+  position: absolute; top: 16px; right: 18px;
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.ptype-card.selected .ptype-check {
+  background: rgba(255,255,255,.22);
+  border-color: transparent;
+}
+.ptype-check::after {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: none;
+}
+.ptype-card.selected .ptype-check::after {
+  display: block;
+  background: var(--accent-ink);
+}
+
+/* Form */
+.partner-form-wrap {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 540px) { .pf-row { grid-template-columns: 1fr; } }
+
+.pf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pf-field label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pf-field input,
+.pf-field textarea,
+.pf-field select {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  padding: 12px 14px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.18s;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+.pf-field textarea { resize: vertical; min-height: 120px; }
+.pf-field input:focus,
+.pf-field textarea:focus,
+.pf-field select:focus {
+  border-color: var(--accent);
+}
+.pf-field input::placeholder,
+.pf-field textarea::placeholder { color: var(--muted-2); }
+
+.pf-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Submit */
+.partner-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 28px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+.partner-submit:hover { transform: translateY(-1px); }
+.partner-submit:hover .ps-arrow { transform: translate(2px,-2px); }
+.partner-submit:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.ps-arrow { transition: transform 0.2s ease; flex-shrink: 0; }
+.partner-submit .spin {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: var(--accent-ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+  flex-shrink: 0;
+}
+.partner-submit.loading .spin { display: block; }
+.partner-submit.loading .btn-label { display: none; }
+
+/* Success */
+.partner-success {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px 36px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  max-width: 520px;
+}
+.partner-success.visible { display: flex; }
+.partner-success .ok-icon {
+  width: 40px; height: 40px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.partner-success h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.partner-success p {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+}
+.partner-success .ok-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* What we're open to — button list */
+.open-btns {
+  margin-top: 36px;
+  border: 1px solid var(--rule-strong);
+}
+.open-btn {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  width: 100%;
+  background: var(--paper);
+  border: none;
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 22px 28px 22px 0;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+  text-decoration: none;
+  color: inherit;
+}
+.open-btn:last-child { border-bottom: none; }
+.open-btn:hover { background: var(--paper-2); }
+.ob-num {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted-2); padding-left: 28px; flex-shrink: 0;
+}
+.ob-body { display: flex; flex-direction: column; gap: 2px; }
+.ob-tag {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 2px;
+}
+.ob-title {
+  font-size: 16px; font-weight: 600;
+  letter-spacing: -0.02em; color: var(--ink);
+}
+.ob-desc {
+  font-size: 13px; color: var(--ink-2);
+  line-height: 1.5; margin-top: 4px; max-width: 60ch;
+}
+.ob-arrow {
+  flex-shrink: 0; margin-left: 24px;
+  color: var(--muted); transition: transform 0.15s, color 0.15s;
+}
+.open-btn:hover .ob-arrow { color: var(--ink); transform: translate(3px,-3px); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="nav-mark" aria-label="adris.tech home">
+      <svg class="logo" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+        <path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/>
+        <path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="currentColor"/>
+      </svg>
+      <span>adris<span style="color: var(--muted-2); font-weight: 400;">.tech</span></span>
+      <span class="dot"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#platform">Platform</a></li>
+      <li class="has-dropdown">
+        <a href="/#platform" style="display:inline-flex;align-items:center;">Modules<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/modules/krew"><span class="nav-dd-tag">01</span>Krew — AI Agents</a>
+            <a href="/modules/automation"><span class="nav-dd-tag">02</span>Automation</a>
+            <a href="/modules/coder"><span class="nav-dd-tag">03</span>Coder</a>
+            <a href="/modules/models"><span class="nav-dd-tag">04</span>Models</a>
+            <div class="nav-dd-sep"></div>
+            <a href="/modules/vault"><span class="nav-dd-tag">05</span>Vault</a>
+            <a href="/modules/guard"><span class="nav-dd-tag">06</span>Guard</a>
+            <a href="/modules/mesh"><span class="nav-dd-tag">07</span>Mesh</a>
+            <a href="/modules/brain"><span class="nav-dd-tag">08</span>Brain — Knowledge</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/build">Build your office</a></li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/bridge">Bridge</a></li>
+      <li><a href="/why-adris">Why adris</a></li>
+      <li><a href="/brief">Product brief</a></li>
+      <li class="has-dropdown">
+        <a href="/skull" style="display:inline-flex;align-items:center;"><span style="display:inline-flex;align-items:baseline;white-space:nowrap"><svg class="sk-ico" aria-hidden="true" viewBox="0 0 9 9" width="12" height="12" shape-rendering="crispEdges" style="vertical-align:-2px;margin-right:5px;fill:currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></svg>skull</span><span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/skull"><span class="nav-dd-tag">01</span>Overview</a>
+            <a href="/skull#services"><span class="nav-dd-tag">02</span>Services</a>
+            <a href="/skull#blog"><span class="nav-dd-tag">03</span>Research blog</a>
+            <a href="/skull#open-source"><span class="nav-dd-tag">04</span>Open source</a>
+            <div class="nav-dd-sep"></div>
+            <a href="/skull#rules"><span class="nav-dd-tag">05</span>How we work</a>
+            <a href="/skull#check"><span class="nav-dd-tag">06</span>Free security check</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/sales-partners">Partners</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a id="navSignIn" href="/signin" style="padding:7px 14px;border:1px solid var(--rule-strong);border-radius:8px;font-size:12px;font-weight:500;color:var(--ink);text-decoration:none;transition:all .15s;white-space:nowrap;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--rule-strong)';this.style.color='var(--ink)'">Sign in</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="tt-track">
+          <span class="tt-thumb" aria-hidden="true"></span>
+          <span class="tt-l tt-paper">Paper</span>
+          <span class="tt-l tt-ink">Ink</span>
+        </span>
+      </button>
+      <a href="/pricing" class="btn">See plans</a>
+      <button class="nav-ham" id="navHam" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="bo-main" id="top">
+  <section class="bo-hero">
+    <p class="bo-eyebrow">Build your office</p>
+    <h1 class="bo-title">Your office, <em>built in a minute.</em></h1>
+    <p class="bo-lead">Pick your industry and the rooms you need. Watch your digital office assemble with sample work from
+      your trade &mdash; every enquiry answered, every quote drafted, every follow-up remembered. You approve everything.</p>
+    <ol class="bo-steps" aria-label="Steps">
+      <li data-step="1" class="on">Industry</li><li data-step="2">Rooms</li><li data-step="3">Where it runs</li><li data-step="4">Your office</li><li data-step="5">Request access</li>
+    </ol>
+  </section>
+
+  <!-- STEP 1: industry -->
+  <section class="bo-panel" id="s1" data-panel="1">
+    <h2 class="bo-h2">1. What does your business do?</h2>
+    <div class="bo-tiles" id="industries"></div>
+    <div class="bo-other" id="otherBox" hidden>
+      <label for="otherText">Tell us in a few words</label>
+      <input id="otherText" maxlength="120" placeholder="e.g. we make packaging for food companies" />
+      <button class="btn" type="button" id="otherGo">Continue</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: rooms -->
+  <section class="bo-panel" id="s2" data-panel="2" hidden>
+    <h2 class="bo-h2">2. Which rooms should your office have?</h2>
+    <p class="bo-sub">We ticked the ones businesses like yours use most. The <b>Front desk</b> &mdash; one Inbox where you approve everything, also on your phone &mdash; is always included.</p>
+    <div class="bo-two">
+      <div class="bo-rooms" id="rooms"></div>
+      <div class="bo-live">
+        <div class="bo-live-head"><span>Live preview &middot; your office</span><button type="button" class="bo-link bo-fsbtn" data-fs>Full screen</button></div>
+        <div class="bo-office bo-office-sm" id="office2"></div>
+      </div>
+    </div>
+    <div class="bo-bar">
+      <span id="planCount" class="bo-plan"></span>
+      <span class="bo-spacer"></span>
+      <button class="btn ghost" type="button" data-back="1">Back</button>
+      <button class="btn" type="button" id="toKind">Continue</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: off-cloud / cloud -->
+  <section class="bo-panel" id="s3" data-panel="3" hidden>
+    <h2 class="bo-h2">3. Where should it run?</h2>
+    <div class="bo-kinds">
+      <button class="bo-kind" type="button" data-kind="offcloud">
+        <span class="bo-kind-tag">Off-Cloud</span>
+        <span class="bo-kind-title">On your computer</span>
+        <span class="bo-kind-line">Your data stays with you. Runs while your computer is on.</span>
+        <ul>
+          <li>Windows 10/11, 8 GB RAM (16 GB recommended), 10 GB free</li>
+          <li>Your computer on during office hours, steady internet</li>
+          <li>An AI key &mdash; our setup gets you a free one in 2 minutes</li>
+        </ul>
+        <span class="bo-kind-price">from &#8377;9,999 / month</span>
+      </button>
+      <button class="bo-kind" type="button" data-kind="cloud">
+        <span class="bo-kind-tag">Cloud</span>
+        <span class="bo-kind-title">We run it for you</span>
+        <span class="bo-kind-line">Nothing to install. Works 24 &times; 7 from your phone or browser.</span>
+        <ul>
+          <li>Just your phone or browser and your business email login</li>
+          <li>AI included every month (1,500 tasks on Starter)</li>
+          <li>Runs on our servers in India, encrypted</li>
+        </ul>
+        <span class="bo-kind-price">from &#8377;12,499 / month</span>
+      </button>
+    </div>
+    <p class="bo-sub bo-which"><b>Which is right for me?</b> Your computer is on all day and you want your data only with you &rarr; Off-Cloud. You want it working round the clock with nothing to install &rarr; Cloud. You can switch later.</p>
+    <div class="bo-bar"><span class="bo-spacer"></span><button class="btn ghost" type="button" data-back="2">Back</button></div>
+  </section>
+
+  <!-- STEP 4: the office -->
+  <section class="bo-panel" id="s4" data-panel="4" hidden>
+    <div class="bo-office-wrap">
+      <div class="bo-office" id="office" aria-live="polite"></div>
+      <aside class="bo-side">
+        <p class="bo-eyebrow" id="sideIndustry"></p>
+        <h2 class="bo-h2">What you get</h2>
+        <ul class="bo-gets" id="gets"></ul>
+        <div class="bo-planbox">
+          <span id="sidePlan"></span>
+          <span class="bo-soft">Free demo &middot; <span id="sidePrice"></span></span>
+        </div>
+        <button class="btn bo-wide" type="button" id="toRequest">Request access</button>
+        <button class="bo-link" type="button" data-fs>See it full screen</button>
+        <button class="bo-link" type="button" id="share">Share this office</button>
+        <span class="bo-shared" id="shared" hidden>Link copied</span>
+        <button class="bo-link" type="button" data-back="2">Change rooms</button>
+        <p class="bo-note">Everything shown is <b>sample</b> work for your industry.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STEP 5: request access -->
+  <section class="bo-panel" id="s5" data-panel="5" hidden>
+    <div class="bo-req">
+      <div>
+        <h2 class="bo-h2">5. Request access</h2>
+        <p class="bo-sub">We check every request and reply within one working day with your personal demo. No payment details needed.</p>
+        <div class="bo-picked" id="picked"></div>
+        <ol class="bo-next">
+          <li>We check your company (a real business with a website).</li>
+          <li>You get your demo: <b>Off-Cloud</b> &mdash; a personal download, 14 days on your computer; <b>Cloud</b> &mdash; your office online, 7 days.</li>
+          <li>Connect your business email &mdash; your real enquiries get draft replies and quotes. Nothing is sent without your click.</li>
+          <li>Like it? Choose a plan. Your office and its data carry on.</li>
+        </ol>
+      </div>
+      <form id="reqForm" class="bo-form" novalidate>
+        <label>Your name<input id="f-name" maxlength="120" autocomplete="name" required /></label>
+        <label>Company<input id="f-company" maxlength="160" autocomplete="organization" required /></label>
+        <label>Company website<input id="f-site" maxlength="200" placeholder="www.yourcompany.com" required /></label>
+        <label>City<input id="f-city" maxlength="80" autocomplete="address-level2" required /></label>
+        <label>Phone (WhatsApp)<input id="f-phone" maxlength="20" inputmode="tel" autocomplete="tel" required /></label>
+        <label>Work email<input id="f-email" maxlength="160" type="email" autocomplete="email" required /></label>
+        <label>Your role
+          <select id="f-role"><option>Owner</option><option>Director / partner</option><option>Manager</option><option>Other</option></select>
+        </label>
+        <label class="bo-check"><input type="checkbox" id="f-terms" required /> I agree to the <a href="/terms" target="_blank">terms</a> and <a href="/privacy" target="_blank">privacy policy</a>.</label>
+        <p class="bo-err" id="f-err" hidden></p>
+        <button class="btn bo-wide" type="submit" id="f-btn">Request access</button>
+        <button class="bo-link" type="button" data-back="4">Back to my office</button>
+      </form>
+      <div class="bo-done" id="reqDone" hidden>
+        <h2 class="bo-h2">Thank you &mdash; request received.</h2>
+        <p>We check every request and reply within one working day with your personal demo.</p>
+        <p>Want to talk now? <a href="https://wa.me/917619530988?text=Hi%2C%20I%20just%20built%20my%20office%20on%20adris.tech" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+        <p><a href="/pricing">See all plans</a></p>
+      </div>
+    </div>
+  </section>
+  <div class="bo-fs" id="fs" hidden role="dialog" aria-label="Your office, full screen">
+    <div class="bo-fs-bar"><span id="fsTitle"></span><button type="button" class="btn" id="fsClose">Close</button></div>
+    <div class="bo-office bo-office-fs" id="officeFs"></div>
+  </div>
+</main>
+
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.bo-other[hidden]{display:none}
+.bo-main{max-width:var(--max);margin:0 auto;padding:clamp(56px,8vw,96px) var(--pad-x) 80px}
+.bo-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.bo-title{overflow-wrap:anywhere;font-size:clamp(34px,6vw,72px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;font-weight:600}
+.bo-title em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--accent)}
+.bo-lead{max-width:640px;color:var(--muted);font-size:17px;line-height:1.55;margin:0 0 28px}
+.bo-steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 36px}
+.bo-steps li{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:7px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--muted)}
+.bo-steps li.on{border-color:var(--ink);color:var(--ink)}
+.bo-steps li.done{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bo-panel{border-top:1px solid var(--rule);padding-top:32px}
+.bo-h2{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.01em;margin:0 0 18px}
+.bo-sub{color:var(--muted);max-width:720px;line-height:1.55;margin:-6px 0 22px}
+.bo-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.bo-tile{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule-strong);padding:18px;min-height:120px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s;background:var(--paper)}
+.bo-tile:hover,.bo-tile:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
+.bo-tile b{font-size:16px;font-weight:600}
+.bo-tile span{font-size:13px;color:var(--muted);line-height:1.45}
+.bo-tile i{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--accent)}
+.bo-other{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.bo-other label{display:block;width:100%;font-size:13px;color:var(--muted)}
+.bo-other input{flex:1;min-width:240px}
+.bo-main input,.bo-main select{font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);border-radius:8px;width:100%;box-sizing:border-box;margin-top:6px}
+.bo-main input:focus,.bo-main select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.bo-rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.bo-room{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--rule-strong);padding:16px;cursor:pointer;transition:border-color .15s;background:var(--paper)}
+.bo-room:hover{border-color:var(--ink)}
+.bo-room.on{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.bo-room input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.bo-room b{display:block;font-weight:600;margin-bottom:4px}
+.bo-room span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.bo-room em{display:block;font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--muted-2);margin-top:6px}
+.bo-room.fixed{cursor:default;opacity:.85}
+.bo-bar{display:flex;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.bo-spacer{flex:1}
+.bo-plan{font-family:var(--font-mono);font-size:12px;padding:8px 12px;border:1px solid var(--rule);border-radius:999px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule-strong)}
+.bo-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bo-kind{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule-strong);padding:24px;display:flex;flex-direction:column;gap:8px;background:var(--paper);transition:border-color .15s,transform .15s}
+.bo-kind:hover,.bo-kind:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
+.bo-kind-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.bo-kind-title{font-size:22px;font-weight:600}
+.bo-kind-line{color:var(--muted);line-height:1.5}
+.bo-kind ul{margin:6px 0 4px;padding-left:18px;color:var(--ink-2);font-size:14px;line-height:1.6}
+.bo-kind-price{font-family:var(--font-mono);font-size:13px;margin-top:auto;padding-top:8px;border-top:1px solid var(--rule)}
+.bo-which{margin-top:18px}
+.bo-office-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bo-office{border:1px solid var(--rule-strong);background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/28px 28px;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;min-height:420px;align-content:start}
+.bo-office-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bo-oroom{background:var(--paper);border:1px solid var(--ink);padding:14px;min-height:170px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .3s ease,transform .3s ease}
+.bo-oroom.in{opacity:1;transform:none}
+.bo-oroom h3{margin:0;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.bo-oroom h3 small{font-family:var(--font-mono);font-size:10px;font-weight:400;color:#1a8f5a;letter-spacing:.06em}
+.bo-card{border:1px solid var(--rule);padding:9px 10px;font-size:12.5px;line-height:1.45;background:var(--paper-2)}
+.bo-card .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bo-card .ok{display:inline-block;margin-top:6px;font-family:var(--font-mono);font-size:10px;padding:3px 7px;background:var(--ink);color:var(--paper)}
+.bo-typing::after{content:"";display:inline-block;width:6px;height:12px;background:var(--accent);margin-left:3px;vertical-align:-1px;animation:bo-blink 1s steps(2) infinite}
+@keyframes bo-blink{50%{opacity:0}}
+.bo-side{position:sticky;top:90px;border:1px solid var(--rule-strong);padding:22px;background:var(--paper)}
+.bo-gets{padding-left:18px;margin:0 0 18px;line-height:1.55;font-size:14px}
+.bo-gets li{margin-bottom:6px}
+.bo-planbox{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:16px;font-weight:600}
+.bo-soft{font-weight:400;font-size:13px;color:var(--muted)}
+.bo-wide{width:100%;justify-content:center;margin-bottom:10px}
+.bo-link{all:unset;cursor:pointer;display:block;font-size:13px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;margin:6px 0}
+.bo-shared{font-size:12px;color:#1a8f5a}
+.bo-note{font-size:12px;color:var(--muted);margin:14px 0 0}
+.bo-req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:start}
+.bo-picked{border:1px solid var(--rule);padding:14px;margin:0 0 18px;font-size:14px;line-height:1.55}
+.bo-next{padding-left:18px;color:var(--ink-2);line-height:1.6;font-size:14px}
+.bo-form{display:flex;flex-direction:column;gap:12px}
+.bo-form label{font-size:13px;color:var(--muted)}
+.bo-check{display:flex !important;gap:10px;align-items:flex-start;color:var(--ink-2) !important}
+.bo-check input{width:18px !important;height:18px;margin:2px 0 0 !important;flex:none}
+.bo-err{color:#c0392b;font-size:13px;margin:0}
+.bo-done{border:1px solid var(--ink);padding:24px}
+.bo-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.bo-two .bo-rooms{grid-template-columns:1fr}
+.bo-live{position:sticky;top:84px}
+.bo-live-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.bo-fsbtn{margin:0;font-family:var(--font-sans);text-transform:none;letter-spacing:0}
+.bo-office-sm{min-height:320px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.bo-oroom.out{opacity:0;transform:scale(.96)}
+.bo-fs{position:fixed;inset:0;z-index:1000;background:var(--paper);display:flex;flex-direction:column;padding:18px clamp(14px,3vw,36px)}
+.bo-fs[hidden]{display:none}
+.bo-fs-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:600}
+.bo-office-fs{flex:1;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+@media (max-width:900px){.bo-two{grid-template-columns:1fr}.bo-live{position:static}}
+@media (max-width:900px){
+  .bo-office-wrap,.bo-req{grid-template-columns:1fr}
+  .bo-side{position:static}
+  .bo-office{grid-template-columns:1fr}
+  .bo-oroom{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.bo-oroom,.bo-tile,.bo-kind{transition:none}.bo-typing::after{animation:none}}
+</style>
+<script>
+(function () {
+  var SUPA_URL = 'https://xkkqcqsacgdrfwbwdqsp.supabase.co';
+  var SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
+
+  // Rooms: one result line each, what it needs, and sample work (filled per industry below)
+  var ROOMS = {
+    front:    {name: 'Front desk', line: 'One Inbox where you approve everything - also on your phone.', needs: 'Always included', fixed: true},
+    enquiry:  {name: 'Enquiries & quotations', line: 'Every enquiry answered and quoted the same day. You approve each one.', needs: 'Needs: your business email'},
+    followup: {name: 'Follow-ups', line: 'No lead, quotation or payment reminder forgotten.', needs: 'Needs: your business email'},
+    whatsapp: {name: 'WhatsApp desk', line: 'Customer questions answered from your WhatsApp Business. Staff only approve.', needs: 'Needs: WhatsApp Business number + Meta approval'},
+    orders:   {name: 'Orders & dispatch', line: 'Every order tracked from PO to delivery; customers told where it is.', needs: 'Needs: your order sheet or email'},
+    accounts: {name: 'Accounts & invoices', line: 'GST invoices, payments due and monthly statements.', needs: 'Needs: your price list and GSTIN'},
+    tenders:  {name: 'Tenders', line: 'GeM / CPPP tenders found, checked and prepared.', needs: 'Needs: your products, your GeM login'},
+    purchase: {name: 'Purchase', line: 'Supplier quotes collected and compared.', needs: 'Needs: your supplier list'},
+    reports:  {name: 'Owner reports', line: 'A Monday report on WhatsApp: sales, pending, collections.', needs: 'Nothing extra'}
+  };
+  var ORDER = ['front', 'enquiry', 'followup', 'whatsapp', 'orders', 'accounts', 'tenders', 'purchase', 'reports'];
+
+  var INDUSTRIES = {
+    construction: {name: 'Construction & PEB', blurb: 'Contractors, PEB, structural steel, interiors', pick: ['enquiry', 'followup', 'tenders'],
+      item: 'a 40 x 60 m PEB warehouse shed', client: 'a logistics park in Chakan', unit: 'Rs 1,850 / sq m', order: 'Columns batch 2 - dispatched to site'},
+    textiles: {name: 'Textiles & garments', blurb: 'Mills, garment makers, exporters, traders', pick: ['enquiry', 'followup', 'orders'],
+      item: '5,000 m of 60s cotton poplin, dyed navy', client: 'a kurta brand in Jaipur', unit: 'Rs 142 / m', order: 'Sample swatches - couriered, arrives Fri'},
+    engineering: {name: 'Engineering & manufacturing', blurb: 'Machined parts, pumps, valves, fabrication', pick: ['enquiry', 'followup', 'tenders'],
+      item: '200 nos. 2-inch SS304 ball valves', client: 'a pharma plant in Baddi', unit: 'Rs 1,240 / no.', order: 'PO 4471 - machining 70% done'},
+    trading: {name: 'Trading & distribution', blurb: 'Distributors, wholesalers, dealers', pick: ['enquiry', 'followup', 'whatsapp'],
+      item: '50 cartons of LED panel lights, 18 W', client: 'an electrical retailer in Pune', unit: 'Rs 465 / pc', order: 'Invoice 2219 - out for delivery'},
+    clinic: {name: 'Clinics & diagnostics', blurb: 'Clinics, labs, diagnostic centres', pick: ['whatsapp', 'followup', 'reports'],
+      item: 'a full body health check for 30 employees', client: 'an IT company in Whitefield', unit: 'Rs 2,100 / person', order: 'Reports - 28 of 30 sent'},
+    logistics: {name: 'Logistics & transport', blurb: 'Transporters, freight, warehousing', pick: ['enquiry', 'followup', 'orders'],
+      item: 'a 32 ft container, Bhiwandi to Chennai', client: 'a home appliances brand', unit: 'Rs 58,000 / trip', order: 'Trip 1182 - crossed Hubli'},
+    other: {name: 'Something else', blurb: 'Tell us in a few words', pick: ['enquiry', 'followup', 'reports'],
+      item: 'your product', client: 'a new customer', unit: 'your price', order: 'Order 1024 - on schedule'}
+  };
+
+  var PRICE = { offcloud: [9999, 19999, 34999], cloud: [12499, 27999, 49999] };
+  var TASKS = [1500, 5000, 15000];
+  var state = { industry: null, other: '', rooms: [], kind: null };
+  try { var saved = JSON.parse(localStorage.getItem('bo-state') || 'null'); if (saved && saved.industry) state = saved; } catch (e) {}
+  function save() { try { localStorage.setItem('bo-state', JSON.stringify(state)); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function inr(n) { return 'Rs ' + n.toLocaleString('en-IN'); }
+  function size() { var n = state.rooms.filter(function (r) { return r !== 'front'; }).length; return n <= 3 ? 0 : n <= 6 ? 1 : 2; }
+  var SIZE = ['Starter (1-3 rooms)', 'Growth (4-6 rooms)', 'Business (7+ rooms)'];
+
+  function show(step) {
+    document.querySelectorAll('.bo-panel').forEach(function (p) { p.hidden = String(p.dataset.panel) !== String(step); });
+    document.querySelectorAll('.bo-steps li').forEach(function (li) {
+      var s = +li.dataset.step; li.className = s < step ? 'done' : (s === step ? 'on' : '');
+    });
+    var panel = document.querySelector('[data-panel="' + step + '"]');
+    if (panel && step > 1) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (step === 4) renderOffice();
+    if (step === 5) renderPicked();
+  }
+
+  // step 1
+  Object.keys(INDUSTRIES).forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'bo-tile';
+    b.innerHTML = '<i>' + (k === 'other' ? 'Other' : 'Industry') + '</i><b>' + INDUSTRIES[k].name + '</b><span>' + INDUSTRIES[k].blurb + '</span>';
+    b.addEventListener('click', function () {
+      state.industry = k; state.rooms = ['front'].concat(INDUSTRIES[k].pick); save();
+      if (k === 'other') { $('otherBox').hidden = false; $('otherText').focus(); return; }
+      renderRooms(); show(2);
+    });
+    $('industries').appendChild(b);
+  });
+  $('otherGo').addEventListener('click', function () { state.other = $('otherText').value.trim().slice(0, 120); save(); renderRooms(); show(2); });
+
+  // step 2
+  function renderRooms() {
+    var box = $('rooms'); box.innerHTML = '';
+    ORDER.forEach(function (k) {
+      var r = ROOMS[k], on = state.rooms.indexOf(k) >= 0;
+      var l = document.createElement('label'); l.className = 'bo-room' + (on ? ' on' : '') + (r.fixed ? ' fixed' : '');
+      l.innerHTML = '<input type="checkbox" ' + (on ? 'checked ' : '') + (r.fixed ? 'disabled ' : '') + '/><div><b>' + r.name + '</b><span>' + r.line + '</span><em>' + r.needs + '</em></div>';
+      if (!r.fixed) l.querySelector('input').addEventListener('change', function (ev) {
+        if (ev.target.checked) { if (state.rooms.indexOf(k) < 0) state.rooms.push(k); } else { state.rooms = state.rooms.filter(function (x) { return x !== k; }); }
+        l.classList.toggle('on', ev.target.checked); save(); count(); paint($('office2'), false);
+      });
+      box.appendChild(l);
+    });
+    count();
+    var o2 = $('office2'); o2.innerHTML = ''; paint(o2, true);
+  }
+  function count() {
+    var n = state.rooms.filter(function (r) { return r !== 'front'; }).length;
+    $('planCount').textContent = n + ' room' + (n === 1 ? '' : 's') + ' + Front desk  ·  ' + SIZE[size()];
+    $('toKind').disabled = n === 0;
+  }
+  $('toKind').addEventListener('click', function () { show(3); });
+
+  // step 3
+  document.querySelectorAll('.bo-kind').forEach(function (b) {
+    b.addEventListener('click', function () { state.kind = b.dataset.kind; save(); show(4); });
+  });
+
+  // step 4: the office assembles, each room with sample work
+  function sample(k, ind) {
+    var I = INDUSTRIES[ind];
+    switch (k) {
+      case 'front': return '<div class="bo-card"><span class="k">Waiting for you</span><br>Quote for ' + I.client + ' - ready to send<br><span class="ok">Approve</span></div>';
+      case 'enquiry': return '<div class="bo-card"><span class="k">New enquiry · 10:42</span><br>"Need a price for ' + I.item + '."</div><div class="bo-card bo-typing"><span class="k">Draft reply + quote</span><br>' + I.unit + ', delivery in 10 days, GST extra</div>';
+      case 'followup': return '<div class="bo-card"><span class="k">Due today</span><br>' + I.client + ' - quote sent 3 days ago, no reply. Reminder drafted.</div>';
+      case 'whatsapp': return '<div class="bo-card"><span class="k">WhatsApp · 08:15</span><br>"Is it available this week?"</div><div class="bo-card bo-typing"><span class="k">Suggested answer</span><br>Yes - can deliver by Thursday.</div>';
+      case 'orders': return '<div class="bo-card"><span class="k">Order status</span><br>' + I.order + '<br><span class="ok">Customer told</span></div>';
+      case 'accounts': return '<div class="bo-card"><span class="k">Payments due</span><br>3 invoices, Rs 4.2 lakh - 1 overdue 12 days. Reminder ready.</div>';
+      case 'tenders': return '<div class="bo-card"><span class="k">Tender match</span><br>GeM bid for ' + I.item + ' - closes in 6 days. Checklist ready.</div>';
+      case 'purchase': return '<div class="bo-card"><span class="k">Supplier quotes</span><br>3 of 4 received - cheapest Rs 38,400, 5-day delivery.</div>';
+      case 'reports': return '<div class="bo-card"><span class="k">Monday report</span><br>Enquiries 23 · quotes 17 · won 4 · pending payments Rs 6.1 lakh</div>';
+    }
+    return '';
+  }
+  var timers = [];
+  function officeName() {
+    var ind = state.industry || 'other';
+    return state.industry === 'other' && state.other ? state.other : INDUSTRIES[ind].name;
+  }
+  // paint an office into a box; rooms already shown stay, new ones slide in, removed ones fade out
+  function paint(box, stagger) {
+    var ind = state.industry || 'other';
+    var head = box.querySelector('.bo-office-head');
+    if (!head) { head = document.createElement('div'); head.className = 'bo-office-head'; box.appendChild(head); }
+    head.innerHTML = '<span>Your office · ' + officeName() + '</span><span>' + (state.kind === 'cloud' ? 'Cloud' : state.kind === 'offcloud' ? 'Off-Cloud' : 'preview') + ' · sample</span>';
+    var want = ORDER.filter(function (k) { return state.rooms.indexOf(k) >= 0; });
+    box.querySelectorAll('.bo-oroom').forEach(function (el) {
+      if (want.indexOf(el.dataset.room) < 0) { el.classList.add('out'); setTimeout(function () { el.remove(); }, 260); }
+    });
+    var n = 0;
+    want.forEach(function (k, i) {
+      var el = box.querySelector('.bo-oroom[data-room="' + k + '"]');
+      if (!el) {
+        el = document.createElement('div'); el.className = 'bo-oroom'; el.dataset.room = k;
+        el.innerHTML = '<h3>' + ROOMS[k].name + '<small>● working</small></h3>' + sample(k, ind);
+        var after = null;                                   // keep the room order
+        for (var j = i - 1; j >= 0 && !after; j--) after = box.querySelector('.bo-oroom[data-room="' + want[j] + '"]');
+        if (after && after.nextSibling) box.insertBefore(el, after.nextSibling); else if (after) box.appendChild(el); else box.insertBefore(el, head.nextSibling);
+        (function (e, d) { timers.push(setTimeout(function () { e.classList.add('in'); }, d)); })(el, stagger ? 200 + (n++) * 380 : 30);
+      }
+    });
+  }
+  function renderOffice() {
+    var o = $('office'); o.innerHTML = ''; paint(o, true);
+    var keys = ORDER.filter(function (k) { return state.rooms.indexOf(k) >= 0; });
+    $('sideIndustry').textContent = officeName();
+    $('gets').innerHTML = keys.map(function (k) { return '<li><b>' + ROOMS[k].name + '</b> - ' + ROOMS[k].line + '</li>'; }).join('');
+    var s = size(), kind = state.kind || 'offcloud';
+    $('sidePlan').textContent = SIZE[s] + ' · ' + (kind === 'cloud' ? 'Cloud' : 'Off-Cloud');
+    $('sidePrice').textContent = 'from ' + inr(PRICE[kind][s]) + ' / month' + (kind === 'cloud' ? ' with ' + TASKS[s].toLocaleString('en-IN') + ' AI tasks' : '') + ' + GST';
+  }
+  function openFs() {
+    var f = $('officeFs'); f.innerHTML = ''; paint(f, true);
+    $('fsTitle').textContent = 'Your office · ' + officeName() + ' · ' + SIZE[size()];
+    $('fs').hidden = false; document.body.style.overflow = 'hidden'; $('fsClose').focus();
+  }
+  function closeFs() { $('fs').hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-fs]').forEach(function (b) { b.addEventListener('click', openFs); });
+  $('fsClose').addEventListener('click', closeFs);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('fs').hidden) closeFs(); });
+  $('toRequest').addEventListener('click', function () { show(5); });
+  $('share').addEventListener('click', function () {
+    var u = location.origin + '/build?i=' + encodeURIComponent(state.industry || '') + '&r=' + encodeURIComponent(state.rooms.join(',')) + '&k=' + (state.kind || '');
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { $('shared').hidden = false; }, function () { prompt('Copy this link', u); });
+  });
+
+  // step 5
+  function renderPicked() {
+    var ind = INDUSTRIES[state.industry || 'other'];
+    $('picked').innerHTML = '<b>Your office:</b> ' + (state.industry === 'other' && state.other ? state.other : ind.name) + ' · ' +
+      state.rooms.map(function (k) { return ROOMS[k].name; }).join(', ') + ' · ' + (state.kind === 'cloud' ? 'Cloud' : 'Off-Cloud') + ' · ' + SIZE[size()];
+  }
+  $('reqForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = function (id) { return $(id).value.trim(); };
+    var name = v('f-name'), company = v('f-company'), site = v('f-site'), city = v('f-city'), phone = v('f-phone'), email = v('f-email');
+    var err = $('f-err');
+    if (!name || !company || site.length < 4 || !city || phone.replace(/\D/g, '').length < 10 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !$('f-terms').checked) {
+      err.textContent = 'Please fill every field (a 10-digit phone, a valid email) and tick the terms.'; err.hidden = false; return;
+    }
+    err.hidden = true; var btn = $('f-btn'); btn.disabled = true;
+    var desc = ['OFFICE ACCESS REQUEST',
+      'Industry: ' + (state.industry || 'other') + (state.other ? ' (' + state.other + ')' : ''),
+      'Rooms: ' + state.rooms.join(','),
+      'Kind: ' + (state.kind || 'offcloud'),
+      'Plan: ' + SIZE[size()],
+      'Website: ' + site, 'City: ' + city, 'Phone: ' + phone, 'Role: ' + $('f-role').value].join('\n');
+    fetch(SUPA_URL + '/rest/v1/partner_requests', { method: 'POST', headers: { 'apikey': SUPA_ANON, 'Authorization': 'Bearer ' + SUPA_ANON,
+      'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ name: name.slice(0, 120), company: company.slice(0, 160), email: email.slice(0, 160), partnership_type: 'other',
+        description: desc.slice(0, 1500), product_url: site.slice(0, 200) }) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); $('reqForm').hidden = true; $('reqDone').hidden = false; })
+      .catch(function () { err.textContent = 'Could not send just now - please try again in a minute, or write to founder@adris.tech.'; err.hidden = false; })
+      .finally(function () { btn.disabled = false; });
+  });
+
+  document.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.back); }); });
+
+  // shared link: /build?i=textiles&r=front,enquiry&k=cloud
+  var q = new URLSearchParams(location.search);
+  if (q.get('i') && INDUSTRIES[q.get('i')]) {
+    state.industry = q.get('i');
+    state.rooms = (q.get('r') || '').split(',').filter(function (k) { return ROOMS[k]; });
+    if (state.rooms.indexOf('front') < 0) state.rooms.unshift('front');
+    if (state.rooms.length < 2) state.rooms = ['front'].concat(INDUSTRIES[state.industry].pick);
+    state.kind = q.get('k') === 'cloud' ? 'cloud' : (q.get('k') === 'offcloud' ? 'offcloud' : null);
+    renderRooms(); show(state.kind ? 4 : 2);
+  } else if (state.industry && state.kind) { renderRooms(); show(4); }
+})();
+</script>
+
+<footer data-screen-label="05 Footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand-mark" href="/">
+          <svg class="flogo" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+            <path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/>
+            <path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="currentColor"/>
+          </svg>
+          <span>adris</span><span class="dot"></span>
+        </a>
+        <span class="tag">tech / blr</span>
+      </div>
+      <div>
+        <h3>Partner</h3>
+        <ul>
+          <li><a href="/partner#open-to">What we're open to</a></li>
+          <li><a href="/partner#apply">Submit a request</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Platform</h3>
+        <ul>
+          <li><a href="/#platform">About</a></li>
+          <li><a href="/#platform">Modules</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/download">Download</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="/partner">Partner page</a></li>
+          <li><a href="/sales-partners">Sales partners</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="meta">© 2026 adris.tech · Bengaluru, India</span>
+      <span class="meta">Built in Bengaluru · Made for India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/nav-auth.js" defer></script>
+</body>
+</html>
