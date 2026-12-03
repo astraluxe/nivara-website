@@ -892,10 +892,16 @@ function need() {
     : 'Finish this step first.';
 }
 let tt = 0;
-function tellNeed(msg) {
-  const t = $('boToast'); t.textContent = msg || need(); t.hidden = false;
+function toast(msg) {
+  const t = $('boToast'); t.textContent = msg; t.hidden = false;
   clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3200);
-  const p = document.querySelector('[data-panel="' + unlocked() + '"]'); if (p && unlocked() !== cur) show(unlocked());
+}
+// 3 Dec 2026 (the owner: clicking "Own hardware" on step 5 jumped to Request access): only a LOCKED step's click moves
+// you - back to the step that still needs a choice, never forward; a plain notice (e.g. the switch) stays put
+function tellNeed() {
+  toast(need());
+  const u = unlocked();
+  if (u < cur) show(u);
 }
 document.querySelectorAll('.bo-steps button').forEach((b) => b.addEventListener('click', () => {
   if (+b.dataset.step > unlocked()) { tellNeed(); return; } show(+b.dataset.step);
@@ -999,7 +1005,7 @@ function switchKind(k) {
   state.kind = k; save(); paintKinds();
   if (cur === 4) renderOffice(); if (cur === 5) calc();
   [s2, s4, sfs].forEach((x) => x && x.set(screenState()));
-  tellNeed(k === 'cloud' ? 'Switched to Cloud - we run it for you.' : 'Switched to your own hardware (Off-Cloud).');
+  toast(k === 'cloud' ? 'Switched to Cloud - we run it for you.' : 'Switched to your own hardware (Off-Cloud).');
 }
 function openFs() {
   $('fs').hidden = false; document.body.style.overflow = 'hidden';
