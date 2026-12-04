@@ -1,4 +1,4 @@
-# adris.tech — everything here is public marketing.
+# adris.tech - everything here is public marketing.
 User-agent: *
 Allow: /
 

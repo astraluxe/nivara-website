@@ -1,12 +1,12 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   /api/reviews — the head dashboard's write path for testimonials.
+   /api/reviews - the head dashboard's write path for testimonials.
 
    WHY NOT A DATABASE
    A testimonial is a few hundred bytes of public marketing copy that changes
    maybe once a month and is read on every homepage load. Putting it in Postgres
    would mean a network round trip on the site's busiest page, a runtime
    dependency that can be down while the rest of the site is fine, and a table to
-   secure — to store less data than this comment. So the reviews live in
+   secure - to store less data than this comment. So the reviews live in
    /reviews.json, committed to the repo. The pages read it straight off the CDN
    for nothing, and this endpoint is the only thing that ever writes it.
 
@@ -15,7 +15,7 @@
    database, and the dashboard says so rather than pretending the save failed.
 
    WHO MAY WRITE
-   Head admins only, and this endpoint does not decide that for itself — it
+   Head admins only, and this endpoint does not decide that for itself - it
    forwards the caller's Supabase token to the existing admin-data function and
    trusts its verdict. There is exactly one definition of "head admin" in this
    system and it stays in Supabase; a second list here would drift, and the day
@@ -111,7 +111,7 @@ export default async function handler(req) {
       if (parsed && typeof parsed === 'object') doc = parsed;
       if (!Array.isArray(doc.reviews)) doc.reviews = [];
     } catch {
-      return json({ error: 'reviews.json on GitHub is not valid JSON — fix it before saving.' }, 500);
+      return json({ error: 'reviews.json on GitHub is not valid JSON - fix it before saving.' }, 500);
     }
   } else if (cur.status !== 404) {
     const t = await cur.text();
@@ -184,7 +184,7 @@ export default async function handler(req) {
 
   if (!put.ok) {
     const t = await put.text();
-    // 409 means the file moved under us — another save, or a push from a laptop.
+    // 409 means the file moved under us - another save, or a push from a laptop.
     if (put.status === 409) {
       return json({ error: 'Someone else just changed reviews.json. Reload and try again.' }, 409);
     }
@@ -196,6 +196,6 @@ export default async function handler(req) {
     ok: true,
     reviews: doc.reviews,
     commit: out?.commit?.sha ? String(out.commit.sha).slice(0, 7) : null,
-    note: 'Committed. Vercel is rebuilding — it is usually live within a minute.',
+    note: 'Committed. Vercel is rebuilding - it is usually live within a minute.',
   });
 }

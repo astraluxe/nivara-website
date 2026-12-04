@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   REVIEWS CAROUSEL — one component, used by home.html and pricing.html.
+   REVIEWS CAROUSEL - one component, used by home.html and pricing.html.
 
    WHY IT LOOKS LIKE THIS
    Both reviews used to be hardcoded twice, once per page, which meant adding one
@@ -14,13 +14,13 @@
 
    THE SCROLL
    Three cards at a time, advancing one card every SLIDE_MS, and it stops the
-   moment a pointer or keyboard focus lands on it — a testimonial that slides
+   moment a pointer or keyboard focus lands on it - a testimonial that slides
    away mid-sentence is worse than no motion at all. The loop is seamless
    because the first `visible` cards are cloned onto the end: the track advances
    into the clones and then resets to 0 with the transition switched off, which
    is the same pixel position, so nothing visibly jumps.
 
-   It deliberately does nothing when there is nothing to do — with three or
+   It deliberately does nothing when there is nothing to do - with three or
    fewer reviews there is no second screen to scroll to, so the track sits still
    and the arrows and dots are not drawn. With none at all the whole section is
    removed from the page, so deleting the last review cannot leave a heading
@@ -114,8 +114,8 @@
   // NOT PRINTED ON THE CARD any more. The section heading already frames these as
   // first impressions shared with permission, so the card was saying it a second time
   // right above the quote mark. The field is still recorded per review in the
-  // dashboard — whether someone has actually used the product is worth knowing before
-  // quoting them — so it can be shown again without re-entering it for every review.
+  // dashboard - whether someone has actually used the product is worth knowing before
+  // quoting them - so it can be shown again without re-entering it for every review.
   var CONTEXT_LABEL = {
     saw:  'Saw a demo',
     used: 'Has used adris.tech',
@@ -123,7 +123,7 @@
 
   // ── WHY THE CLAMP IS CONDITIONAL ──────────────────────────────────────────
   //
-  // Quotes are clamped to eight lines so a ROW OF CARDS stays the same height — a carousel where
+  // Quotes are clamped to eight lines so a ROW OF CARDS stays the same height - a carousel where
   // every card is a different length reads as broken. That reasoning does not survive contact with
   // a single review: there is nothing to line it up with, and clamping it just puts a long,
   // thoughtful quote in a small box behind a "Read more" nobody should have to press.
@@ -239,7 +239,7 @@
       dots();
       if (i >= reviews.length) {
         // We are now standing on the clones, which look identical to the start.
-        // Jump back with the transition off — same pixels, so nothing flickers.
+        // Jump back with the transition off - same pixels, so nothing flickers.
         setTimeout(function () {
           if (i < reviews.length) return;   // a dot click moved us in the meantime
           i = 0;

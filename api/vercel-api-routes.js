@@ -1,5 +1,5 @@
 /**
- * VERCEL API ROUTES — Models Registry
+ * VERCEL API ROUTES - Models Registry
  * =====================================
  * Place these in your Krew Next.js project:
  *

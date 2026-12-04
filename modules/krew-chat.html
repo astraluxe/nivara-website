@@ -745,7 +745,7 @@
         <div data-pane="conv">
           <div class="side-section">Today</div>
           <div class="conv-row on" data-conv="acme">
-            Client report — Acme Co
+            Client report - Acme Co
             <span class="ct">via Boss · 2 agents</span>
           </div>
           <div class="conv-row" data-conv="leads">
@@ -848,13 +848,13 @@
         <!-- seeded messages -->
         <div class="msg you">
           <span class="who">you · 14:32</span>
-          <div class="bubble">Write a Q3 client report for Acme Co — pull last quarter's analytics, summarise the wins, list 3 things to push in Q4. Tone professional but warm.</div>
+          <div class="bubble">Write a Q3 client report for Acme Co - pull last quarter's analytics, summarise the wins, list 3 things to push in Q4. Tone professional but warm.</div>
         </div>
 
         <div class="msg ai">
           <span class="who">Boss · orchestrating</span>
           <div class="bubble">
-            <p>On it. I'll route this to two agents — <strong>Research</strong> is pulling Acme's analytics dashboard, <strong>Writer</strong> will draft once the data is in. ETA ~90s.</p>
+            <p>On it. I'll route this to two agents - <strong>Research</strong> is pulling Acme's analytics dashboard, <strong>Writer</strong> will draft once the data is in. ETA ~90s.</p>
             <p>You'll see each step appear in the workflow panel on the right. I'll come back to you for approval before anything ships.</p>
           </div>
         </div>
@@ -862,7 +862,7 @@
         <div class="msg ai">
           <span class="who">Writer · drafted</span>
           <div class="bubble">
-            <p>Draft is ready. Three sections — <em>Wins</em>, <em>Risks</em>, <em>Q4 push</em>. Consultative tone. Want me to ship it, or do you want to review the draft first?</p>
+            <p>Draft is ready. Three sections - <em>Wins</em>, <em>Risks</em>, <em>Q4 push</em>. Consultative tone. Want me to ship it, or do you want to review the draft first?</p>
             <div class="approval">
               <div class="ah">↳ Action approval · Gmail</div>
               <div class="ab">Send <strong>"Acme Q3 Report.pdf"</strong> to <code>deepak@acmeco.in</code> with a short cover note. <em>"Q3 wrap-up attached. Three Q4 plays in the last section. Talk Monday?"</em></div>
@@ -936,7 +936,7 @@
 
 <script>
 /* ============================================
-   Krew Chat — live behaviour
+   Krew Chat - live behaviour
 ============================================ */
 
 // Theme toggle (matches the rest of the site)
@@ -973,18 +973,18 @@ document.querySelectorAll('.side-tabs button').forEach(btn => {
 
 // Agent switching (changes chat header)
 const AGENTS = {
-  boss: { name: 'Boss', role: 'orchestrator · routing 2 agents', av: 'B', status: '2 agents working', greeting: "I'm Boss. Tell me what you want done — I'll route it to the right specialists and bring you a result." },
+  boss: { name: 'Boss', role: 'orchestrator · routing 2 agents', av: 'B', status: '2 agents working', greeting: "I'm Boss. Tell me what you want done - I'll route it to the right specialists and bring you a result." },
   writer: { name: 'Proposal Writer', role: 'sales · drafts that win', av: 'W', status: 'ready', greeting: "Give me the prospect's name, what they need, and your pricing. I'll draft a tight proposal." },
-  research: { name: 'Research Agent', role: 'intel · verified data', av: 'R', status: 'ready', greeting: "Tell me what to research. I'll pull sources, cite them, and summarise — no hallucinating allowed." },
+  research: { name: 'Research Agent', role: 'intel · verified data', av: 'R', status: 'ready', greeting: "Tell me what to research. I'll pull sources, cite them, and summarise - no hallucinating allowed." },
   coder: { name: 'Coder', role: 'engineering · ships features', av: 'C', status: 'ready', greeting: "Drop a problem, a stack trace, or a repo path. I'll write, refactor, or debug." },
   ad: { name: 'Ad Copywriter', role: 'marketing · Meta + Google', av: 'A', status: 'ready', greeting: "Product, audience, vibe. I'll give you 5 ad variations tuned for the platform." },
   seo: { name: 'SEO Agent', role: 'marketing · ranks for keywords', av: 'S', status: 'ready', greeting: "Drop a URL or topic. I'll research keywords, gaps, and on-page fixes." },
-  email: { name: 'Email Marketer', role: 'marketing · campaigns', av: 'E', status: 'ready', greeting: "Tell me about the campaign — audience, goal, deadline. I'll plan the sequence and write it." },
+  email: { name: 'Email Marketer', role: 'marketing · campaigns', av: 'E', status: 'ready', greeting: "Tell me about the campaign - audience, goal, deadline. I'll plan the sequence and write it." },
   content: { name: 'Content Planner', role: 'marketing · calendar', av: 'C', status: 'ready', greeting: "Tell me your niche and platforms. I'll map out a content calendar." },
   caption: { name: 'Caption Writer', role: 'social · sharp captions', av: 'C', status: 'ready', greeting: "Paste the post or describe it. I'll give you 3 caption variants per platform." },
-  dm: { name: 'DM Responder', role: 'social · replies in your voice', av: 'D', status: 'ready', greeting: "Paste a DM. I'll reply in your tone — friendly, professional, whatever you set." },
+  dm: { name: 'DM Responder', role: 'social · replies in your voice', av: 'D', status: 'ready', greeting: "Paste a DM. I'll reply in your tone - friendly, professional, whatever you set." },
   scheduler: { name: 'Social Scheduler', role: 'social · posts at peak', av: 'S', status: 'ready', greeting: "Give me the post + platforms. I'll suggest the best time slots based on your audience." },
-  review: { name: 'Code Reviewer', role: 'engineering · senior PR eyes', av: 'R', status: 'ready', greeting: "Paste code or share a PR. I'll review like a senior engineer — bugs first, then style." },
+  review: { name: 'Code Reviewer', role: 'engineering · senior PR eyes', av: 'R', status: 'ready', greeting: "Paste code or share a PR. I'll review like a senior engineer - bugs first, then style." },
   bug: { name: 'Bug Hunter', role: 'engineering · edge cases', av: 'B', status: 'ready', greeting: "Paste the bug report or stack trace. I'll find the root cause." },
   docs: { name: 'Docs Writer', role: 'engineering · READMEs &amp; APIs', av: 'D', status: 'ready', greeting: "Paste a function or point me at a repo. I'll write docs developers will actually read." },
   test: { name: 'Test Writer', role: 'engineering · unit + integration', av: 'T', status: 'ready', greeting: "Paste a function. I'll write tests with realistic fixtures and 3+ edge cases." },
@@ -992,10 +992,10 @@ const AGENTS = {
   invoice: { name: 'Invoice Tracker', role: 'ops · chases overdue', av: 'I', status: 'ready', greeting: "Tell me which invoices are out. I'll draft a polite-but-firm chase email." },
   weekly: { name: 'Weekly Report', role: 'ops · auto-digests', av: 'W', status: 'ready', greeting: "I'll generate your team's weekly digest. Want me to pull from Linear, GitHub and Slack?" },
   support: { name: 'Support Agent', role: 'customer · real-time chat', av: 'S', status: 'ready', greeting: "Paste a ticket or support question. I'll draft a reply in your brand voice." },
-  whatsapp: { name: 'WhatsApp Responder', role: 'customer · business inbox', av: 'W', status: 'ready', greeting: "Paste an incoming WhatsApp message. I'll reply — Hindi, English, or transliterated." },
+  whatsapp: { name: 'WhatsApp Responder', role: 'customer · business inbox', av: 'W', status: 'ready', greeting: "Paste an incoming WhatsApp message. I'll reply - Hindi, English, or transliterated." },
   review2: { name: 'Review Responder', role: 'customer · Google &amp; Play', av: 'R', status: 'ready', greeting: "Paste a review (or screenshot). I'll write a reply that preserves brand and addresses the issue." },
   contract: { name: 'Contract Checker', role: 'legal · spots traps', av: 'C', status: 'ready', greeting: "Paste a contract clause or upload a PDF. I'll flag what's risky in plain English." },
-  trans: { name: 'Translator', role: 'language · 10 Indian languages', av: 'T', status: 'ready', greeting: "Paste text in any language. I'll translate fluently — not literally." },
+  trans: { name: 'Translator', role: 'language · 10 Indian languages', av: 'T', status: 'ready', greeting: "Paste text in any language. I'll translate fluently - not literally." },
 };
 let currentAgent = 'boss';
 
@@ -1044,11 +1044,11 @@ document.getElementById('newChat').addEventListener('click', () => {
 
 // Quick prompts
 const QUICKS = {
-  write: "Write a Q4 plan for Acme — 3 priority moves, each with a one-line rationale, in our consultative tone.",
+  write: "Write a Q4 plan for Acme - 3 priority moves, each with a one-line rationale, in our consultative tone.",
   invoice: "Draft a polite-but-firm follow-up email for an invoice that's 14 days overdue from a long-term client.",
-  caption: "Write 3 Instagram caption variants for our launch post — feature is a new no-code workflow builder. Audience: Indian freelancers and small agencies.",
-  research: "Research Cred (cred.club) — who they target, their pricing model, recent product changes in the last 3 months. Cite sources.",
-  hindi: "Reply in Hindi to: 'Mera order abhi tak nahi aaya, kya status hai?' — keep it warm, give a tracking placeholder, offer expedite.",
+  caption: "Write 3 Instagram caption variants for our launch post - feature is a new no-code workflow builder. Audience: Indian freelancers and small agencies.",
+  research: "Research Cred (cred.club) - who they target, their pricing model, recent product changes in the last 3 months. Cite sources.",
+  hindi: "Reply in Hindi to: 'Mera order abhi tak nahi aaya, kya status hai?' - keep it warm, give a tracking placeholder, offer expedite.",
 };
 document.querySelectorAll('.quick-row .q').forEach(q => {
   q.addEventListener('click', () => {
@@ -1123,7 +1123,7 @@ form.addEventListener('submit', async (e) => {
 
   try {
     const a = AGENTS[currentAgent];
-    const sys = `You are ${a.name}, a specialist AI agent inside Krew (adris.tech' AI office product). Your role: ${a.role.replace(/&amp;/g, '&')}. Keep responses concise (under 200 words unless asked). Use short paragraphs, bullets when useful. Don't over-apologise or hedge. You are part of adris.tech — a Bengaluru-based AI platform for Indian developers, creators and small businesses. Pricing is in ₹ rupees. When the user asks for something irreversible (sending an email, posting publicly, paying), ask for confirmation rather than acting.`;
+    const sys = `You are ${a.name}, a specialist AI agent inside Krew (adris.tech' AI office product). Your role: ${a.role.replace(/&amp;/g, '&')}. Keep responses concise (under 200 words unless asked). Use short paragraphs, bullets when useful. Don't over-apologise or hedge. You are part of adris.tech - a Bengaluru-based AI platform for Indian developers, creators and small businesses. Pricing is in ₹ rupees. When the user asks for something irreversible (sending an email, posting publicly, paying), ask for confirmation rather than acting.`;
     const reply = await window.claude.complete({
       messages: [
         { role: 'user', content: `${sys}\n\nUser message: ${text}` },

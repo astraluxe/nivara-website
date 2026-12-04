@@ -15,8 +15,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* THIS PAGE WAS THE ONLY DARK ONE, AND IT WAS DARK BY HAND.
    Every colour was a fixed hex, so the admin screen ignored the ink/paper toggle entirely and
-   looked like a different product from the rest of the site. Its own names are kept — hundreds of
-   rules below use them — but each now points at the shared token, so the page follows the theme
+   looked like a different product from the rest of the site. Its own names are kept - hundreds of
+   rules below use them - but each now points at the shared token, so the page follows the theme
    and matches the affiliate dashboard without rewriting every rule. */
 :root {
   --bg:      var(--paper);
@@ -165,7 +165,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
 .ann-form { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
 
 /* THE INPUTS WERE NEVER STYLED. Not one rule targeted input, select or textarea, so every field on
-   this page fell back to the browser's own control — a grey chrome box that matched nothing around
+   this page fell back to the browser's own control - a grey chrome box that matched nothing around
    it. It was tolerable against the old hardcoded dark; against the site's paper background it is
    simply wrong. These follow the same shape as the cards they sit inside. */
 .bp-form input,
@@ -195,7 +195,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
 .ann-form input::placeholder, #dashboard input::placeholder, #dashboard textarea::placeholder {
   color:var(--muted);
 }
-/* A native select keeps the OS arrow, which does not follow the theme — draw our own. */
+/* A native select keeps the OS arrow, which does not follow the theme - draw our own. */
 .ann-form select, #dashboard select {
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236b6b78' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
   background-repeat:no-repeat; background-position:right 12px center; padding-right:34px;
@@ -213,7 +213,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
           font-family:var(--sans); transition:color .15s, border-color .15s; }
 .fb-del:hover { color:var(--red); border-color:var(--red); }
 
-/* Review rows — their own controls, NOT .fb-del. That class positions itself
+/* Review rows - their own controls, NOT .fb-del. That class positions itself
    absolutely, so a second one lands on top of the first. */
 .rv-card { position:relative; }
 .rv-acts { position:absolute; top:12px; right:12px; display:flex; gap:6px; z-index:1; }
@@ -231,7 +231,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
 }
 
 /* Confirm dialog. A mis-click on Delete removes a published testimonial from the
-   live site, so it asks first — and asks with the name in the question, because
+   live site, so it asks first - and asks with the name in the question, because
    "Are you sure?" is a button people learn to click without reading. */
 .rv-mask { position:fixed; inset:0; z-index:9999; display:flex; align-items:center;
            justify-content:center; background:rgba(14,14,12,.55); padding:20px; }
@@ -332,7 +332,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
       adris.tech <span>/ admin</span>
     </div>
     <!-- The same buttons that were in the horizontal strip, in the same order and still calling
-         switchTab(), which matches them to panels by index — so moving them changes nothing about
+         switchTab(), which matches them to panels by index - so moving them changes nothing about
          how the page works. -->
     <ul class="adm-side-nav">
       <li><button class="tab active" onclick="switchTab('overview')">Overview</button></li>
@@ -373,32 +373,32 @@ tr:hover td { background:rgba(124,92,255,.03); }
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-label">Total users</div>
-          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-value" id="statTotal">-</div>
           <div class="stat-sub">all time</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Paid</div>
-          <div class="stat-value" id="statPaid">—</div>
+          <div class="stat-value" id="statPaid">-</div>
           <div class="stat-sub">active subscriptions</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">New this month</div>
-          <div class="stat-value" id="statNew">—</div>
+          <div class="stat-value" id="statNew">-</div>
           <div class="stat-sub">signups</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Tokens (month)</div>
-          <div class="stat-value" id="statTokens">—</div>
+          <div class="stat-value" id="statTokens">-</div>
           <div class="stat-sub">across all users</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Revenue (month)</div>
-          <div class="stat-value" id="statRevenue">—</div>
+          <div class="stat-value" id="statRevenue">-</div>
           <div class="stat-sub">from purchases</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Active announcements</div>
-          <div class="stat-value" id="statAnn">—</div>
+          <div class="stat-value" id="statAnn">-</div>
           <div class="stat-sub">shown in app</div>
         </div>
       </div>
@@ -441,7 +441,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
       <div class="ann-form">
         <h3 style="margin:0 0 4px">Grant a pilot plan</h3>
         <p style="font-size:12px;opacity:.7;margin:0 0 12px">
-          The plan is applied the moment they sign in — or automatically at signup if they do not have an account yet.
+          The plan is applied the moment they sign in - or automatically at signup if they do not have an account yet.
           One active grant per email.
         </p>
         <input id="pgEmail" type="email" placeholder="their@email.com" style="width:100%;margin-bottom:8px" />
@@ -451,8 +451,8 @@ tr:hover td { background:rgba(124,92,255,.03); }
           <option value="business">Business</option>
           <option value="custom">Custom</option>
         </select>
-        <input id="pgExpires" type="date" style="width:100%;margin-bottom:8px" title="Optional — leave blank for a pilot that does not expire" />
-        <input id="pgNote" type="text" placeholder="Note (why — e.g. 'design partner, Bengaluru')" style="width:100%;margin-bottom:8px" />
+        <input id="pgExpires" type="date" style="width:100%;margin-bottom:8px" title="Optional - leave blank for a pilot that does not expire" />
+        <input id="pgNote" type="text" placeholder="Note (why - e.g. 'design partner, Bengaluru')" style="width:100%;margin-bottom:8px" />
         <button class="btn" onclick="grantPilot()">Grant pilot plan</button>
         <p id="pgMsg" style="font-size:12px;margin-top:8px"></p>
       </div>
@@ -507,8 +507,8 @@ tr:hover td { background:rgba(124,92,255,.03); }
           <div class="form-group">
             <label>Active</label>
             <select id="ann-active">
-              <option value="true">Yes — show immediately</option>
-              <option value="false">No — save as draft</option>
+              <option value="true">Yes - show immediately</option>
+              <option value="false">No - save as draft</option>
             </select>
           </div>
         </div>
@@ -532,14 +532,14 @@ tr:hover td { background:rgba(124,92,255,.03); }
       <div id="feedbackList"></div>
     </div>
 
-    <!-- REVIEWS TAB — what appears in the carousel on / and /pricing.
+    <!-- REVIEWS TAB - what appears in the carousel on / and /pricing.
          Writes go through /api/reviews, which commits reviews.json to GitHub and lets
          Vercel redeploy. No database row, no runtime dependency on the busiest page. -->
     <div id="tab-reviews" class="tab-panel">
       <div class="ann-form">
         <h3 style="margin:0 0 4px;font-size:15px">Add a review</h3>
         <p style="margin:0 0 16px;font-size:12.5px;color:var(--muted);line-height:1.6">
-          Goes live on the home and pricing pages about a minute after saving &mdash; it is committed
+          Goes live on the home and pricing pages about a minute after saving - it is committed
           to GitHub and Vercel rebuilds the site. Leave the LinkedIn link empty and the card simply
           shows no icon.
         </p>
@@ -567,14 +567,14 @@ tr:hover td { background:rgba(124,92,255,.03); }
             Have they actually used adris.tech?
           </label>
           <select id="rvContext" style="width:100%">
-            <option value="saw">No &mdash; they were shown it / saw a demo</option>
-            <option value="used">Yes &mdash; they have used it themselves</option>
+            <option value="saw">No - they were shown it / saw a demo</option>
+            <option value="used">Yes - they have used it themselves</option>
           </select>
           <!-- THIS IS NOT COSMETIC. The card prints this on the site. Saying someone uses the
                product when they were only shown it is a claim we cannot back, so the answer is
                recorded per review instead of living in a code comment nobody reads. -->
           <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6">
-            The card shows this. Do not mark "used" unless they really have &mdash; the site must not
+            The card shows this. Do not mark "used" unless they really have - the site must not
             claim usage that did not happen.
           </p>
         </div>
@@ -599,22 +599,22 @@ tr:hover td { background:rgba(124,92,255,.03); }
 
       <div class="dth" style="margin:22px 0 10px">
         <h3 style="margin:0;font-size:15px">Live on the site</h3>
-        <span class="dtag" id="rvCountTag">&mdash;</span>
+        <span class="dtag" id="rvCountTag">-</span>
       </div>
       <div id="rvList"><div class="empty">Loading&hellip;</div></div>
     </div>
 
 
-    <!-- BLOG TAB — what appears on /blog and /blog/<slug>.
+    <!-- BLOG TAB - what appears on /blog and /blog/<slug>.
          Same method as Reviews: writes go through /api/posts, which commits posts.json
          to GitHub and lets Vercel redeploy. No database, no runtime dependency. -->
-    <!-- BLOG TAB — what appears on /blog and /blog/<slug>.
+    <!-- BLOG TAB - what appears on /blog and /blog/<slug>.
          Same method as Reviews: writes go through /api/posts, which commits posts.json
          to GitHub and lets Vercel redeploy. No database, no runtime dependency. -->
     <div id="tab-blog" class="tab-panel">
       <style>
         /* The Blog tab's own layout. It used to borrow the review card's .rv-acts, which is
-           position:absolute and expects a positioned card around it — in a flat list row the
+           position:absolute and expects a positioned card around it - in a flat list row the
            buttons detached and floated away, which is why Edit and Delete could not be found. */
         .bp-form { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:0; margin-bottom:22px; overflow:hidden; }
         .bp-formhead { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
@@ -749,14 +749,14 @@ tr:hover td { background:rgba(124,92,255,.03); }
           </div>
 
           <div class="bp-step">
-            <div class="bp-steptitle"><span class="bp-num">4</span><b>Picture or video</b> <span style="font-size:12px;color:var(--muted);font-weight:400">— optional</span></div>
+            <div class="bp-steptitle"><span class="bp-num">4</span><b>Picture or video</b> <span style="font-size:12px;color:var(--muted);font-weight:400"> - optional</span></div>
             <p class="bp-hint">Both are files already on the site, written as a path starting with <code>/</code>.
                Leave them empty and the post is just words, which is fine.</p>
                         <div class="bp-two">
               <div class="bp-field">
                 <label>Picture</label>
                 <div class="bp-drop" id="bpDropImage" onclick="bpPick('image')">
-                  <div><div class="bp-drop-t"><b>&#128206; Attach a picture</b></div><div class="bp-drop-s">Click to choose a file from your computer &mdash; or drag one in.<br />jpg, png, webp, gif &middot; up to 3 MB</div></div>
+                  <div><div class="bp-drop-t"><b>&#128206; Attach a picture</b></div><div class="bp-drop-s">Click to choose a file from your computer - or drag one in.<br />jpg, png, webp, gif &middot; up to 3 MB</div></div>
                 </div>
                 <div class="bp-bar" id="bpBarImage"><span></span></div>
                 <input type="text" id="bpPoster" placeholder="/adris-film-poster.jpg" style="margin-top:8px" />
@@ -765,7 +765,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
               <div class="bp-field">
                 <label>Video</label>
                 <div class="bp-drop" id="bpDropVideo" onclick="bpPick('video')">
-                  <div><div class="bp-drop-t"><b>&#128206; Attach a video</b></div><div class="bp-drop-s">Click to choose a file from your computer &mdash; or drag one in.<br />mp4, webm &middot; up to 3 MB</div></div>
+                  <div><div class="bp-drop-t"><b>&#128206; Attach a video</b></div><div class="bp-drop-s">Click to choose a file from your computer - or drag one in.<br />mp4, webm &middot; up to 3 MB</div></div>
                 </div>
                 <div class="bp-bar" id="bpBarVideo"><span></span></div>
                 <input type="text" id="bpVideo" placeholder="/adris-film.mp4" style="margin-top:8px" />
@@ -788,7 +788,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
 
       <div class="dhead">
         <h2>Published</h2>
-        <span class="dtag" id="bpCountTag">&mdash;</span>
+        <span class="dtag" id="bpCountTag">-</span>
       </div>
       <div id="bpList"><div class="empty">Loading&hellip;</div></div>
     </div>
@@ -799,27 +799,27 @@ tr:hover td { background:rgba(124,92,255,.03); }
       <div class="stats-grid" style="margin-bottom:20px;grid-template-columns:repeat(4,1fr)">
         <div class="stat-card">
           <div class="stat-label">Pending applications</div>
-          <div class="stat-value" id="aff-statPending">—</div>
+          <div class="stat-value" id="aff-statPending">-</div>
           <div class="stat-sub">awaiting review</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Active affiliates</div>
-          <div class="stat-value" id="aff-statAccepted">—</div>
+          <div class="stat-value" id="aff-statAccepted">-</div>
           <div class="stat-sub">in programme</div>
         </div>
         <div class="stat-card" style="border-color:rgba(245,158,11,.3)">
           <div class="stat-label">Total unpaid</div>
-          <div class="stat-value" id="aff-statUnpaid" style="color:var(--yellow)">—</div>
+          <div class="stat-value" id="aff-statUnpaid" style="color:var(--yellow)">-</div>
           <div class="stat-sub">owed to affiliates</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Missing bank details</div>
-          <div class="stat-value" id="aff-statNoBankDetails" style="color:var(--yellow)">—</div>
+          <div class="stat-value" id="aff-statNoBankDetails" style="color:var(--yellow)">-</div>
           <div class="stat-sub">will not be paid</div>
         </div>
       </div>
 
-      <div class="sec">Pending applications — review &amp; action</div>
+      <div class="sec">Pending applications - review &amp; action</div>
       <div class="tbl-wrap" id="aff-pendingWrap">
         <table>
           <thead><tr><th>Name</th><th>Email</th><th>Website / Social</th><th>Audience</th><th>Reach</th><th>Applied</th><th>Terms</th><th>Actions</th></tr></thead>
@@ -827,10 +827,10 @@ tr:hover td { background:rgba(124,92,255,.03); }
         </table>
       </div>
 
-      <div class="sec">Active affiliates — earnings &amp; payouts</div>
+      <div class="sec">Active affiliates - earnings &amp; payouts</div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>Name</th><th>Email</th><th>Ref code</th><th>Tier</th><th title="People who opened the link">Clicks</th><th title="Accounts created through the link">Signed up</th><th title="Referred users currently on a paid plan — this is what tier and commission are based on">Paying</th><th>This month</th><th>Total earned</th><th>Unpaid</th><th>Payment details</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Ref code</th><th>Tier</th><th title="People who opened the link">Clicks</th><th title="Accounts created through the link">Signed up</th><th title="Referred users currently on a paid plan - this is what tier and commission are based on">Paying</th><th>This month</th><th>Total earned</th><th>Unpaid</th><th>Payment details</th><th>Actions</th></tr></thead>
           <tbody id="aff-acceptedBody"></tbody>
         </table>
       </div>
@@ -851,7 +851,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
         </table>
       </div>
 
-      <div class="sec">Terms &amp; Conditions — review</div>
+      <div class="sec">Terms &amp; Conditions - review</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px">
         <a href="/terms" target="_blank" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--text);transition:border-color .15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
           <div style="font-size:9px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Platform Terms</div>
@@ -910,7 +910,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
             </select>
           </div>
           <div class="form-group">
-            <label>Duration (days) — plan auto-reverts after this</label>
+            <label>Duration (days) - plan auto-reverts after this</label>
             <input type="number" id="promo-duration" placeholder="e.g. 30" min="1" max="365" />
           </div>
         </div>
@@ -931,7 +931,7 @@ tr:hover td { background:rgba(124,92,255,.03); }
             <input type="number" id="promo-max-uses" placeholder="e.g. 100" min="1" />
           </div>
           <div class="form-group">
-            <label>Code expires at — nobody can claim after this date</label>
+            <label>Code expires at - nobody can claim after this date</label>
             <input type="datetime-local" id="promo-expires" />
           </div>
         </div>
@@ -941,8 +941,8 @@ tr:hover td { background:rgba(124,92,255,.03); }
           <div class="form-group">
             <label>Active</label>
             <select id="promo-active">
-              <option value="true">Yes — live immediately</option>
-              <option value="false">No — draft</option>
+              <option value="true">Yes - live immediately</option>
+              <option value="false">No - draft</option>
             </select>
           </div>
           <div class="form-group"></div>
@@ -968,15 +968,15 @@ tr:hover td { background:rgba(124,92,255,.03); }
       <div class="stats-grid" style="margin-bottom:20px">
         <div class="stat-card">
           <div class="stat-label">Revenue this month</div>
-          <div class="stat-value" id="revMonth">—</div>
+          <div class="stat-value" id="revMonth">-</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Revenue all time</div>
-          <div class="stat-value" id="revAll">—</div>
+          <div class="stat-value" id="revAll">-</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Total purchases</div>
-          <div class="stat-value" id="revCount">—</div>
+          <div class="stat-value" id="revCount">-</div>
         </div>
       </div>
       <div class="tbl-wrap">
@@ -1010,11 +1010,11 @@ function fmtNum(n) {
   return String(n);
 }
 function fmtDate(iso) {
-  if (!iso) return '—';
+  if (!iso) return '-';
   return new Date(iso).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
 }
 function fmtDateTime(iso) {
-  if (!iso) return '—';
+  if (!iso) return '-';
   return new Date(iso).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 }
 function planCls(p) {
@@ -1076,15 +1076,15 @@ function checkPin() {
 // EVERYTHING ABOUT ONE AFFILIATE, IN ONE PLACE.
 //
 // The table can only carry a dozen columns before it stops being readable, so it shows the UPI and
-// nothing else — and the moment a payout actually has to be made, the account name, number, IFSC
+// nothing else - and the moment a payout actually has to be made, the account name, number, IFSC
 // and bank are exactly what is needed and none of them were anywhere on the page. They were being
 // loaded already (loadAffiliates selects *), just never shown. Paying somebody ₹50,000 against a
 // row that only says "UPI: something" is not a thing anyone should have to do.
 //
-// The full bank record lives on the APPLICATION — affiliates carries only the three fields the
-// table needed — so both rows are read and shown together.
+// The full bank record lives on the APPLICATION - affiliates carries only the three fields the
+// table needed - so both rows are read and shown together.
 function affDetailRow(label, value, mono) {
-  const v = (value === null || value === undefined || value === '') ? '—' : String(value);
+  const v = (value === null || value === undefined || value === '') ? '-' : String(value);
   return '<div style="display:flex;gap:16px;padding:9px 0;border-bottom:1px solid var(--border)">'
     + '<span style="flex:0 0 150px;font-size:12px;color:var(--muted)">' + label + '</span>'
     + '<span style="flex:1;font-size:12.5px;color:var(--text);word-break:break-word'
@@ -1102,7 +1102,7 @@ function showAffiliateDetails(affiliateId) {
 
   const f = affFunnel[a.id] || { clicks: 0, signups: 0 };
   const money = function (paise) { return '₹' + ((paise || 0) / 100).toLocaleString('en-IN'); };
-  const when  = function (d) { return d ? fmtDateTime(d) : '—'; };
+  const when  = function (d) { return d ? fmtDateTime(d) : '-'; };
 
   // The bank block is what a payout is actually made from, so it is grouped and marked when
   // incomplete rather than leaving a blank the reader has to notice.
@@ -1111,7 +1111,7 @@ function showAffiliateDetails(affiliateId) {
 
   const body =
       '<h3 style="margin:0 0 2px;font-size:16px">' + ((a.first_name||'') + ' ' + (a.last_name||'')).trim() + '</h3>'
-    + '<p style="margin:0 0 16px;font-size:12px;color:var(--muted)">' + (a.email||'—') + '</p>'
+    + '<p style="margin:0 0 16px;font-size:12px;color:var(--muted)">' + (a.email||'-') + '</p>'
 
     + '<div style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Programme</div>'
     + affDetailRow('Ref code', a.ref_code, true)
@@ -1130,7 +1130,7 @@ function showAffiliateDetails(affiliateId) {
 
     + '<div style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 0 2px">Payment details</div>'
     + (hasUpi || hasBank ? '' :
-        '<p style="margin:6px 0 0;font-size:12.5px;color:var(--yellow)">Not submitted yet — this affiliate cannot be paid until they add them.</p>')
+        '<p style="margin:6px 0 0;font-size:12.5px;color:var(--yellow)">Not submitted yet - this affiliate cannot be paid until they add them.</p>')
     + affDetailRow('UPI ID', app.upi_id || a.upi_id, true)
     + affDetailRow('Account name', app.bank_account_name)
     + affDetailRow('Account number', app.bank_account_number || a.bank_account_number, true)
@@ -1141,7 +1141,7 @@ function showAffiliateDetails(affiliateId) {
     + '<div style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 0 2px">Application</div>'
     + affDetailRow('Website / social', app.website_url
         ? '<a href="' + app.website_url + '" target="_blank" rel="noopener" style="color:var(--accent)">' + app.website_url + '</a>'
-        : '—')
+        : '-')
     + affDetailRow('Audience', app.audience_type)
     + affDetailRow('Reach', app.audience_reach)
     + affDetailRow('How they will promote', app.promotion_plan);
@@ -1205,7 +1205,7 @@ function switchTab(name) {
 
 // ── Pilot program ─────────────────────────────────────────────────────────────
 // Grants live in pilot_grants and are keyed by EMAIL, so a plan can be promised to someone who has
-// not signed up yet — the signup trigger applies it for them. Head-admin only, enforced by RLS on
+// not signed up yet - the signup trigger applies it for them. Head-admin only, enforced by RLS on
 // the table itself rather than by hiding this tab.
 async function loadPilot() {
   const rows = await _supa.from('pilot_grants').select('*').order('granted_at', { ascending: false });
@@ -1214,7 +1214,7 @@ async function loadPilot() {
   if (!list.length) { tb.innerHTML = '<tr><td colspan="7" style="opacity:.6">No pilot grants yet.</td></tr>'; return; }
   tb.innerHTML = list.map(function (g) {
     var status = g.revoked_at ? 'Revoked'
-      : g.claimed_at ? 'Active — claimed ' + new Date(g.claimed_at).toLocaleDateString()
+      : g.claimed_at ? 'Active - claimed ' + new Date(g.claimed_at).toLocaleDateString()
       : 'Waiting for them to sign in';
     var colour = g.revoked_at ? 'opacity:.5' : g.claimed_at ? 'color:var(--ok,#16a34a)' : 'color:var(--accent)';
     return '<tr>'
@@ -1251,7 +1251,7 @@ async function grantPilot() {
     granted_by: _session.user.id
   });
   if (error) {
-    // The unique index means one ACTIVE grant per address — say that plainly instead of showing
+    // The unique index means one ACTIVE grant per address - say that plainly instead of showing
     // a Postgres constraint name.
     msg.style.color = 'crimson';
     msg.textContent = /duplicate|unique/i.test(error.message)
@@ -1267,7 +1267,7 @@ async function grantPilot() {
 }
 
 async function revokePilot(id) {
-  if (!confirm('Revoke this pilot grant? If it was already claimed, their plan is NOT changed back — do that on the Users tab.')) return;
+  if (!confirm('Revoke this pilot grant? If it was already claimed, their plan is NOT changed back - do that on the Users tab.')) return;
   await _supa.from('pilot_grants').update({ revoked_at: new Date().toISOString() }).eq('id', id);
   loadPilot();
 }
@@ -1345,7 +1345,7 @@ function renderDashboard() {
       <td class="mono" style="font-size:11px">${u.email}</td>
       <td><span class="td-plan ${planCls(u.plan)}">${u.plan}</span></td>
       <td class="mono" style="font-size:10px"><span class="${statusCls(u.subscription_status)}">${u.subscription_status||'free'}</span></td>
-      <td class="mono" style="font-size:10px;color:var(--accent)">${u.admin_level||'—'}</td>
+      <td class="mono" style="font-size:10px;color:var(--accent)">${u.admin_level||'-'}</td>
       <td class="mono" style="font-size:10px">${fmtNum(monthTk[u.id]||0)}</td>
       <td class="mono" style="font-size:10px">${fmtNum(allTk[u.id]||0)}</td>
       <td class="mono" style="font-size:10px;color:var(--muted)">${fmtDate(u.created_at)}</td>
@@ -1367,10 +1367,10 @@ function renderDashboard() {
   // Purchases
   document.getElementById('purchasesBody').innerHTML = purchases.map(p=>`
     <tr>
-      <td class="mono" style="font-size:11px">${emailMap[p.user_id]||p.user_id?.slice(0,8)||'—'}</td>
-      <td class="mono" style="font-size:11px">${p.addon_label||p.addon_type||'—'}</td>
+      <td class="mono" style="font-size:11px">${emailMap[p.user_id]||p.user_id?.slice(0,8)||'-'}</td>
+      <td class="mono" style="font-size:11px">${p.addon_label||p.addon_type||'-'}</td>
       <td class="mono" style="font-size:11px;color:var(--green)">₹${((p.amount_inr||0)/100).toLocaleString('en-IN')}</td>
-      <td class="mono" style="font-size:10px"><span class="${p.status==='captured'||p.status==='paid'?'status-active':'status-free'}">${p.status||'—'}</span></td>
+      <td class="mono" style="font-size:10px"><span class="${p.status==='captured'||p.status==='paid'?'status-active':'status-free'}">${p.status||'-'}</span></td>
       <td class="mono" style="font-size:10px;color:var(--muted)">${fmtDateTime(p.created_at)}</td>
     </tr>`).join('') || `<tr><td colspan="5" class="empty">No purchases yet</td></tr>`;
 }
@@ -1380,7 +1380,7 @@ function renderAnnouncements(anns) {
     <tr id="ann-row-${a.id}">
       <td style="font-size:12px;max-width:180px">${a.title}</td>
       <td><span class="ann-type-badge ${annTypeCls(a.type)}">${a.type}</span></td>
-      <td style="font-size:11px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.body||'—'}</td>
+      <td style="font-size:11px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.body||'-'}</td>
       <td><span class="${a.active?'status-active':'status-free'}" style="font-size:11px;font-family:var(--mono)">${a.active?'active':'draft'}</span></td>
       <td class="mono" style="font-size:10px;color:var(--muted)">${fmtDate(a.expires_at)}</td>
       <td class="mono" style="font-size:10px;color:var(--muted)">${fmtDate(a.created_at)}</td>
@@ -1516,12 +1516,12 @@ function renderAffiliates(rows) {
   document.getElementById('aff-pendingBody').innerHTML = pending.map(r => `
     <tr id="aff-row-${r.id}">
       <td style="font-size:12px;font-weight:500">${r.first_name||''} ${r.last_name||''}</td>
-      <td class="mono" style="font-size:11px">${r.email||'—'}</td>
-      <td style="font-size:11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${r.website_url||'#'}" target="_blank" style="color:var(--accent)">${r.website_url||'—'}</a></td>
-      <td style="font-size:11px;color:var(--muted)">${r.audience_type||'—'}</td>
-      <td style="font-size:11px;color:var(--muted)">${r.audience_reach||'—'}</td>
+      <td class="mono" style="font-size:11px">${r.email||'-'}</td>
+      <td style="font-size:11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${r.website_url||'#'}" target="_blank" style="color:var(--accent)">${r.website_url||'-'}</a></td>
+      <td style="font-size:11px;color:var(--muted)">${r.audience_type||'-'}</td>
+      <td style="font-size:11px;color:var(--muted)">${r.audience_reach||'-'}</td>
       <td class="mono" style="font-size:10px;color:var(--muted)">${fmtDate(r.created_at)}</td>
-      <td><span style="font-size:9px;font-family:var(--mono);padding:2px 7px;border-radius:4px;${r.terms_accepted?'background:rgba(34,197,94,.12);color:#4ade80':'background:rgba(239,68,68,.12);color:#f87171'}">${r.terms_accepted?'✓ agreed':'—'}</span></td>
+      <td><span style="font-size:9px;font-family:var(--mono);padding:2px 7px;border-radius:4px;${r.terms_accepted?'background:rgba(34,197,94,.12);color:#4ade80':'background:rgba(239,68,68,.12);color:#f87171'}">${r.terms_accepted?'✓ agreed':'-'}</span></td>
       <td style="display:flex;gap:6px;white-space:nowrap">
         <button class="act-btn toggle-on" onclick="acceptAffiliate('${r.id}','${r.email}','${(r.first_name||'').replace(/'/g,"\\'")}','${(r.last_name||'').replace(/'/g,"\\'")}')">Accept</button>
         <button class="act-btn del" onclick="rejectAffiliate('${r.id}','${r.email}','${(r.first_name||'').replace(/'/g,"\\'")}')">Reject</button>
@@ -1541,15 +1541,15 @@ function renderAffiliates(rows) {
     const canPay    = unpaid >= 50000 && hasBank; // ₹500 minimum
     return `<tr>
       <td style="font-size:12px;font-weight:500">${a.first_name||''} ${a.last_name||''}</td>
-      <td class="mono" style="font-size:11px">${a.email||'—'}</td>
-      <td class="mono" style="font-size:11px;color:var(--accent)">${a.ref_code||'—'}</td>
+      <td class="mono" style="font-size:11px">${a.email||'-'}</td>
+      <td class="mono" style="font-size:11px;color:var(--accent)">${a.ref_code||'-'}</td>
       <td><span style="font-size:9px;font-family:var(--mono);text-transform:uppercase;padding:2px 7px;border-radius:4px;background:rgba(124,92,255,.12);color:${tierColor[a.tier]||'#a78bfa'}">${a.tier||'starter'}</span></td>
       <td class="mono" style="font-size:11px;text-align:center;color:var(--muted)">${affFunnel[a.id]?.clicks ?? 0}</td>
       <td class="mono" style="font-size:11px;text-align:center;color:var(--muted)">${affFunnel[a.id]?.signups ?? 0}</td>
       <td class="mono" style="font-size:11px;text-align:center;font-weight:600">${a.active_referrals||0}</td>
-      <td class="mono" style="font-size:11px;color:${thisMonth>0?'var(--green)':'var(--muted)'}">${thisMonth>0?'₹'+(thisMonth/100).toLocaleString('en-IN'):'—'}</td>
-      <td class="mono" style="font-size:11px;color:var(--accent)">${(a.total_earned_paise||0)>0?'₹'+((a.total_earned_paise)/100).toLocaleString('en-IN'):'—'}</td>
-      <td class="mono" style="font-size:11px;font-weight:${unpaid>0?'700':'400'};color:${unpaid>=50000?'var(--yellow)':unpaid>0?'var(--muted)':'var(--muted)'}">${unpaid>0?'₹'+(unpaid/100).toLocaleString('en-IN'):'—'}</td>
+      <td class="mono" style="font-size:11px;color:${thisMonth>0?'var(--green)':'var(--muted)'}">${thisMonth>0?'₹'+(thisMonth/100).toLocaleString('en-IN'):'-'}</td>
+      <td class="mono" style="font-size:11px;color:var(--accent)">${(a.total_earned_paise||0)>0?'₹'+((a.total_earned_paise)/100).toLocaleString('en-IN'):'-'}</td>
+      <td class="mono" style="font-size:11px;font-weight:${unpaid>0?'700':'400'};color:${unpaid>=50000?'var(--yellow)':unpaid>0?'var(--muted)':'var(--muted)'}">${unpaid>0?'₹'+(unpaid/100).toLocaleString('en-IN'):'-'}</td>
       <td style="font-size:11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;${hasBank?'color:var(--green)':'color:var(--yellow);font-weight:600'}">${hasBank?bankStr:'No details'}</td>
       <td style="display:flex;gap:6px;white-space:nowrap">
         ${canPay?`<button class="act-btn toggle-on" onclick="recordPayout('${a.id}','${a.email}',${unpaid})">Pay ₹${(unpaid/100).toLocaleString('en-IN')}</button>`:''}
@@ -1563,12 +1563,12 @@ function renderAffiliates(rows) {
   document.getElementById('aff-payoutsBody').innerHTML = payouts.map(p => {
     const aff = affiliatesData.find(a => a.id === p.affiliate_id);
     return `<tr>
-      <td class="mono" style="font-size:11px">${aff?.email||p.affiliate_id?.slice(0,8)||'—'}</td>
-      <td class="mono" style="font-size:11px">${p.period_month||'—'}</td>
-      <td class="mono" style="font-size:11px;color:var(--green)">${p.amount_paise>0?'₹'+(p.amount_paise/100).toLocaleString('en-IN'):'—'}</td>
-      <td class="mono" style="font-size:10px;text-transform:uppercase">${p.method||'—'}</td>
-      <td class="mono" style="font-size:10px">${p.utr||'—'}</td>
-      <td><span class="${p.status==='paid'?'status-active':'status-grace'}" style="font-size:11px;font-family:var(--mono)">${p.status||'—'}</span></td>
+      <td class="mono" style="font-size:11px">${aff?.email||p.affiliate_id?.slice(0,8)||'-'}</td>
+      <td class="mono" style="font-size:11px">${p.period_month||'-'}</td>
+      <td class="mono" style="font-size:11px;color:var(--green)">${p.amount_paise>0?'₹'+(p.amount_paise/100).toLocaleString('en-IN'):'-'}</td>
+      <td class="mono" style="font-size:10px;text-transform:uppercase">${p.method||'-'}</td>
+      <td class="mono" style="font-size:10px">${p.utr||'-'}</td>
+      <td><span class="${p.status==='paid'?'status-active':'status-grace'}" style="font-size:11px;font-family:var(--mono)">${p.status||'-'}</span></td>
       <td class="mono" style="font-size:10px;color:var(--muted)">${fmtDate(p.created_at)}</td>
     </tr>`;
   }).join('') || `<tr><td colspan="7" class="empty">No payouts recorded yet</td></tr>`;
@@ -1577,9 +1577,9 @@ function renderAffiliates(rows) {
   document.getElementById('aff-rejectedBody').innerHTML = rejected.map(r => `
     <tr>
       <td style="font-size:12px">${r.first_name||''} ${r.last_name||''}</td>
-      <td class="mono" style="font-size:11px">${r.email||'—'}</td>
+      <td class="mono" style="font-size:11px">${r.email||'-'}</td>
       <td class="mono" style="font-size:10px;color:var(--muted)">${fmtDate(r.created_at)}</td>
-      <td style="font-size:11px;color:var(--muted)">${r.rejected_reason||'—'}</td>
+      <td style="font-size:11px;color:var(--muted)">${r.rejected_reason||'-'}</td>
     </tr>`).join('') || `<tr><td colspan="4" class="empty">No rejected applications</td></tr>`;
 }
 
@@ -1588,7 +1588,7 @@ function viewPromotion(plan) {
 }
 
 async function recordPayout(affiliateId, email, unpaidPaise) {
-  const method = prompt(`Record payout for ${email}\n\nPayment method — type one: upi / neft / imps`);
+  const method = prompt(`Record payout for ${email}\n\nPayment method - type one: upi / neft / imps`);
   if (!method || !['upi','neft','imps'].includes(method.trim().toLowerCase())) {
     alert('Invalid method. Enter: upi, neft, or imps'); return;
   }
@@ -1630,7 +1630,7 @@ async function acceptAffiliate(id, email, firstName, lastName) {
   if (error) { alert('Error: ' + error.message); return; }
 
   // THIS FAILED SILENTLY FOR EVERY ACCEPT. onConflict names a column that Postgres requires to
-  // carry a UNIQUE index, and application_id only had a plain one — so the upsert errored with
+  // carry a UNIQUE index, and application_id only had a plain one - so the upsert errored with
   // "there is no unique or exclusion constraint matching the ON CONFLICT specification", the
   // result was never inspected, and the application was marked accepted while no affiliate row
   // was ever created. The admin screen then read "Active affiliates 0" with nothing to explain it.
@@ -1643,7 +1643,7 @@ async function acceptAffiliate(id, email, firstName, lastName) {
   try {
     const { data: u } = await _supa.from('users').select('id').ilike('email', email).maybeSingle();
     affUserId = u ? u.id : null;
-  } catch (e) { /* no account yet — they link it on first sign-in */ }
+  } catch (e) { /* no account yet - they link it on first sign-in */ }
 
   const { error: affErr } = await _supa.from('affiliates').upsert({
     application_id: id,
@@ -1672,7 +1672,7 @@ async function acceptAffiliate(id, email, firstName, lastName) {
   const body = encodeURIComponent(
 `Hi ${firstName},
 
-Great news — your application to the adris.tech Affiliate Programme has been approved!
+Great news - your application to the adris.tech Affiliate Programme has been approved!
 
 Your unique referral link is:
 https://adris.tech/?ref=${refCode}
@@ -1688,7 +1688,7 @@ How commissions work:
 • Paid on the 7th of each month for the previous month's earnings
 • Minimum payout: ₹500
 
-Your current tier: Starter (10%) — auto-upgrades as your active referrals grow.
+Your current tier: Starter (10%) - auto-upgrades as your active referrals grow.
 
 Read the full affiliate terms at: https://adris.tech/affiliate-terms
 
@@ -1715,13 +1715,13 @@ async function rejectAffiliate(id, email, firstName) {
   }).eq('id', id);
   if (error) { alert('Error: ' + error.message); return; }
 
-  const subject = encodeURIComponent('adris.tech Affiliate Programme — Application update');
+  const subject = encodeURIComponent('adris.tech Affiliate Programme - Application update');
   const body = encodeURIComponent(
 `Hi ${firstName},
 
 Thank you for applying to the adris.tech Affiliate Programme.
 
-After reviewing your application, we are unable to approve it at this time. This is not a reflection of the quality of your work — it simply means your current audience profile or promotional approach is not the right fit for our programme right now.
+After reviewing your application, we are unable to approve it at this time. This is not a reflection of the quality of your work - it simply means your current audience profile or promotional approach is not the right fit for our programme right now.
 
 You are welcome to reapply in the future.
 
@@ -1768,9 +1768,9 @@ function renderOffers(rows) {
           ? '<span class="td-plan plan-solo">free plan</span>'
           : '<span class="td-plan plan-free">discount</span>';
         const planOrDisc = isFreePlan
-          ? `<span class="td-plan ${PLAN_COLORS[r.plan]||'plan-solo'}">${r.plan||'—'}</span>`
+          ? `<span class="td-plan ${PLAN_COLORS[r.plan]||'plan-solo'}">${r.plan||'-'}</span>`
           : `<span class="mono" style="font-size:12px;color:var(--green)">${r.discount_pct||0}%</span>`;
-        const duration = isFreePlan ? `<span class="mono" style="font-size:11px">${r.duration_days||'—'}d</span>` : '—';
+        const duration = isFreePlan ? `<span class="mono" style="font-size:11px">${r.duration_days||'-'}d</span>` : '-';
         return `
       <tr id="promo-row-${r.id}">
         <td style="font-size:12px;font-weight:500">${r.name}</td>
@@ -1804,7 +1804,7 @@ function setOfferType(type) {
   document.getElementById('type-discount').style.cssText  = !fp ? activeStyle : inactiveStyle;
   document.getElementById('offer-type-hint').textContent = fp
     ? "Grant a plan for free for N days. User's plan auto-reverts when the period ends."
-    : 'Slash the price by a % — user still pays via Razorpay at the discounted amount.';
+    : 'Slash the price by a % - user still pays via Razorpay at the discounted amount.';
 }
 
 async function createPromo() {
@@ -1926,7 +1926,7 @@ async function loadReviews() {
     renderReviews();
   } catch (e) {
     // The most likely failure by far is the GitHub token not being set yet, and the
-    // endpoint says so in words — so show the message rather than a generic error.
+    // endpoint says so in words - so show the message rather than a generic error.
     list.innerHTML = '<div class="empty" style="line-height:1.7">' + rvEsc(e.message) + '</div>';
   }
 }
@@ -1995,7 +1995,7 @@ async function saveReview() {
 
 // Asks in the page rather than through the browser's confirm(). The native one is
 // easy to dismiss on reflex, cannot name what is being deleted in any readable way,
-// and on some setups is suppressed entirely — which would have made Delete act
+// and on some setups is suppressed entirely - which would have made Delete act
 // instantly on a mis-click. Resolves true/false so the caller reads top to bottom.
 function rvConfirm(title, body, yesLabel) {
   return new Promise(function (resolve) {
@@ -2086,7 +2086,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // Same shape as the reviews section above, and for the same reason: a post is
 // public copy read off the CDN, so it lives in posts.json committed to GitHub
 // rather than in a database. A save takes about a minute to appear because Vercel
-// has to rebuild — the UI says so instead of pretending it was instant.
+// has to rebuild - the UI says so instead of pretending it was instant.
 let _posts = [];
 
 async function postsApi(payload) {
@@ -2121,7 +2121,7 @@ function bpCounts() {
   var e = document.getElementById('bpExcerpt').value.trim();
   var w = document.getElementById('bpBody').value.trim().split(/\s+/).filter(Boolean).length;
   var tc = document.getElementById('bpTitleCount');
-  tc.textContent = t.length + (t.length > 60 ? ' — long for Google' : '');
+  tc.textContent = t.length + (t.length > 60 ? ' - long for Google' : '');
   tc.className = 'bp-count' + (t.length > 60 ? ' warn' : '');
   var ec = document.getElementById('bpExcerptCount');
   ec.textContent = e.length + ' / 155';
@@ -2131,7 +2131,7 @@ function bpCounts() {
 }
 
 // A small copy of what /api/blog does on the server, so "Show preview" shows the
-// real shape of the post rather than a guess. Escaped first — a post can talk
+// real shape of the post rather than a guess. Escaped first - a post can talk
 // about <div> without breaking the dashboard.
 function bpRender(md) {
   var esc = function (s) { return String(s == null ? '' : s)
@@ -2185,7 +2185,7 @@ function renderPosts() {
     return '<div class="bp-row">'
       + '<div class="bp-main">'
       +   '<div class="bp-badges">'
-      +     (p.draft ? '<span class="bp-badge draft">Draft — not on the site</span>' : '')
+      +     (p.draft ? '<span class="bp-badge draft">Draft - not on the site</span>' : '')
       +     '<span class="bp-badge">' + esc(p.tag || 'Notes') + '</span>'
       +     (p.pinned ? '<span class="bp-badge pin">&#128204; Pinned to top</span>' : '')
       +     (p.video ? '<span class="bp-badge video">Video</span>' : '')
@@ -2305,7 +2305,7 @@ async function savePost() {
 
 async function pinPost(slug, on) {
   // Only one post can be pinned, so pinning a second one moves the pin rather than adding a
-  // second — the server enforces that and returns the whole list back.
+  // second - the server enforces that and returns the whole list back.
   bpSay(on ? 'Pinning…' : 'Unpinning…');
   try {
     const d = await postsApi({ action: 'pin', slug: slug, pinned: on });
@@ -2338,7 +2338,7 @@ async function deletePost(slug) {
 // function is capped at 4.5 MB and base64 adds about a third on the way in, so a
 // bigger file physically cannot arrive. It is checked HERE, before the upload
 // starts, so an oversized video fails in half a second with a sentence that says
-// what to do instead — rather than appearing to hang and then timing out.
+// what to do instead - rather than appearing to hang and then timing out.
 var BP_MAX = 3 * 1024 * 1024;
 
 function bpPick(kind) {
@@ -2370,9 +2370,9 @@ function bpClearFile(kind) {
   zone.classList.remove('filled');
   zone.innerHTML = kind === 'video'
     ? '<div><div class="bp-drop-t"><b>&#128206; Attach a video</b></div>'
-      + '<div class="bp-drop-s">Click to choose a file from your computer — or drag one in.<br />mp4, webm · up to 3 MB</div></div>'
+      + '<div class="bp-drop-s">Click to choose a file from your computer - or drag one in.<br />mp4, webm · up to 3 MB</div></div>'
     : '<div><div class="bp-drop-t"><b>&#128206; Attach a picture</b></div>'
-      + '<div class="bp-drop-s">Click to choose a file from your computer — or drag one in.<br />jpg, png, webp, gif · up to 3 MB</div></div>';
+      + '<div class="bp-drop-s">Click to choose a file from your computer - or drag one in.<br />jpg, png, webp, gif · up to 3 MB</div></div>';
 }
 
 // Reflect whatever is typed (or loaded by Edit) back into the drop zone, so the
@@ -2387,7 +2387,7 @@ function bpSyncFileFields() {
 async function bpUpload(file, kind) {
   var bar = document.getElementById(kind === 'video' ? 'bpBarVideo' : 'bpBarImage');
   if (file.size > BP_MAX) {
-    bpSay(file.name + ' is ' + (file.size / 1048576).toFixed(1) + ' MB. The ceiling is 3 MB — compress it, '
+    bpSay(file.name + ' is ' + (file.size / 1048576).toFixed(1) + ' MB. The ceiling is 3 MB - compress it, '
       + 'or put the file in the repo and type its path below.', 'err');
     return;
   }

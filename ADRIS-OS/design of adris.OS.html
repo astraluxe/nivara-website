@@ -22,13 +22,13 @@
 <div style="min-height:100vh;background:#07060B;color:#F4F2F8;font-family:'Space Grotesk',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:52px 60px 130px;box-sizing:border-box">
   <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div style="width:30px;height:30px;border-radius:9px;background:#7C5CFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="17" height="14" viewBox="0 0 28 24" fill="#F1EFEA"><path d="M2 3h6.6l8 9-8 9H2l8-9z"/><path d="M12 3h6.6l8 9-8 9H12l8-9z"/></svg></div><div style="font-size:19px;font-weight:600;letter-spacing:-.01em">adris OS</div><div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.08em;color:rgba(244,242,248,.35);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px 10px">UI SPEC · 11 SCREENS · REACT + TS</div></div>
   <div style="font-size:42px;font-weight:600;letter-spacing:-.035em;line-height:1.06;max-width:760px;text-wrap:pretty">A computer that writes its own tools.</div>
-  <div style="font-size:15.5px;color:rgba(244,242,248,.55);line-height:1.6;margin-top:14px;max-width:660px;margin-bottom:56px;text-wrap:pretty">Every screen below is real layout — flex, grid, ordinary components — drawn in the shipping tokens. Accent #7C5CFF, Space Grotesk, ink by default with a paper variant of the desktop.</div>
+  <div style="font-size:15.5px;color:rgba(244,242,248,.55);line-height:1.6;margin-top:14px;max-width:660px;margin-bottom:56px;text-wrap:pretty">Every screen below is real layout - flex, grid, ordinary components - drawn in the shipping tokens. Accent #7C5CFF, Space Grotesk, ink by default with a paper variant of the desktop.</div>
 
   <div style="display:flex;flex-direction:column;gap:104px">
     <div>
       <div style="display:flex;align-items:baseline;gap:13px;margin-bottom:20px;flex-wrap:wrap">
         <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#B49EFF">01</div>
-        <div style="font-size:21px;font-weight:600;letter-spacing:-.02em">Desktop (Home) — Ink</div>
+        <div style="font-size:21px;font-weight:600;letter-spacing:-.02em">Desktop (Home) - Ink</div>
         <div style="font-size:13.5px;color:rgba(244,242,248,.5)">Top bar with engines · floating widget windows · dock · rail on the right.</div>
       </div>
       <div data-screen-label="01 Desktop Ink" style="width:1280px;height:800px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09);position:relative;background:#0B0912;box-shadow:0 30px 70px rgba(0,0,0,.5)">
@@ -198,7 +198,7 @@
     <div>
       <div style="display:flex;align-items:baseline;gap:13px;margin-bottom:20px;flex-wrap:wrap">
         <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#B49EFF">02</div>
-        <div style="font-size:21px;font-weight:600;letter-spacing:-.02em">Desktop (Home) — Paper</div>
+        <div style="font-size:21px;font-weight:600;letter-spacing:-.02em">Desktop (Home) - Paper</div>
         <div style="font-size:13.5px;color:rgba(244,242,248,.56)">Same layout, same widgets, light surfaces.</div>
       </div>
       <div data-screen-label="02 Desktop Paper" style="width:1280px;height:800px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09);position:relative;background:#FBFAFD;box-shadow:0 30px 70px rgba(0,0,0,.5)">
@@ -368,7 +368,7 @@
     <div>
       <div style="display:flex;align-items:baseline;gap:13px;margin-bottom:20px;flex-wrap:wrap">
         <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#B49EFF">03</div>
-        <div style="font-size:21px;font-weight:600;letter-spacing:-.02em">The rail — home panel</div>
+        <div style="font-size:21px;font-weight:600;letter-spacing:-.02em">The rail - home panel</div>
         <div style="font-size:13.5px;color:rgba(244,242,248,.5)">Pinned right edge, always there.</div>
       </div>
       <div data-screen-label="03 Rail" style="display:flex;gap:24px;align-items:flex-start">
@@ -413,7 +413,7 @@
           </div>
         </div>
         <div style="width:420px;padding-top:6px;display:flex;flex-direction:column;gap:14px">
-          <div style="font-size:14.5px;line-height:1.6;color:rgba(244,242,248,.55);text-wrap:pretty">Canonical home panel. 312px, docked to the right output edge as a layer-shell panel with an exclusive zone — windows never sit under it. Reads top to bottom in the order of a day: ask, time, month, today, agents, notifications, apps, account.</div>
+          <div style="font-size:14.5px;line-height:1.6;color:rgba(244,242,248,.55);text-wrap:pretty">Canonical home panel. 312px, docked to the right output edge as a layer-shell panel with an exclusive zone - windows never sit under it. Reads top to bottom in the order of a day: ask, time, month, today, agents, notifications, apps, account.</div>
           <div style="padding:15px;border-radius:13px;border:1px solid rgba(255,255,255,.08);background:#14101F;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.9;color:rgba(244,242,248,.55)">
             <div>&lt;Rail&gt;</div><div>&nbsp;&nbsp;&lt;AskField submit /&gt;</div><div>&nbsp;&nbsp;&lt;Clock /&gt;</div><div>&nbsp;&nbsp;&lt;MonthCalendar /&gt;</div><div>&nbsp;&nbsp;&lt;Agenda limit={3} /&gt;</div><div>&nbsp;&nbsp;&lt;AgentsRow /&gt;</div><div>&nbsp;&nbsp;&lt;Notifications max={2} /&gt;</div><div>&nbsp;&nbsp;&lt;AppButtons /&gt;</div><div>&nbsp;&nbsp;&lt;Account /&gt;</div><div>&lt;/Rail&gt;</div>
           </div>
@@ -425,7 +425,7 @@
       <div style="display:flex;align-items:baseline;gap:13px;margin-bottom:20px;flex-wrap:wrap">
         <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#B49EFF">04</div>
         <div style="font-size:21px;font-weight:600;letter-spacing:-.02em">Widgets</div>
-        <div style="font-size:13.5px;color:rgba(244,242,248,.56)">What the user can put on the canvas — one dimensional plate, seven kinds, three states.</div>
+        <div style="font-size:13.5px;color:rgba(244,242,248,.56)">What the user can put on the canvas - one dimensional plate, seven kinds, three states.</div>
       </div>
       <div data-screen-label="04 Widgets" style="display:flex;flex-direction:column;gap:34px">
         <div style="display:grid;grid-template-columns:repeat(auto-fill,248px);gap:24px;justify-content:start;align-items:start">
@@ -610,7 +610,7 @@
   <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;letter-spacing:.08em;color:#B49EFF;margin-top:13px">YOU ADDED THIS</div></div>
   </div></div>
         </div>
-        <div style="max-width:820px;font-size:14px;line-height:1.65;color:rgba(244,242,248,.56);text-wrap:pretty">Every widget is the same object: a 20px-radius plate with a lit top edge, a soft floor shadow inside the bottom, and a drop shadow beneath — so it reads as something resting on the wallpaper rather than a flat rectangle. Header row is icon, name, and a grab handle; numbers sit in a recessed well. A user-added widget keeps the exact same body and changes only its border to a dashed accent, so shipped and added widgets never look like different products.</div>
+        <div style="max-width:820px;font-size:14px;line-height:1.65;color:rgba(244,242,248,.56);text-wrap:pretty">Every widget is the same object: a 20px-radius plate with a lit top edge, a soft floor shadow inside the bottom, and a drop shadow beneath - so it reads as something resting on the wallpaper rather than a flat rectangle. Header row is icon, name, and a grab handle; numbers sit in a recessed well. A user-added widget keeps the exact same body and changes only its border to a dashed accent, so shipped and added widgets never look like different products.</div>
       </div>
     </div>
 
@@ -635,7 +635,7 @@
     <div style="position:absolute;top:0;left:0;right:0;height:14px;background:rgba(13,11,20,.7)"></div>
     <div style="position:absolute;left:20px;top:30px;width:66px;height:40px;border-radius:6px;background:rgba(22,18,32,.72);border:1px solid rgba(255,255,255,.09)"></div><div style="position:absolute;left:92px;top:30px;width:66px;height:40px;border-radius:6px;background:rgba(22,18,32,.72);border:1px solid rgba(255,255,255,.09)"></div><div style="position:absolute;left:164px;top:30px;width:56px;height:40px;border-radius:6px;background:rgba(22,18,32,.72);border:1px solid rgba(255,255,255,.09)"></div><div style="position:absolute;left:20px;top:78px;width:66px;height:40px;border-radius:6px;background:rgba(22,18,32,.72);border:1px solid rgba(255,255,255,.09)"></div><div style="position:absolute;left:92px;top:78px;width:66px;height:40px;border-radius:6px;background:rgba(22,18,32,.72);border:1px solid rgba(255,255,255,.09)"></div><div style="position:absolute;left:164px;top:78px;width:56px;height:40px;border-radius:6px;background:rgba(22,18,32,.72);border:1px solid rgba(255,255,255,.09)"></div><div style="position:absolute;left:92px;top:126px;width:66px;height:34px;border-radius:6px;background:rgba(22,18,32,.72);border:1.2px dashed rgba(180,158,255,.7)"></div><div style="position:absolute;right:0;top:14px;bottom:0;width:72px;background:rgba(15,12,22,.72);border-left:1px solid rgba(255,255,255,.08)"></div><div style="position:absolute;bottom:8px;left:60px;width:100px;height:16px;border-radius:8px;background:rgba(22,18,32,.8);border:1px solid rgba(255,255,255,.09)"></div>
   </div>
-  <div style="display:flex;align-items:baseline;gap:9px"><div style="font-size:14px;font-weight:600;color:#B49EFF">Comfort</div><div style="font-size:12.5px;color:rgba(244,242,248,.55)">the default — 214px cards</div></div>
+  <div style="display:flex;align-items:baseline;gap:9px"><div style="font-size:14px;font-weight:600;color:#B49EFF">Comfort</div><div style="font-size:12.5px;color:rgba(244,242,248,.55)">the default - 214px cards</div></div>
 </div>
         <div style="display:flex;flex-direction:column;gap:11px">
   <div style="width:300px;height:196px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);position:relative;background:#0B0912">

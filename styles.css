@@ -17,7 +17,7 @@
   --accent: #7C5CFF;
   --accent-ink: #ffffff;
 
-  /* Always-dark surfaces (modules, pricing, footer) — do NOT flip with theme */
+  /* Always-dark surfaces (modules, pricing, footer) - do NOT flip with theme */
   --dark: #0E0E0C;
   --on-dark: #F2EFE9;
   --on-dark-2: rgba(242, 239, 233, 0.65);
@@ -131,7 +131,7 @@ section {
   position: relative;
   /* Three real columns. The centre column holds the nav links; it used to
      be an absolutely-positioned block centred on the bar, which put it
-     outside the layout and let it slide underneath .nav-right — visible as
+     outside the layout and let it slide underneath .nav-right - visible as
      "Contact" sitting under the "Sign in" pill on any window narrower than
      ~1430px. Signed-in users never saw it because that pill collapses to a
      30px avatar. As a grid column it cannot overlap its neighbours.
@@ -238,7 +238,7 @@ section {
   pointer-events: none;
 }
 
-/* Pill CTA inside cards — uppercase mono on solid block */
+/* Pill CTA inside cards - uppercase mono on solid block */
 .pill-cta {
   display: inline-flex;
   align-items: center;
@@ -775,7 +775,7 @@ section {
 .dd.reverse { direction: rtl; }
 .dd.reverse > * { direction: ltr; }
 
-/* Visual cards for deep dives — stable surfaces (don't flip with theme) */
+/* Visual cards for deep dives - stable surfaces (don't flip with theme) */
 .dd-visual {
   aspect-ratio: 5/4;
   background: #EAE6DD;
@@ -785,7 +785,7 @@ section {
   overflow: hidden;
 }
 
-/* KREW visual — pixel agents */
+/* KREW visual - pixel agents */
 .vis-krew {
   background:
     linear-gradient(#EAE6DD, #EAE6DD),
@@ -845,11 +845,11 @@ section {
 .vis-agent.idle { opacity: 0.4; }
 .vis-agent.idle .head::after { background: rgba(14,14,12,0.4); }
 
-/* STUDIO visual — node graph */
+/* STUDIO visual - node graph */
 .vis-studio { background: #EAE6DD; padding: 28px; }
 .vis-studio svg { width: 100%; height: 100%; }
 
-/* CODER visual — terminal (always-dark) */
+/* CODER visual - terminal (always-dark) */
 .vis-coder {
   background: #0E0E0C;
   color: #F2EFE9;
@@ -885,7 +885,7 @@ section {
 }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* MODELS visual — stack */
+/* MODELS visual - stack */
 .vis-models { background: #EAE6DD; padding: 24px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
 .vis-models .mrow {
   display: grid;
@@ -915,7 +915,7 @@ section {
   display: grid; place-items: center;
 }
 
-/* VAULT visual — globe / network (always-dark) */
+/* VAULT visual - globe / network (always-dark) */
 .vis-vault {
   background: #0E0E0C;
   color: #F2EFE9;
@@ -926,7 +926,7 @@ section {
 }
 .vis-vault svg { width: 80%; height: 80%; }
 
-/* GUARD visual — shield/grid */
+/* GUARD visual - shield/grid */
 .vis-guard {
   background: #EAE6DD;
   position: relative;
@@ -1818,7 +1818,7 @@ body.tour-open { overflow: hidden; }
               height 0.35s cubic-bezier(.4,.2,.2,1);
 }
 .tour-spot.hide {
-  /* no element — full-screen darken */
+  /* no element - full-screen darken */
   top: 50%; left: 50%; width: 0; height: 0;
   box-shadow: 0 0 0 9999px rgba(14,14,12,0.78);
 }
@@ -2052,7 +2052,7 @@ body.tour-open { overflow: hidden; }
   transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
   display: none;
   /* Same guard as the overlay. The drawer is parked off-screen, but it is a fixed, full-width
-     element that sweeps across the page while the transition runs — and any tap landing on it
+     element that sweeps across the page while the transition runs - and any tap landing on it
      mid-animation goes to the menu instead of the thing under it. */
   pointer-events: none;
 }
@@ -2083,12 +2083,12 @@ body.tour-open { overflow: hidden; }
 /* THE INVISIBLE LAYER THAT WAS EATING EVERY TAP ON MOBILE.
    Below 1100px this becomes display:block (see the media query further down), so on every phone it
    is a fixed, full-viewport element sitting over the whole page. It is opacity:0 when the menu is
-   closed — but opacity 0 does NOT stop an element receiving pointer events, so it intercepted every
+   closed - but opacity 0 does NOT stop an element receiving pointer events, so it intercepted every
    tap on the site. Above 1100px it is display:none, which is exactly why everything worked on a
    laptop and nothing worked on an iPhone.
 
    pointer-events is the fix: transparent to input while closed, interactive only when open (so
-   tapping the backdrop still dismisses the menu). The blur moves onto .open too — a full-screen
+   tapping the backdrop still dismisses the menu). The blur moves onto .open too - a full-screen
    backdrop-filter on an invisible layer is composited on every frame, which is a real cost on a
    phone and a likely reason animations felt sluggish. */
 .mobile-nav-overlay {
@@ -2140,7 +2140,7 @@ body.tour-open { overflow: hidden; }
   .section-head { grid-template-columns: 1fr; }
   .nav-ham { display: flex; }
   .mobile-nav-drawer, .mobile-nav-overlay { display: block; }
-  /* Hide download button from nav-right on tablet — it's in the drawer */
+  /* Hide download button from nav-right on tablet - it's in the drawer */
   .nav-right > .btn { display: none; }
 }
 
@@ -2166,7 +2166,7 @@ body.tour-open { overflow: hidden; }
 }
 
 /* ============================================
-   MOBILE HARDENING — site-wide (2026-07)
+   MOBILE HARDENING - site-wide (2026-07)
    Fixes the "doesn't fit on phone" class of bugs
    without changing the desktop design.
 ============================================ */

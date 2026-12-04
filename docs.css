@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   /docs — documentation hub shell + inline app mockups
+   /docs - documentation hub shell + inline app mockups
    ════════════════════════════════════════════════════════════════ */
 
 .docs-shell { display: grid; grid-template-columns: 264px 1fr; max-width: 1280px; margin: 0 auto; align-items: start; }

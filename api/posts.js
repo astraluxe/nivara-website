@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   /api/posts — the head dashboard's write path for blog posts.
+   /api/posts - the head dashboard's write path for blog posts.
 
    Deliberately the same shape as /api/reviews, for the same reasons: a post is
    public marketing copy read straight off the CDN, so it lives in /posts.json
@@ -11,7 +11,7 @@
    pretending the save failed.
 
    WHO MAY WRITE
-   Head admins only, and this endpoint does not decide that for itself — it
+   Head admins only, and this endpoint does not decide that for itself - it
    forwards the caller's Supabase token to the existing admin-data function and
    trusts its verdict. One definition of "head admin", and it stays in Supabase.
 
@@ -99,7 +99,7 @@ export default async function handler(req) {
   try { body = await req.json(); } catch { return json({ error: 'Bad request body' }, 400); }
   const action = String(body.action || '');
 
-  // Read the file as GitHub has it — not off the CDN, which right after a save is
+  // Read the file as GitHub has it - not off the CDN, which right after a save is
   // still the previous deploy, so two saves in a row would undo the first.
   let sha = null;
   let doc = { posts: [] };
@@ -112,7 +112,7 @@ export default async function handler(req) {
       if (parsed && typeof parsed === 'object') doc = parsed;
       if (!Array.isArray(doc.posts)) doc.posts = [];
     } catch {
-      return json({ error: 'posts.json on GitHub is not valid JSON — fix it before saving.' }, 500);
+      return json({ error: 'posts.json on GitHub is not valid JSON - fix it before saving.' }, 500);
     }
   } else if (cur.status !== 404) {
     const t = await cur.text();
@@ -133,7 +133,7 @@ export default async function handler(req) {
    * checks the size before uploading and says so, because "Save" appearing to
    * hang while a 40 MB video fails to arrive is the worst version of this.
    *
-   * A big video therefore still goes in by hand and is referenced by path — the
+   * A big video therefore still goes in by hand and is referenced by path - the
    * 43 MB film is 14x over the ceiling and no amount of UI changes that.
    */
   if (action === 'upload') {
@@ -148,7 +148,7 @@ export default async function handler(req) {
     // 4 bytes of base64 carry 3 bytes of file.
     const bytes = Math.floor(b64.length * 3 / 4);
     if (bytes > 3_200_000) {
-      return json({ error: `That file is ${(bytes / 1048576).toFixed(1)} MB. The upload ceiling is 3 MB — `
+      return json({ error: `That file is ${(bytes / 1048576).toFixed(1)} MB. The upload ceiling is 3 MB - `
         + 'anything larger cannot fit in a single request. Compress it, or put the file in the repo and use its path.' }, 413);
     }
 
@@ -200,7 +200,7 @@ export default async function handler(req) {
     // The slug is the shared URL. Keep the one that already exists unless the
     // caller deliberately supplies a different one.
     const slug = slugify(p.slug || title);
-    if (!slug) return json({ error: 'Could not build a web address from that title — add a few letters or numbers.' }, 400);
+    if (!slug) return json({ error: 'Could not build a web address from that title - add a few letters or numbers.' }, 400);
 
     const video = cleanLine(p.video, 300);
     if (video && !/^\/[\w.\-/]+$/.test(video)) {
@@ -276,6 +276,6 @@ export default async function handler(req) {
     ok: true,
     posts: doc.posts,
     commit: out?.commit?.sha ? String(out.commit.sha).slice(0, 7) : null,
-    note: 'Committed. Vercel is rebuilding — the post is usually live within a minute.',
+    note: 'Committed. Vercel is rebuilding - the post is usually live within a minute.',
   });
 }

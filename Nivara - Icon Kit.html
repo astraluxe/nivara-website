@@ -333,7 +333,7 @@
 </head>
 <body>
 
-<!-- Hidden SVG sprite — the canonical mark in its base 26×24 viewBox. -->
+<!-- Hidden SVG sprite - the canonical mark in its base 26×24 viewBox. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="nv-mark" viewBox="0 0 26 24">
     <path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/>
@@ -351,7 +351,7 @@
       <div class="eyebrow">// Nivara · brand assets</div>
       <h1>Icon kit. <span class="it">.exe / .ico / .png ready.</span></h1>
       <p class="lede">
-        The Nivara double-arrow mark — every size you need to drop into a Windows executable, an installer, a taskbar shortcut, or an app store listing. Click any size to download as PNG. Copy the raw SVG below for vector use. The "Bundle all" button packages every PNG size into a single ZIP that <code style="font-family: var(--font-mono); font-size: 12.5px; background: rgba(14,14,12,0.06); padding: 1px 6px;">ImageMagick</code> can convert to <code style="font-family: var(--font-mono); font-size: 12.5px; background: rgba(14,14,12,0.06); padding: 1px 6px;">.ico</code> in one command.
+        The Nivara double-arrow mark - every size you need to drop into a Windows executable, an installer, a taskbar shortcut, or an app store listing. Click any size to download as PNG. Copy the raw SVG below for vector use. The "Bundle all" button packages every PNG size into a single ZIP that <code style="font-family: var(--font-mono); font-size: 12.5px; background: rgba(14,14,12,0.06); padding: 1px 6px;">ImageMagick</code> can convert to <code style="font-family: var(--font-mono); font-size: 12.5px; background: rgba(14,14,12,0.06); padding: 1px 6px;">.ico</code> in one command.
       </p>
     </div>
     <div class="quick">
@@ -370,7 +370,7 @@
       <h2>Windows ICO sizes <span class="it">/ paper</span></h2>
       <span class="num">01 · ink-on-paper</span>
     </div>
-    <p class="secdesc">Every size Windows actually uses — taskbar, file explorer, alt-tab, jump list, start menu, app-store thumbnail. Click any tile to download that exact PNG.</p>
+    <p class="secdesc">Every size Windows actually uses - taskbar, file explorer, alt-tab, jump list, start menu, app-store thumbnail. Click any tile to download that exact PNG.</p>
     <div class="sizes" id="grid-paper"></div>
   </section>
 
@@ -390,7 +390,7 @@
       <h2>Accent variant <span class="it">/ purple</span></h2>
       <span class="num">03 · paper-on-accent</span>
     </div>
-    <p class="secdesc">When the icon needs to <em>be</em> the brand — for the .exe itself, app stores, marketing tiles. Solid <code style="font-family: var(--font-mono); font-size: 12.5px; background: rgba(14,14,12,0.06); padding: 1px 6px;">#7C5CFF</code> background, paper-cream chevron on top.</p>
+    <p class="secdesc">When the icon needs to <em>be</em> the brand - for the .exe itself, app stores, marketing tiles. Solid <code style="font-family: var(--font-mono); font-size: 12.5px; background: rgba(14,14,12,0.06); padding: 1px 6px;">#7C5CFF</code> background, paper-cream chevron on top.</p>
     <div class="sizes" id="grid-acc"></div>
   </section>
 
@@ -426,7 +426,7 @@
       <h2>SVG source <span class="it">/ canonical mark</span></h2>
       <span class="num">05 · the path data</span>
     </div>
-    <p class="secdesc">The mark itself — two parallelogram-arrow paths inside a 26×24 viewBox. Vector-perfect at any size. Drop this into a React component, an electron splash, a docs README. Uses `currentColor` so it picks up parent text color.</p>
+    <p class="secdesc">The mark itself - two parallelogram-arrow paths inside a 26×24 viewBox. Vector-perfect at any size. Drop this into a React component, an electron splash, a docs README. Uses `currentColor` so it picks up parent text color.</p>
 
     <div class="svg-src">
       <div class="demo">
@@ -453,7 +453,7 @@
       <ol>
         <li>Click <strong>Bundle all sizes</strong> above. You get <code>nivara-icons.zip</code> with all the PNG sizes.</li>
         <li>Unzip it. Open a terminal in that folder.</li>
-        <li>Run ImageMagick (free, cross-platform — <code>brew install imagemagick</code> on macOS / <code>winget install ImageMagick</code> on Windows):</li>
+        <li>Run ImageMagick (free, cross-platform - <code>brew install imagemagick</code> on macOS / <code>winget install ImageMagick</code> on Windows):</li>
       </ol>
 
       <div class="cmd"><span class="pfx">$</span>magick nivara-16-paper.png nivara-24-paper.png nivara-32-paper.png ^
@@ -598,7 +598,7 @@ ${MARK_PATHS.replace(/currentColor/g, v.fg)}
     }
   });
 
-  // ============= BUNDLE ALL (ZIP — minimal STORE-only zip writer) =============
+  // ============= BUNDLE ALL (ZIP - minimal STORE-only zip writer) =============
   // Implements the ZIP "stored" format (no compression) so we don't need a zip lib.
   // Good enough: PNGs are already compressed, .ico needs uncompressed PNGs anyway.
   async function bundleAll() {
@@ -625,13 +625,13 @@ ${MARK_PATHS.replace(/currentColor/g, v.fg)}
 ================
 
 Files:
-  nivara-{size}-{variant}.png   — PNG raster, ${SIZES.length} sizes × 3 variants
-  nivara-{variant}.svg          — Vector source per variant
+  nivara-{size}-{variant}.png - PNG raster, ${SIZES.length} sizes × 3 variants
+  nivara-{variant}.svg - Vector source per variant
 
 Variants:
-  paper  — ink chevron on cream (#F2EFE9) background — default
-  ink    — paper chevron on charcoal (#0E0E0C) background — dark mode
-  acc    — paper chevron on accent purple (#7C5CFF) — for the .exe / app stores
+  paper - ink chevron on cream (#F2EFE9) background - default
+  ink - paper chevron on charcoal (#0E0E0C) background - dark mode
+  acc - paper chevron on accent purple (#7C5CFF) - for the .exe / app stores
 
 To build Windows .ico:
   magick nivara-16-paper.png nivara-24-paper.png nivara-32-paper.png \\

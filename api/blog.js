@@ -1,11 +1,11 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   /api/blog — renders /blog and /blog/<slug> as real HTML, on the server.
+   /api/blog - renders /blog and /blog/<slug> as real HTML, on the server.
 
    WHY SERVER-RENDERED AND NOT A CLIENT FETCH
    The blog exists to be found and to be shared. Both of those are done by
    machines that do not run JavaScript: Google renders JS eventually and
    grudgingly, and the crawlers behind WhatsApp, Slack, LinkedIn and X do not run
-   it at all — they read the <meta> tags out of the first response and stop. A
+   it at all - they read the <meta> tags out of the first response and stop. A
    post rendered in the browser would share as a blank card with the site's
    generic description on every single link, which defeats the point of giving
    each post its own URL.
@@ -197,7 +197,7 @@ ${mdToHtml(post.body)}
     <h2>Built on your own machine, <span class="it">not someone else’s cloud.</span></h2>
     <p>adris is eight AI products in one desktop app. Free to install, and your data never leaves your computer.</p>
     <div class="hiw-cta-btns">
-      <a href="/download" class="cta-btn-main">Download — free</a>
+      <a href="/download" class="cta-btn-main">Download - free</a>
       <a href="/how-it-works" class="cta-btn-ghost">How it works</a>
     </div>
   </div>${nav}
@@ -208,14 +208,14 @@ ${mdToHtml(post.body)}
     const ld = {
       '@context': 'https://schema.org', '@type': 'Blog',
       name: 'The adris.tech blog', url: canonical,
-      description: 'Notes on building adris.tech — local-first AI, research, product and founder life.',
+      description: 'Notes on building adris.tech - local-first AI, research, product and founder life.',
       blogPost: indexOrder.slice(0, 20).map((p) => ({
         '@type': 'BlogPosting', headline: p.title, url: `${SITE}/blog/${p.slug}`,
         datePublished: p.date, description: p.excerpt || '',
       })),
     };
-    head = `<title>Blog — local-first AI, product and founder life | adris.tech</title>
-<meta name="description" content="Notes from the team building adris.tech — local-first AI, research worth keeping, product decisions, and the honest ups and downs of founding." />
+    head = `<title>Blog - local-first AI, product and founder life | adris.tech</title>
+<meta name="description" content="Notes from the team building adris.tech - local-first AI, research worth keeping, product decisions, and the honest ups and downs of founding." />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="The adris.tech blog" />
@@ -240,7 +240,7 @@ ${mdToHtml(post.body)}
     main = `<div class="hiw-hero">
   <a href="/" class="hiw-back"><svg width="12" height="12" viewBox="0 0 10 10" fill="none"><path d="M9 1L1 9M1 9H8M1 9V2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg> adris.tech</a>
   <h1>The <em>blog.</em></h1>
-  <p class="hiw-hero-sub">What we are building, what we found out, and what it is actually like — local-first AI, research worth writing down, and the parts of founding a company nobody puts on a landing page.</p>
+  <p class="hiw-hero-sub">What we are building, what we found out, and what it is actually like - local-first AI, research worth writing down, and the parts of founding a company nobody puts on a landing page.</p>
 </div>
 <div class="post-list">
 ${cards}

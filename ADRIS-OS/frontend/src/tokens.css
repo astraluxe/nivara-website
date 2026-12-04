@@ -1,11 +1,11 @@
 /* ── Design tokens, read off the real Claude Design canvas ────────────────────
  *
- * These are NOT the flat placeholder palette from claude-design-prompt.md — that was a brief
+ * These are NOT the flat placeholder palette from claude-design-prompt.md - that was a brief
  * written BEFORE the design pass, to brief it. This file is what actually came back: richer glass
  * surfaces, a lit top edge on every widget, radial-gradient window washes. Source of truth is
  * `../design of adris.OS.html`; if the two ever disagree, that file wins and this one is stale.
  *
- * Ink is the default (matches the desktop app's own default), Paper is the light variant —
+ * Ink is the default (matches the desktop app's own default), Paper is the light variant - 
  * both themes exist in the real design (screens 01 and 02), not invented here.
  */
 
@@ -24,15 +24,15 @@
   --border: rgba(255, 255, 255, 0.075);
   --border-soft: rgba(255, 255, 255, 0.09);
 
-  /* Glass panels — top bar, dock, rail, launcher. Genuinely translucent (not a near-opaque plate
-     wearing a blur for show) — the wallpaper should read clearly through every one of these. */
+  /* Glass panels - top bar, dock, rail, launcher. Genuinely translucent (not a near-opaque plate
+     wearing a blur for show) - the wallpaper should read clearly through every one of these. */
   --glass-bg: rgba(30, 25, 44, 0.46);
   --glass-blur: 28px;
   --rail-bg: rgba(22, 18, 32, 0.5);
   --well-bg: rgba(255, 255, 255, 0.06);
   --well-border: rgba(255, 255, 255, 0.1);
 
-  /* The widget "plate" — every widget is this same object (see WidgetCard.tsx). Real glass: a
+  /* The widget "plate" - every widget is this same object (see WidgetCard.tsx). Real glass: a
      translucent tint plus blur, not an opaque gradient painted over the wallpaper. */
   --plate-bg: rgba(36, 30, 54, 0.4);
   --plate-blur: 22px;
@@ -113,8 +113,8 @@ code, .mono {
   50% { opacity: 1; transform: scale(1.2); }
 }
 
-/* The carousel's page slide. Direction carries meaning — a hard cut throws away which way you
-   moved — so the incoming page enters from the side you came from. */
+/* The carousel's page slide. Direction carries meaning - a hard cut throws away which way you
+   moved - so the incoming page enters from the side you came from. */
 @keyframes adrisSlideLeft {
   from { opacity: 0; transform: translateX(26px); }
   to   { opacity: 1; transform: translateX(0); }

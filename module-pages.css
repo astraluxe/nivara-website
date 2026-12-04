@@ -272,7 +272,7 @@
 }
 .fsec-text ul li.acc::before { background: var(--accent); border: 1px solid var(--ink); }
 
-/* ---------- VISUAL FRAME — light "screen mockup" ---------- */
+/* ---------- VISUAL FRAME - light "screen mockup" ---------- */
 .frame {
   border: 1px solid var(--rule-strong);
   background: #F7F4ED;

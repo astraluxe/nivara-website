@@ -21,7 +21,7 @@
 
 <script type="text/babel" src="animations.jsx"></script>
 <script type="text/babel">
-// Adris story video scenes — 1080x1920, 36 seconds
+// Adris story video scenes - 1080x1920, 36 seconds
 // Story: pain (subscriptions, cost, fragmentation) → reveal Adris → CTA
 
 const { Sprite, useSprite, useTime, useTimeline, Easing, interpolate, animate, clamp, TextSprite, ImageSprite, RectSprite } = window;
@@ -43,7 +43,7 @@ const FONT_DISPLAY = "'Inter Tight', system-ui, sans-serif";
 const FONT_MONO = "'JetBrains Mono', ui-monospace, monospace";
 
 // =====================================================================
-// SUBTITLE — appears at bottom of frame for each beat
+// SUBTITLE - appears at bottom of frame for each beat
 // =====================================================================
 function Subtitle({ start, end, lines = [], small }) {
   return (
@@ -89,7 +89,7 @@ function Subtitle({ start, end, lines = [], small }) {
 }
 
 // =====================================================================
-// PROGRESS BAR — thin purple bar across the bottom showing total progress
+// PROGRESS BAR - thin purple bar across the bottom showing total progress
 // =====================================================================
 function ProgressBar(){
   const { time, duration } = useTimeline();
@@ -110,7 +110,7 @@ function ProgressBar(){
 }
 
 // =====================================================================
-// CORNER WATERMARK — small Adris mark in top corner throughout
+// CORNER WATERMARK - small Adris mark in top corner throughout
 // =====================================================================
 function Watermark(){
   const { time, duration } = useTimeline();
@@ -135,7 +135,7 @@ function Watermark(){
 }
 
 // =====================================================================
-// SCENE 1 — Setup: "It's another Sunday night"  (0 – 3s)
+// SCENE 1 - Setup: "It's another Sunday night"  (0 – 3s)
 // =====================================================================
 function Scene1Setup(){
   return (
@@ -179,7 +179,7 @@ function Scene1Setup(){
 }
 
 // =====================================================================
-// SCENE 2 — Laptop intro: "You open your laptop to ship one feature." (3.2 – 7s)
+// SCENE 2 - Laptop intro: "You open your laptop to ship one feature." (3.2 – 7s)
 // =====================================================================
 function Scene2Laptop(){
   return (
@@ -250,7 +250,7 @@ function Scene2Laptop(){
 }
 
 // =====================================================================
-// SCENE 3 — Subscription stack (7.2 – 13.5s)
+// SCENE 3 - Subscription stack (7.2 – 13.5s)
 // Each subscription card drops in with price; purple highlights mounting cost.
 // =====================================================================
 const SUBS = [
@@ -331,7 +331,7 @@ function Scene3Subscriptions(){
 }
 
 // =====================================================================
-// SCENE 4 — Big price reveal (13.6 – 17.6s)
+// SCENE 4 - Big price reveal (13.6 – 17.6s)
 // "₹9,600 a month." massive purple
 // =====================================================================
 function Scene4Price(){
@@ -388,7 +388,7 @@ function Scene4Price(){
 }
 
 // =====================================================================
-// SCENE 5 — Fragmentation: "Five tools. Five logins. Five tabs." (17.6 – 21.6s)
+// SCENE 5 - Fragmentation: "Five tools. Five logins. Five tabs." (17.6 – 21.6s)
 // =====================================================================
 function Scene5Fragment(){
   const rows = [
@@ -442,7 +442,7 @@ function Scene5Fragment(){
 }
 
 // =====================================================================
-// SCENE 6 — Question pause: "There has to be a better way." (21.6 – 24.6s)
+// SCENE 6 - Question pause: "There has to be a better way." (21.6 – 24.6s)
 // =====================================================================
 function Scene6Question(){
   return (
@@ -481,7 +481,7 @@ function Scene6Question(){
 }
 
 // =====================================================================
-// SCENE 7 — Adris reveal (24.6 – 28.6s)
+// SCENE 7 - Adris reveal (24.6 – 28.6s)
 // =====================================================================
 function Scene7Reveal(){
   return (
@@ -546,7 +546,7 @@ function Scene7Reveal(){
 }
 
 // =====================================================================
-// SCENE 8 — What's inside: 6 modules (28.6 – 32.6s)
+// SCENE 8 - What's inside: 6 modules (28.6 – 32.6s)
 // =====================================================================
 const MODULES = [
   { name: 'Krew',       sub: '43 AI agents' },
@@ -626,7 +626,7 @@ function Scene8Modules(){
 }
 
 // =====================================================================
-// SCENE 9 — CTA (32.6 – 36s)
+// SCENE 9 - CTA (32.6 – 36s)
 // =====================================================================
 function Scene9CTA(){
   return (
@@ -720,12 +720,12 @@ function Scene9CTA(){
 }
 
 // =====================================================================
-// MASTER STORY — composes all scenes + subtitles
+// MASTER STORY - composes all scenes + subtitles
 // =====================================================================
 function AdrisStory(){
   return (
     <>
-      {/* Soft purple wash in background corners — gentle, always present */}
+      {/* Soft purple wash in background corners - gentle, always present */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background: `radial-gradient(60% 40% at 10% 0%, rgba(109,76,255,0.05), transparent 60%),
@@ -745,7 +745,7 @@ function AdrisStory(){
       <Scene8Modules />
       <Scene9CTA />
 
-      {/* Subtitles — bottom of frame, white bg */}
+      {/* Subtitles - bottom of frame, white bg */}
       <Subtitle start={0.4}   end={3.0}  lines={["It's another Sunday night."]} />
       <Subtitle start={3.4}   end={7.0}  lines={["You open your laptop", "to ship one feature."]} />
       <Subtitle start={7.4}   end={11.0} lines={["Cursor. ChatGPT.", "Zapier. VPN. GPU."]} />

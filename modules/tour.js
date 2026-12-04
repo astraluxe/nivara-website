@@ -11,7 +11,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "Welcome to Krew.",
-      body: "Your AI office, staffed by agents. Let me walk you through this page — or skip and explore on your own.",
+      body: "Your AI office, staffed by agents. Let me walk you through this page - or skip and explore on your own.",
       cta: "Start tour",
     },
     {
@@ -22,7 +22,7 @@ const MODULE_TOURS = {
     {
       target: '.nav-links',
       title: "Jump anywhere on adris.tech.",
-      body: "These nav links take you to any section — Platform overview, all Modules, Pricing and the Waitlist. Always accessible from the top.",
+      body: "These nav links take you to any section - Platform overview, all Modules, Pricing and the Waitlist. Always accessible from the top.",
     },
     {
       target: '.mhero',
@@ -32,12 +32,12 @@ const MODULE_TOURS = {
     {
       target: 'section[data-screen-label="02 Agent grid"]',
       title: "43 agents, ready to deploy.",
-      body: "Browse the full catalogue here. Filter by role — Writing, Research, Code, Support — and click any card to configure an agent for your account.",
+      body: "Browse the full catalogue here. Filter by role - Writing, Research, Code, Support - and click any card to configure an agent for your account.",
     },
     {
       target: 'section[data-screen-label="03 Approvals"]',
       title: "You're always in control.",
-      body: "Before taking important actions, Krew pauses and asks for your approval. Approve or reject — nothing goes out without your say.",
+      body: "Before taking important actions, Krew pauses and asks for your approval. Approve or reject - nothing goes out without your say.",
     },
     {
       target: '.callout',
@@ -47,7 +47,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "That's Krew.",
-      body: "Use the <strong>breadcrumb</strong> at the top to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module — Studio. Replay this tour any time from the <em>Show me around</em> button in the nav.",
+      body: "Use the <strong>breadcrumb</strong> at the top to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module - Studio. Replay this tour any time from the <em>Show me around</em> button in the nav.",
       final: true,
       cta: "Got it",
     },
@@ -57,7 +57,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "Welcome to Studio.",
-      body: "adris.tech's no-code workflow builder. Connect agents to triggers, schedules and external tools — no code needed.",
+      body: "adris.tech's no-code workflow builder. Connect agents to triggers, schedules and external tools - no code needed.",
       cta: "Start tour",
     },
     {
@@ -68,12 +68,12 @@ const MODULE_TOURS = {
     {
       target: '.nav-links',
       title: "Jump anywhere on adris.tech.",
-      body: "Platform, Modules, Pricing, Waitlist — all one click away from the top nav.",
+      body: "Platform, Modules, Pricing, Waitlist - all one click away from the top nav.",
     },
     {
       target: '.mhero',
       title: "Studio lands in Q2 2026.",
-      body: "Not live yet — but you can get early access by joining the waitlist. Studio is where your Krew agents connect to the outside world.",
+      body: "Not live yet - but you can get early access by joining the waitlist. Studio is where your Krew agents connect to the outside world.",
     },
     {
       target: 'section[data-screen-label="02 Canvas"]',
@@ -98,7 +98,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "That's Studio.",
-      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module — Coder. Replay this tour any time from the nav.",
+      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module - Coder. Replay this tour any time from the nav.",
       final: true,
       cta: "Got it",
     },
@@ -124,22 +124,22 @@ const MODULE_TOURS = {
     {
       target: '.mhero',
       title: "Coder ships in Q3 2026.",
-      body: "Not live yet — join the waitlist to get early access and help shape the developer experience.",
+      body: "Not live yet - join the waitlist to get early access and help shape the developer experience.",
     },
     {
       target: 'section[data-screen-label="02 Model selector"]',
       title: "Pick any open model.",
-      body: "Llama, Mistral, Phi, Gemma — choose a model and Coder sets it up in one command. Runs locally, no cloud required.",
+      body: "Llama, Mistral, Phi, Gemma - choose a model and Coder sets it up in one command. Runs locally, no cloud required.",
     },
     {
       target: 'section[data-screen-label="03 Review"]',
       title: "Repo-aware code review.",
-      body: "Coder understands your entire codebase — not just the current file. Ask it to review, refactor or explain any block of code.",
+      body: "Coder understands your entire codebase - not just the current file. Ask it to review, refactor or explain any block of code.",
     },
     {
       target: 'section[data-screen-label="05 Docs & Tests"]',
       title: "Docs and tests, automated.",
-      body: "Coder generates documentation and test cases from your existing code — always in sync, one command.",
+      body: "Coder generates documentation and test cases from your existing code - always in sync, one command.",
     },
     {
       target: '.callout',
@@ -149,7 +149,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "That's Coder.",
-      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module — Models. Replay this tour any time from the nav.",
+      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module - Models. Replay this tour any time from the nav.",
       final: true,
       cta: "Got it",
     },
@@ -159,7 +159,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "Welcome to Models.",
-      body: "Every open-source AI model in one place. Browse, compare and download Llama, Mistral, Phi and more — all for free.",
+      body: "Every open-source AI model in one place. Browse, compare and download Llama, Mistral, Phi and more - all for free.",
       cta: "Start tour",
     },
     {
@@ -170,17 +170,17 @@ const MODULE_TOURS = {
     {
       target: '.nav-links',
       title: "Jump anywhere on adris.tech.",
-      body: "Platform, Modules, Pricing, Waitlist — all accessible from the top nav on every page.",
+      body: "Platform, Modules, Pricing, Waitlist - all accessible from the top nav on every page.",
     },
     {
       target: '.mhero',
       title: "Models is free, forever.",
-      body: "No paywall, no sign-up needed to browse. The developer acquisition engine for adris.tech — bring in builders for free.",
+      body: "No paywall, no sign-up needed to browse. The developer acquisition engine for adris.tech - bring in builders for free.",
     },
     {
       target: 'section[data-screen-label="02 One command"]',
       title: "One-command install.",
-      body: "<code>adris models install &lt;name&gt;</code> — that's all. Coder picks it up automatically and you're running locally in minutes.",
+      body: "<code>adris models install &lt;name&gt;</code> - that's all. Coder picks it up automatically and you're running locally in minutes.",
     },
     {
       target: 'section[data-screen-label="03 Compare"]',
@@ -190,7 +190,7 @@ const MODULE_TOURS = {
     {
       target: 'section[data-screen-label="05 Collections"]',
       title: "Curated collections.",
-      body: "Not sure where to start? Collections group models by use case — coding, writing, reasoning, multilingual and more.",
+      body: "Not sure where to start? Collections group models by use case - coding, writing, reasoning, multilingual and more.",
     },
     {
       target: '.callout',
@@ -200,7 +200,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "That's Models.",
-      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module — Vault. Replay this tour any time from the nav.",
+      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the next module - Vault. Replay this tour any time from the nav.",
       final: true,
       cta: "Got it",
     },
@@ -210,7 +210,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "Welcome to Vault.",
-      body: "A WireGuard VPN included with every adris.tech account — completely free, even on the Explore tier.",
+      body: "A WireGuard VPN included with every adris.tech account - completely free, even on the Explore tier.",
       cta: "Start tour",
     },
     {
@@ -221,12 +221,12 @@ const MODULE_TOURS = {
     {
       target: '.nav-links',
       title: "Jump anywhere on adris.tech.",
-      body: "Platform, Modules, Pricing, Waitlist — always one click from the top of every page.",
+      body: "Platform, Modules, Pricing, Waitlist - always one click from the top of every page.",
     },
     {
       target: '.mhero',
       title: "Always on, even when you're not.",
-      body: "Unlike most VPNs, Vault runs in the background automatically — keeping adris.tech present on your device every day, not just when you're actively using AI.",
+      body: "Unlike most VPNs, Vault runs in the background automatically - keeping adris.tech present on your device every day, not just when you're actively using AI.",
     },
     {
       target: 'section[data-screen-label="02 One click"]',
@@ -236,7 +236,7 @@ const MODULE_TOURS = {
     {
       target: 'section[data-screen-label="03 Servers"]',
       title: "India-first server network.",
-      body: "Mumbai, Bengaluru, Singapore and Frankfurt. India nodes mean low latency — important for real-time agent and API calls.",
+      body: "Mumbai, Bengaluru, Singapore and Frankfurt. India nodes mean low latency - important for real-time agent and API calls.",
     },
     {
       target: 'section[data-screen-label="04 Zero-log"]',
@@ -246,12 +246,12 @@ const MODULE_TOURS = {
     {
       target: '.callout',
       title: "Get Vault free.",
-      body: "Join the waitlist and Vault comes with your adris.tech account at no extra cost — on every plan including the free Explore tier.",
+      body: "Join the waitlist and Vault comes with your adris.tech account at no extra cost - on every plan including the free Explore tier.",
     },
     {
       target: null,
       title: "That's Vault.",
-      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the final module — Guard. Replay this tour any time from the nav.",
+      body: "Use the <strong>breadcrumb</strong> to go back to all modules, or scroll to the <strong>footer</strong> to navigate to the final module - Guard. Replay this tour any time from the nav.",
       final: true,
       cta: "Got it",
     },
@@ -261,7 +261,7 @@ const MODULE_TOURS = {
     {
       target: null,
       title: "Welcome to Guard.",
-      body: "Enterprise-grade cybersecurity for small businesses — without needing a dedicated IT team.",
+      body: "Enterprise-grade cybersecurity for small businesses - without needing a dedicated IT team.",
       cta: "Start tour",
     },
     {
@@ -272,17 +272,17 @@ const MODULE_TOURS = {
     {
       target: '.nav-links',
       title: "Jump anywhere on adris.tech.",
-      body: "Platform, Modules, Pricing, Waitlist — always accessible from the top nav.",
+      body: "Platform, Modules, Pricing, Waitlist - always accessible from the top nav.",
     },
     {
       target: '.mhero',
       title: "Guard ships in H2 2026.",
-      body: "The last module to ship — and the highest price-tolerance product on the platform.",
+      body: "The last module to ship - and the highest price-tolerance product on the platform.",
     },
     {
       target: 'section[data-screen-label="02 Contract Scanner"]',
       title: "AI contract scanning.",
-      body: "Upload any contract and Guard flags risky clauses, GDPR/DPDP violations and hidden liabilities — in seconds.",
+      body: "Upload any contract and Guard flags risky clauses, GDPR/DPDP violations and hidden liabilities - in seconds.",
     },
     {
       target: 'section[data-screen-label="03 Phishing"]',
@@ -292,12 +292,12 @@ const MODULE_TOURS = {
     {
       target: 'section[data-screen-label="05 Compliance"]',
       title: "Compliance monitoring.",
-      body: "SOC 2, GDPR and India's DPDP — Guard tracks your compliance posture and maintains a full audit trail automatically.",
+      body: "SOC 2, GDPR and India's DPDP - Guard tracks your compliance posture and maintains a full audit trail automatically.",
     },
     {
       target: '.callout',
       title: "Get early access.",
-      body: "Guard is in pre-launch. Join the waitlist to be notified when it opens — and to lock in founder pricing.",
+      body: "Guard is in pre-launch. Join the waitlist to be notified when it opens - and to lock in founder pricing.",
     },
     {
       target: null,

@@ -16,7 +16,7 @@
       ],
       "license": "MIT",
       "gated": false,
-      "description": "Full DeepSeek R1 — o1 level reasoning. Most powerful open model. Mesh only.",
+      "description": "Full DeepSeek R1 - o1 level reasoning. Most powerful open model. Mesh only.",
       "mesh_required": true,
       "benchmark_mmlu": 93,
       "download_available": false
@@ -254,7 +254,7 @@
       ],
       "license": "Apache 2.0",
       "gated": false,
-      "description": "Best open code model at 32B — beats GPT-4 on several coding benchmarks.",
+      "description": "Best open code model at 32B - beats GPT-4 on several coding benchmarks.",
       "benchmark_humaneval": 92,
       "hf_repo": "bartowski/Qwen2.5-Coder-32B-Instruct-GGUF",
       "hf_filename": "Qwen2.5-Coder-32B-Instruct-Q4_K_M.gguf"
@@ -593,7 +593,7 @@
       ],
       "license": "DeepSeek",
       "gated": false,
-      "description": "MoE architecture — 16B active but near 30B+ quality on code.",
+      "description": "MoE architecture - 16B active but near 30B+ quality on code.",
       "benchmark_humaneval": 90,
       "hf_repo": "bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
       "hf_filename": "DeepSeek-Coder-V2-Lite-Instruct-Q4_K_M.gguf"
@@ -737,7 +737,7 @@
       ],
       "license": "Apache 2.0",
       "gated": false,
-      "description": "Top coder at 7B — beats models 2× its size. 128K context.",
+      "description": "Top coder at 7B - beats models 2× its size. 128K context.",
       "cpu_only": true,
       "benchmark_humaneval": 88,
       "hf_repo": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
@@ -782,7 +782,7 @@
       ],
       "license": "Apache 2.0",
       "gated": false,
-      "description": "India-first model. Best Indic support — Hindi, Tamil, Telugu, Kannada, Bengali and more.",
+      "description": "India-first model. Best Indic support - Hindi, Tamil, Telugu, Kannada, Bengali and more.",
       "hf_repo": "bartowski/sarvam-1-GGUF",
       "hf_filename": "sarvam-1-Q4_K_M.gguf"
     },
@@ -976,7 +976,7 @@
       ],
       "license": "Apache 2.0",
       "gated": false,
-      "description": "Runs on 2 GB RAM. Emails, summaries, quick replies — no GPU at all.",
+      "description": "Runs on 2 GB RAM. Emails, summaries, quick replies - no GPU at all.",
       "cpu_only": true,
       "hf_repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
       "hf_filename": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"
@@ -1058,7 +1058,7 @@
       ],
       "license": "Llama 3.2",
       "gated": false,
-      "description": "Meta multimodal model — understands images alongside text."
+      "description": "Meta multimodal model - understands images alongside text."
     },
     {
       "id": "gemma3-9b-q4",

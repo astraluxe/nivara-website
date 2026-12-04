@@ -1,5 +1,5 @@
 /* ============================================
-   backgrounds.css — Ambient page backgrounds
+   backgrounds.css - Ambient page backgrounds
    Shared keyframes + per-page classes.
    Add <link rel="stylesheet" href="../backgrounds.css">
    then drop a <div class="pgbg pgbg-[name]"> into any hero.
@@ -19,7 +19,7 @@
   opacity: 0.16; /* Paper (light) default */
 }
 [data-theme="ink"] .pgbg {
-  opacity: 0.28; /* Ink (dark) mode — more visible */
+  opacity: 0.28; /* Ink (dark) mode - more visible */
 }
 .pgbg svg,
 .pgbg canvas {
@@ -29,7 +29,7 @@
   height: 100%;
 }
 
-/* Globe uses its own per-element opacity — override container default */
+/* Globe uses its own per-element opacity - override container default */
 .pgbg-globe,
 [data-theme="ink"] .pgbg-globe {
   opacity: 1;
@@ -74,7 +74,7 @@
 }
 
 /* ══════════════════════════════════════════
-   01 · Krew — Concentric dashed orbit rings
+   01 · Krew - Concentric dashed orbit rings
    Three orbits revolve at different speeds
    around a central agent node.
 ══════════════════════════════════════════ */
@@ -92,7 +92,7 @@
 }
 
 /* ══════════════════════════════════════════
-   02 · Studio — Node-graph with pulse path
+   02 · Studio - Node-graph with pulse path
    One path animates a marching-dash pulse
    through the workflow graph.
 ══════════════════════════════════════════ */
@@ -110,7 +110,7 @@
 }
 
 /* ══════════════════════════════════════════
-   03 · Coder — Triangulated compute-mesh
+   03 · Coder - Triangulated compute-mesh
    Three peer-node accent circles pulse
    at staggered intervals (delays set inline).
 ══════════════════════════════════════════ */
@@ -121,7 +121,7 @@
 }
 
 /* ══════════════════════════════════════════
-   04 · Models — Stacked octahedra
+   04 · Models - Stacked octahedra
    Outer rotates clockwise, inner counter-CW.
 ══════════════════════════════════════════ */
 .pgbg-models .stk1 {
@@ -134,7 +134,7 @@
 }
 
 /* ══════════════════════════════════════════
-   05 · Vault — Honeycomb shield-mesh
+   05 · Vault - Honeycomb shield-mesh
    Two accent hex cells pulse alternately.
 ══════════════════════════════════════════ */
 .pgbg-shield .hex-acc {
@@ -145,7 +145,7 @@
 }
 
 /* ══════════════════════════════════════════
-   06 · Guard — Radar rings + sweep wedge
+   06 · Guard - Radar rings + sweep wedge
    Inner rings fade in/out; wedge rotates.
 ══════════════════════════════════════════ */
 .pgbg-radar .sweep {
@@ -157,7 +157,7 @@
 .pgbg-radar .ping.p3   { animation-delay: 2s; }
 
 /* ══════════════════════════════════════════
-   00 · Homepage — Wireframe globe
+   00 · Homepage - Wireframe globe
    One accent meridian sweeps slowly;
    BLR rings pulse outward to the world.
 ══════════════════════════════════════════ */

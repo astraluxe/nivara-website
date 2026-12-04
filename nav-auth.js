@@ -1,8 +1,8 @@
-/* Signed-in state in the top navigation — ONE copy, used by every page.
+/* Signed-in state in the top navigation - ONE copy, used by every page.
  *
  * This block used to live inline in home.html and NIVARA.html only, so those two pages swapped
- * the Sign in link for the user's avatar and every other page — pricing, download, docs, the
- * module pages, the blog — kept showing Sign in to someone who was already signed in. The nav is
+ * the Sign in link for the user's avatar and every other page - pricing, download, docs, the
+ * module pages, the blog - kept showing Sign in to someone who was already signed in. The nav is
  * the same bar on every page and it has to say the same thing on every page.
  *
  * It also catches an OAuth redirect that lands on the wrong page and forwards it to /signin.

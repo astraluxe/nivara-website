@@ -21,7 +21,7 @@ export default async function handler(req, res) {
   const q     = (req.query.q || '').toLowerCase().trim();
   const sort  = req.query.sort === 'newest' ? 'lastModified' : 'downloads';
 
-  // Tags that reveal the source — strip these entirely from every response
+  // Tags that reveal the source - strip these entirely from every response
   const HIDDEN_TAGS = new Set([
     'gguf', 'transformers', 'pytorch', 'safetensors', 'text-generation',
     'fill-mask', 'feature-extraction', 'endpoints_compatible', 'has_space',

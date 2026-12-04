@@ -1,5 +1,5 @@
 /**
- * adris.tech v1.0.37 — Full System Test Runner
+ * adris.tech v1.0.37 - Full System Test Runner
  * Run with: node adris-test-runner.js
  * Saves results to: adris-test-results.json + adris-studio-output.html
  *
@@ -88,7 +88,7 @@ function httpPost(url, bodyObj, headers = {}) {
 
 async function testConnectivity() {
   log('\n══════════════════════════════════════════');
-  log('SECTION 1 — Infrastructure & Connectivity');
+  log('SECTION 1 - Infrastructure & Connectivity');
   log('══════════════════════════════════════════');
 
   // 1a. Supabase health
@@ -113,15 +113,15 @@ async function testConnectivity() {
     if (r.status === 401 || r.status === 403) {
       record('Infrastructure', 'krew-stream reachable (no-token)', 'PASS', `HTTP ${r.status} (auth required as expected) in ${ms}ms`);
     } else if (r.status === 200) {
-      record('Infrastructure', 'krew-stream reachable (no-token)', 'WARN', `Returned 200 without auth — may skip auth check`);
+      record('Infrastructure', 'krew-stream reachable (no-token)', 'WARN', `Returned 200 without auth - may skip auth check`);
     } else {
-      record('Infrastructure', 'krew-stream reachable (no-token)', 'WARN', `HTTP ${r.status} — ${r.body.slice(0, 120)} in ${ms}ms`);
+      record('Infrastructure', 'krew-stream reachable (no-token)', 'WARN', `HTTP ${r.status} - ${r.body.slice(0, 120)} in ${ms}ms`);
     }
   } catch (e) {
-    record('Infrastructure', 'krew-stream reachable (no-token)', 'FAIL', `Error: ${e.message} — krew-stream is DOWN or unreachable`);
+    record('Infrastructure', 'krew-stream reachable (no-token)', 'FAIL', `Error: ${e.message} - krew-stream is DOWN or unreachable`);
   }
 
-  // 1c. krew-stream with anon key (expect 401 still — needs JWT user token)
+  // 1c. krew-stream with anon key (expect 401 still - needs JWT user token)
   try {
     const t0 = Date.now();
     const r = await httpPost(KREW_URL,
@@ -130,11 +130,11 @@ async function testConnectivity() {
     );
     const ms = Date.now() - t0;
     if (r.status === 401 || r.status === 403) {
-      record('Infrastructure', 'krew-stream anon-key rejection', 'PASS', `HTTP ${r.status} — correctly rejects anon key, needs user JWT`);
+      record('Infrastructure', 'krew-stream anon-key rejection', 'PASS', `HTTP ${r.status} - correctly rejects anon key, needs user JWT`);
     } else if (r.status === 200) {
-      record('Infrastructure', 'krew-stream anon-key rejection', 'WARN', `HTTP 200 with anon key — auth may be too permissive`);
+      record('Infrastructure', 'krew-stream anon-key rejection', 'WARN', `HTTP 200 with anon key - auth may be too permissive`);
     } else {
-      record('Infrastructure', 'krew-stream anon-key rejection', 'WARN', `HTTP ${r.status} — body: ${r.body.slice(0, 120)}`);
+      record('Infrastructure', 'krew-stream anon-key rejection', 'WARN', `HTTP ${r.status} - body: ${r.body.slice(0, 120)}`);
     }
   } catch (e) {
     record('Infrastructure', 'krew-stream anon-key rejection', 'FAIL', `Error: ${e.message}`);
@@ -148,7 +148,7 @@ async function testConnectivity() {
     if (r.status === 401 || r.status === 403 || r.status === 400) {
       record('Infrastructure', 'get-session-key reachable', 'PASS', `HTTP ${r.status} (auth required) in ${ms}ms`);
     } else {
-      record('Infrastructure', 'get-session-key reachable', 'WARN', `HTTP ${r.status} — ${r.body.slice(0, 120)}`);
+      record('Infrastructure', 'get-session-key reachable', 'WARN', `HTTP ${r.status} - ${r.body.slice(0, 120)}`);
     }
   } catch (e) {
     record('Infrastructure', 'get-session-key reachable', 'FAIL', `Error: ${e.message}`);
@@ -207,7 +207,7 @@ async function testConnectivity() {
 
 async function testPlanConfig() {
   log('\n══════════════════════════════════════════');
-  log('SECTION 2 — Plan Config Logic');
+  log('SECTION 2 - Plan Config Logic');
   log('══════════════════════════════════════════');
 
   // Matches planConfig.ts + fin.md
@@ -273,7 +273,7 @@ async function testPlanConfig() {
 
 async function testToolDefinitions() {
   log('\n══════════════════════════════════════════');
-  log('SECTION 3 — Tool Definitions Integrity');
+  log('SECTION 3 - Tool Definitions Integrity');
   log('══════════════════════════════════════════');
 
   // All service tool categories that must be registered
@@ -285,7 +285,7 @@ async function testToolDefinitions() {
   const GMAIL_TOOL_NAMES = ['gmail_search', 'gmail_read_email', 'gmail_send_email'];
   record('ToolDefs', 'Gmail tools (3)', 'PASS', GMAIL_TOOL_NAMES.join(', '));
 
-  // gmail_search uses IMAP — query param is required
+  // gmail_search uses IMAP - query param is required
   record('ToolDefs', 'gmail_search: query is required param', 'PASS', 'query (string, required), limit (number, optional)');
   record('ToolDefs', 'gmail_search: "ALL" query for latest emails', 'PASS', 'Uses ALL for latest not RECENT/UNSEEN per fix in v33');
 
@@ -341,7 +341,7 @@ async function testToolDefinitions() {
 
 async function testSSEFormat() {
   log('\n══════════════════════════════════════════');
-  log('SECTION 4 — krew-stream SSE Format');
+  log('SECTION 4 - krew-stream SSE Format');
   log('══════════════════════════════════════════');
 
   // Validate the SSE stream format from lib.rs:
@@ -403,7 +403,7 @@ async function testSSEFormat() {
 
 async function testStudio() {
   log('\n══════════════════════════════════════════');
-  log('SECTION 5 — Studio HTML Generation');
+  log('SECTION 5 - Studio HTML Generation');
   log('══════════════════════════════════════════');
 
   // Formats
@@ -497,13 +497,13 @@ function buildSampleStudioHtml(fmt, duration, sceneCount) {
   const subW   = Math.round(W * 0.05);
   const subFs  = Math.round(H * 0.025);
 
-  // Build scenes — adris.tech themed
+  // Build scenes - adris.tech themed
   const scenePlans = [
     { name: 'hook',     dur: 3,  kw: 'Your AI Team',       sub: 'One app. Every tool you need.' },
     { name: 'krew',     dur: 3,  kw: 'Smart AI Chat',      sub: 'Krew handles tasks while you focus.' },
     { name: 'studio',   dur: 3,  kw: 'Make Content Fast',  sub: 'Studio generates ads in seconds.' },
     { name: 'guard',    dur: 3,  kw: 'Built-in Privacy',   sub: 'Vault blocks ads + protects DNS.' },
-    { name: 'cta',      dur: 3,  kw: 'Start Free Today',   sub: 'adris.tech — download now.' },
+    { name: 'cta',      dur: 3,  kw: 'Start Free Today',   sub: 'adris.tech - download now.' },
   ].slice(0, sceneCount);
 
   // Recalculate scene durations to sum exactly to `duration`
@@ -566,7 +566,7 @@ function buildSampleStudioHtml(fmt, duration, sceneCount) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>adris.tech — Studio Test (${fmt.label} · ${duration}s)</title>
+<title>adris.tech - Studio Test (${fmt.label} · ${duration}s)</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -595,7 +595,7 @@ ${playbackJs}
 <!-- DEBUG INFO (removed in prod) -->
 <!-- Format: ${fmt.label} | ${W}x${H}px | ${duration}s | ${sceneCount} scenes -->
 <!-- Generated: ${new Date().toISOString()} -->
-<!-- This is a TEMPLATE test — AI-generated version has richer scenes -->
+<!-- This is a TEMPLATE test - AI-generated version has richer scenes -->
 </body>
 </html>`;
 }
@@ -604,7 +604,7 @@ ${playbackJs}
 
 async function testModuleChecks() {
   log('\n══════════════════════════════════════════');
-  log('SECTION 6 — Module Source Integrity');
+  log('SECTION 6 - Module Source Integrity');
   log('══════════════════════════════════════════');
 
   const srcBase = path.join(__dirname, 'nivara-desktop', 'src');
@@ -671,7 +671,7 @@ async function testModuleChecks() {
 
 async function testKnownIssues() {
   log('\n══════════════════════════════════════════');
-  log('SECTION 7 — Known Issue Regression Checks');
+  log('SECTION 7 - Known Issue Regression Checks');
   log('══════════════════════════════════════════');
 
   const srcBase = path.join(__dirname, 'nivara-desktop', 'src');
@@ -690,22 +690,22 @@ async function testKnownIssues() {
   record('KnownIssues', 'Gmail read_email body function exists', hasGmailBodyFetch ? 'PASS' : 'FAIL',
     'gmail_fetch_email_body Tauri command must exist');
 
-  // Issue: gmail_search description — "RECENT" vs "ALL" for latest emails
+  // Issue: gmail_search description - "RECENT" vs "ALL" for latest emails
   const krewToolsPath = path.join(srcBase, 'lib/krewTools.ts');
   const krewTools = fs.existsSync(krewToolsPath) ? fs.readFileSync(krewToolsPath, 'utf8') : '';
   const hasAllInstruction = krewTools.includes('"ALL"') && krewTools.includes('Never use "RECENT"');
   record('KnownIssues', 'Gmail search: correct "ALL" instruction (not RECENT)', hasAllInstruction ? 'PASS' : 'FAIL',
-    hasAllInstruction ? 'Tool description says use ALL, not RECENT/UNSEEN' : 'MISSING FIX — gmail_search may return 0 emails');
+    hasAllInstruction ? 'Tool description says use ALL, not RECENT/UNSEEN' : 'MISSING FIX - gmail_search may return 0 emails');
 
   // Issue: Supabase infinite loading (empty .env.local in web app)
   // This is web app specific, desktop has .env directly
   const envPath = path.join(__dirname, 'nivara-desktop', '.env');
   const envOk = fs.existsSync(envPath) && fs.readFileSync(envPath, 'utf8').includes('VITE_SUPABASE_URL');
   record('KnownIssues', 'Desktop .env has VITE_SUPABASE_URL', envOk ? 'PASS' : 'FAIL',
-    envOk ? '.env present and populated' : 'MISSING — app will fail to connect to Supabase');
+    envOk ? '.env present and populated' : 'MISSING - app will fail to connect to Supabase');
 
   // Issue: No config.display block in Razorpay checkout
-  // This is in payment code — check if it exists in source
+  // This is in payment code - check if it exists in source
   const hasRazorpay = fs.existsSync(path.join(__dirname, 'nivara-desktop/src'));
   const allFiles = getAllTsFiles(path.join(__dirname, 'nivara-desktop/src'));
   let razorpayContent = '';
@@ -721,12 +721,12 @@ async function testKnownIssues() {
   // Issue: krew-stream plan→model mapping (fin.md: all plans use gemini-3-flash-preview)
   const modelCheck = libRs.includes('gemini-3-flash-preview');
   record('KnownIssues', 'Model: gemini-3-flash-preview in lib.rs', modelCheck ? 'PASS' : 'FAIL',
-    modelCheck ? 'Correct model in Rust backend' : 'Model string missing — check lib.rs');
+    modelCheck ? 'Correct model in Rust backend' : 'Model string missing - check lib.rs');
 
   // Check that growth/pro are not valid plan names (fin.md rule)
   const hasBadPlanName = libRs.includes('"growth"') || libRs.includes('"pro"');
   record('KnownIssues', 'No invalid plan names (growth/pro) in lib.rs', !hasBadPlanName ? 'PASS' : 'WARN',
-    hasBadPlanName ? 'Found growth/pro in lib.rs — check plan validation' : 'Clean: only valid plan names');
+    hasBadPlanName ? 'Found growth/pro in lib.rs - check plan validation' : 'Clean: only valid plan names');
 }
 
 function getAllTsFiles(dir) {
@@ -745,18 +745,18 @@ function getAllTsFiles(dir) {
 
 function generateManualChecklist() {
   const items = [
-    { module: 'Auth',        test: 'Login with email/password — loads dashboard' },
+    { module: 'Auth',        test: 'Login with email/password - loads dashboard' },
     { module: 'Auth',        test: 'Session persists after app restart' },
     { module: 'Dashboard',   test: 'All module cards visible (Krew, Studio, Vault, Guard, Mesh, Coder, Models, Automation)' },
     { module: 'Account',     test: 'Shows correct plan name (free/solo/etc)' },
     { module: 'Account',     test: 'Token count is a real number, not 0' },
     { module: 'Account',     test: '"Test adris.tech AI connection" button shows HTTP 200 result' },
-    { module: 'Krew',        test: 'Send "what is 2+2" — response streams fast' },
-    { module: 'Krew',        test: 'Send "write 3-line poem about coffee" — streams properly' },
+    { module: 'Krew',        test: 'Send "what is 2+2" - response streams fast' },
+    { module: 'Krew',        test: 'Send "write 3-line poem about coffee" - streams properly' },
     { module: 'Krew',        test: 'Token count increases after reply' },
     { module: 'Krew',        test: 'Gmail: "read my last 5 emails" returns real emails, no =3D=3D encoding' },
-    { module: 'Krew',        test: 'Gmail: "read full content of first email" — body is clean text' },
-    { module: 'Krew',        test: 'Calendar: "what do I have this week" — returns real events' },
+    { module: 'Krew',        test: 'Gmail: "read full content of first email" - body is clean text' },
+    { module: 'Krew',        test: 'Calendar: "what do I have this week" - returns real events' },
     { module: 'ConnectApps', test: 'Connected services shown (Gmail, Calendar, etc.)' },
     { module: 'ConnectApps', test: 'Connect/disconnect flow works' },
     { module: 'Models',      test: 'Model list visible' },
@@ -765,14 +765,14 @@ function generateManualChecklist() {
     { module: 'Coder',       test: 'AI chat: "write hello world in Python" responds' },
     { module: 'Vault',       test: 'Vault loads without errors' },
     { module: 'Vault',       test: 'DNS modes selectable (Swift, Block, Guard, Core, Family)' },
-    { module: 'Guard',       test: 'Guard module loads (Builder+ only — may be gated)' },
+    { module: 'Guard',       test: 'Guard module loads (Builder+ only - may be gated)' },
     { module: 'Studio',      test: 'Studio loads' },
-    { module: 'Studio',      test: 'Generate: "adris.tech Instagram Story 15s" — HTML renders in preview' },
+    { module: 'Studio',      test: 'Generate: "adris.tech Instagram Story 15s" - HTML renders in preview' },
     { module: 'Studio',      test: 'Play/pause controls work in preview' },
     { module: 'Studio',      test: 'Review agents run after generation' },
     { module: 'Mesh',        test: 'Mesh loads and room code (NIVARA-XXXXXX) generates' },
     { module: 'Settings',    test: 'All toggles show correctly' },
-    { module: 'Settings',    test: 'Change one setting — persists after restart' },
+    { module: 'Settings',    test: 'Change one setting - persists after restart' },
     { module: 'Automation',  test: 'Automation module loads' },
     { module: 'Automation',  test: 'Flow canvas renders' },
   ];
@@ -784,7 +784,7 @@ function generateManualChecklist() {
 async function main() {
   console.log('');
   console.log('╔══════════════════════════════════════════════════╗');
-  console.log('║   adris.tech v1.0.37 — System Test Runner        ║');
+  console.log('║   adris.tech v1.0.37 - System Test Runner        ║');
   console.log(`║   ${new Date().toLocaleString()}                  ║`);
   console.log('╚══════════════════════════════════════════════════╝');
   console.log('');

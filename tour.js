@@ -7,7 +7,7 @@ const TOUR_STEPS = [
   {
     target: null,
     title: "Welcome to adris.tech.",
-    body: "India's AI operating system. Six products, one login. Built in Bengaluru for builders here. Take 30 seconds to look around — or skip and explore yourself.",
+    body: "India's AI operating system. Six products, one login. Built in Bengaluru for builders here. Take 30 seconds to look around - or skip and explore yourself.",
     cta: "Start tour",
   },
   {
@@ -17,7 +17,7 @@ const TOUR_STEPS = [
   },
   {
     target: '[data-tour="krew-card"]',
-    title: "Krew is live — try it now.",
+    title: "Krew is live - try it now.",
     body: "Krew is our AI office. 43 specialist agents that work for you around the clock. Click this card to open the dashboard.",
   },
   {
@@ -33,7 +33,7 @@ const TOUR_STEPS = [
   {
     target: '[data-tour="waitlist"]',
     title: "Join the waitlist.",
-    body: "Want early access to Studio, Coder, Models, Vault and Guard? Drop your email — you'll be first in line with lifetime founder pricing.",
+    body: "Want early access to Studio, Coder, Models, Vault and Guard? Drop your email - you'll be first in line with lifetime founder pricing.",
   },
   {
     target: null,
@@ -150,7 +150,7 @@ const TOUR_KEY = 'adris-tour-seen';
     document.getElementById('tour-next').addEventListener('click', next);
     document.getElementById('tour-prev').addEventListener('click', prev);
     document.getElementById('tour-skip').addEventListener('click', close);
-    // Don't close on overlay click — too easy to dismiss accidentally.
+    // Don't close on overlay click - too easy to dismiss accidentally.
     // Esc to close
     document.addEventListener('keydown', e => {
       if (!root.classList.contains('on')) return;

@@ -1,4 +1,4 @@
-/* "On this page" — keep the highlight on the section you are actually reading.
+/* "On this page" - keep the highlight on the section you are actually reading.
  *
  * The sidebar ships with class="active" on the first link, which is right when the page loads and
  * wrong the moment you scroll: the purple marker sat on item 01 while you were reading item 04.
@@ -31,7 +31,7 @@
 
   function current() {
     // The reading line: a section becomes "current" once its heading reaches the upper third,
-    // which is roughly where the eye sits — not when it first peeks in at the bottom.
+    // which is roughly where the eye sits - not when it first peeks in at the bottom.
     var line = window.innerHeight * 0.3;
     var cur = sections[0];
     for (var i = 0; i < sections.length; i++) {

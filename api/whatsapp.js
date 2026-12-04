@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   /api/whatsapp — the WhatsApp Cloud API webhook's front door (23 Oct 2026).
+   /api/whatsapp - the WhatsApp Cloud API webhook's front door (23 Oct 2026).
 
    WHY IT IS HERE AND NOT ON THE OFFICE MACHINE
    Meta delivered straight to the office server through a Tailscale Funnel. When

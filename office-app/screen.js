@@ -15,8 +15,15 @@ export const ROOMS = {
   tenders:  { name: "Tenders",               key: "tenders",     line: "GeM / CPPP tenders found, checked, prepared." },
   purchase: { name: "Purchase",              key: "buying",      line: "Supplier quotes collected and compared." },
   reports:  { name: "Owner reports",         key: "hq",          line: "A Monday report: sales, pending, collections." },
+  // 4 Dec 2026: rooms our own office already runs every day, now offered too
+  leads:     { name: "Leads & new customers",   key: "sales",       line: "Buyers in your trade found, first emails drafted. You approve each one." },
+  proposals: { name: "Proposals & agreements",  key: "commercial",  line: "Proposals, decks and agreements drafted from the deal." },
+  meetings:  { name: "Meetings & calendar",     key: "client_desk", line: "Google Meet booked, reminders sent, notes and next steps saved." },
+  marketing: { name: "LinkedIn & marketing",    key: "marketing",   line: "Posts and articles drafted every week. Nothing goes out without you." },
+  security:  { name: "Security & email checks", key: "skull",       line: "Your domain's email set-up checked weekly; fake and phishing mail flagged." },
 };
-export const ORDER = ["front", "enquiry", "followup", "whatsapp", "orders", "accounts", "tenders", "purchase", "reports"];
+export const ORDER = ["front", "enquiry", "followup", "leads", "proposals", "meetings", "whatsapp", "orders", "accounts", "tenders",
+                      "purchase", "marketing", "security", "reports"];
 
 // the jobs each room runs (desks with a worker each) - named like the real office's jobs
 const JOBS = {
@@ -29,6 +36,11 @@ const JOBS = {
   tenders: ["tender_scan", "eligibility_check", "bid_checklist"],
   purchase: ["supplier_rfq", "quote_compare"],
   reports: ["weekly_report", "sales_summary"],
+  leads: ["buyer_search", "decision_makers", "first_emails"],
+  proposals: ["proposal_draft", "deck_builder", "agreement_draft"],
+  meetings: ["meet_invites", "reminders", "meeting_notes"],
+  marketing: ["linkedin_posts", "articles", "post_calendar"],
+  security: ["mail_check", "phishing_watch", "weekly_scan"],
 };
 
 export const INDUSTRIES = {
@@ -53,10 +65,15 @@ function events(room, I) {
     tenders: [`GeM tender matched: ${I.item}`, "Eligibility checklist ready"],
     purchase: ["3 of 4 supplier quotes received", "Cheapest quote: 5-day delivery"],
     reports: ["Monday report ready: 23 enquiries, 4 won", "Pending payments summary sent to you"],
+    leads: [`12 new buyers found for ${I.item}`, "First email drafted for the purchase head - waiting for your OK"],
+    proposals: [`Proposal drafted for ${I.client}`, "Agreement ready to review: scope, payment, delivery"],
+    meetings: [`Google Meet booked with ${I.client}, Thu 11:00`, "Reminder sent 1 hour before"],
+    marketing: ["LinkedIn post drafted: a project you finished", "Next week's 3 posts planned"],
+    security: ["Email check: SPF ok, DMARC missing - fix steps ready", "1 fake invoice mail flagged"],
   }[room] || [];
 }
 
-const ICON = { front: "▣", enquiry: "✉", followup: "↻", whatsapp: "◍", orders: "⇄", accounts: "₹", tenders: "§", purchase: "⊞", reports: "≡" };
+const ICON = { front: "▣", enquiry: "✉", followup: "↻", whatsapp: "◍", orders: "⇄", accounts: "₹", tenders: "§", purchase: "⊞", reports: "≡", leads: "◎", proposals: "▤", meetings: "◷", marketing: "↗", security: "⛨" };
 
 function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }

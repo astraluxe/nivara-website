@@ -3,7 +3,7 @@
    Used by all pages (homepage + modules)
 ============================================ */
 
-// ---- Theme toggle (Paper / Ink) — persisted to localStorage
+// ---- Theme toggle (Paper / Ink) - persisted to localStorage
 (function() {
   const root = document.documentElement;
   const stored = localStorage.getItem('adris-theme');
