@@ -151,96 +151,107 @@ document.getElementById('navHam').addEventListener('click', function() {
 <section style="padding:0 0 clamp(72px,8vw,120px);">
   <div class="wrap">
     <div class="legal-wrap">
-      <p class="legal-meta">Last updated: 2 October 2026 · Effective immediately · Bengaluru, India</p>
-      <p class="legal-intro">adris.tech ("Adris", "we", "us", or "our") operates the adris.tech website and the Adris desktop application (the "App"). This policy explains what data we collect, why we collect it, and how you can control it. We've written it in plain language — not lawyer-speak.</p>
+      <p class="legal-meta">Last updated: 4 December 2026 · Effective immediately · Bengaluru, India</p>
+      <p class="legal-intro">adris.tech ("we", "us", "our") runs the adris.tech website, adris Office and the free Adris desktop app. This policy explains what personal data we collect, why, how long we keep it, and how you can control it.</p>
 
       <h2>1. Who we are</h2>
-      <p>adris.tech is a software product built and operated from Bengaluru, India. Our primary contact for privacy matters is <a href="/partner">adris.tech/partner</a> — use type "Contact / Other" and include "Privacy" in the description.</p>
+      <p>adris.tech (Bengaluru, India) makes two things: the free Adris desktop app (the "App"), and <strong>adris Office</strong> &mdash; a digital office for businesses that answers enquiries, drafts quotes and follow-ups and runs other office work while a person approves everything (the "Office"). This policy explains what personal data we handle for each, and why. For privacy questions or data requests, write to us through the <a href="/contact">contact page</a> (type "Contact / Other", with "Privacy" in the message).</p>
 
       <h2>2. Data we collect</h2>
-      <h3>2a. Account data</h3>
-      <p>When you create an account, we collect your email address and a hashed password (managed by Supabase Auth). We do not collect your name unless you provide it.</p>
+      <h3>2a. Account and sign-in data</h3>
+      <p>When you create an account or sign in with Google, we receive your email address and, from Google, your name and profile picture. Passwords (where used) are stored only as a hash by Supabase Auth. When you request access to adris Office, our database records which signed-in account sent the request, taken from the sign-in itself &mdash; so nobody can request access in your name.</p>
 
-      <h3>2b. App usage data</h3>
-      <p>The Adris desktop app stores the following <strong>entirely on your device</strong> — it is never sent to our servers unless you explicitly use a cloud feature:</p>
+      <h3>2b. adris Office access requests</h3>
+      <p>When you build an office at <a href="/build">adris.tech/build</a> and request access, we receive: your name, company, company website, city, phone (WhatsApp) and role; the industry, rooms and plan you picked; your answers about the business (company size, email system, enquiries a month, optional GSTIN, what the office should fix first, preferred start); for an Off-Cloud trial, the computer it will run on (system, memory, hours); for a Cloud trial, the number of people approving and your consent to trial data on our servers; and the staff totals and estimated saving shown by the calculator. The salary figures you type into the calculator stay in your browser unless you send the request. We use this to check that the request comes from a real business, to plan your trial and to reply to you.</p>
+
+      <h3>2c. Data inside adris Office</h3>
       <ul>
-        <li>Agent conversations and memory</li>
-        <li>Automation workflow configurations</li>
-        <li>Code projects and file paths</li>
-        <li>Vault (DNS) settings and blocklist preferences</li>
-        <li>API keys you enter via Connect Apps (stored in your OS keychain, never transmitted)</li>
-        <li>Downloaded AI model files</li>
+        <li><strong>Off-Cloud (on your computer):</strong> your office, the emails it reads, its drafts, documents and records stay on your computer. The text being drafted is sent to the AI provider whose key you connect (for example Google Gemini, NVIDIA or Groq) under that provider's terms. We do not receive this data, unless you share something with us for support.</li>
+        <li><strong>Cloud (we run it):</strong> your office runs on our servers in India. It processes what you connect to it &mdash; for example business emails and their attachments, enquiries, quotes, customer and supplier contacts, orders, invoices and tender documents &mdash; only to do the work you set up, and you approve what is sent. To draft text, the relevant part is sent to our AI provider (Google Gemini API).</li>
+        <li>We never use your office data to train AI models, and we never use it for marketing to your customers.</li>
       </ul>
 
-      <h3>2c. Cloud feature data</h3>
-      <p>adris.tech no longer provides a hosted AI service (retired 2 October 2026). The App sends your AI requests directly from your device to the provider you connect — for example NVIDIA, Groq, Google Gemini, OpenAI or Anthropic, or your own Claude Code or Codex — or runs them on a model on your own computer. Those requests do not pass through adris.tech servers, and that provider's own privacy policy applies to them. Your API keys are stored on your device.</p>
+      <h3>2d. The Adris desktop app</h3>
+      <p>The free App stores its data <strong>on your device</strong>: agent conversations and memory, workflows, code projects and file paths, Vault (DNS) settings, downloaded models, and API keys (in your operating system's keychain). Its AI requests go directly from your device to the provider you connect, or run on a model on your own computer; they do not pass through adris.tech servers.</p>
 
-      <h3>2d. Payment data</h3>
-      <p>The App is free and we no longer take payments for it. For payments made before 2 October 2026, Razorpay processed them; we never saw or stored card numbers, UPI PINs or bank credentials, and we keep only the payment confirmation records the law requires (see retention below).</p>
+      <h3>2e. Payment and billing data</h3>
+      <p>adris Office subscriptions, pilots and licences are invoiced with GST and paid by UPI or bank transfer. We keep the invoice and payment records (company name, address, GSTIN, amounts, dates, payment references). We never see card numbers, UPI PINs or bank passwords. Payments made for the App before 2 October 2026 were processed by Razorpay.</p>
 
-      <h3>2e. Website analytics</h3>
-      <p>Our website may use privacy-respecting analytics (no cookies, no fingerprinting, no cross-site tracking). We collect only aggregate page view counts and referral sources.</p>
+      <h3>2f. Messages, calls and meetings</h3>
+      <p>When you write to us by email or WhatsApp, or book a call or Google Meet, we keep the conversation and the contact details you used, to answer you and to follow up on your request. You can ask us to stop at any time.</p>
 
-      <h3>2f. Affiliate applications</h3>
-      <p>If you apply for our affiliate program, we store your name, email, website URL, audience description, and promotion plan. This data is used only to review your application and manage the affiliate relationship.</p>
+      <h3>2g. Website analytics</h3>
+      <p>Our website may use privacy-respecting analytics (no advertising cookies, no fingerprinting, no cross-site tracking): aggregate page views and referral sources only.</p>
+
+      <h3>2h. Sales partner applications</h3>
+      <p>If you apply to become a sales partner, we store your name, email, company, website and the details you give, to review the application and run the partnership.</p>
 
       <h2>3. How we use your data</h2>
       <ul>
-        <li>To provide and operate the App and website</li>
-        <li>To send transactional emails (account verification, payment receipts, affiliate payouts)</li>
-        <li>To prevent abuse</li>
-        <li>To respond to support requests</li>
-        <li>To improve the product (using aggregate, anonymised patterns only)</li>
+        <li>To provide adris Office, the App and the website, and to set up your trial or subscription</li>
+        <li>To check access requests (a real business, the signed-in account matches)</li>
+        <li>To send service emails and WhatsApp messages (your trial dates, invoices, notices about your data)</li>
+        <li>To answer support requests and to prevent abuse and fraud</li>
+        <li>To meet legal duties (tax and accounting records, lawful requests)</li>
+        <li>To improve the product, using aggregate counts only (never the content of your office)</li>
       </ul>
-      <p>We do not sell your data. We do not use your data for advertising.</p>
+      <p>We do not sell your data, and we do not use it for advertising.</p>
 
-      <h2>4. Data sharing</h2>
-      <p>We share data only with the following sub-processors, strictly for the purpose of operating the service:</p>
+      <h2>4. Who we share data with</h2>
+      <p>Only these service providers, only to run the service:</p>
       <ul>
-        <li><strong>Supabase</strong> — database and authentication (hosted in AWS ap-south-1, Mumbai)</li>
-        <li><strong>Razorpay</strong> — payment processing (India-based, RBI-regulated)</li>
-        <li><strong>Google (Gemini API)</strong> — AI inference for adris.tech Cloud mode only</li>
-        <li><strong>Cloudflare R2</strong> — file storage for uploaded assets (optional feature)</li>
+        <li><strong>Supabase</strong> &mdash; accounts, sign-in and website requests (AWS ap-south-1, Mumbai)</li>
+        <li><strong>Google</strong> &mdash; Google sign-in; the Gemini API to draft text in Cloud offices; Google Meet / Calendar for meetings you book</li>
+        <li><strong>Vercel</strong> &mdash; hosting of this website</li>
+        <li><strong>Meta (WhatsApp Business)</strong> &mdash; WhatsApp messages you exchange with us</li>
+        <li><strong>Cloudflare</strong> &mdash; secure connections to Cloud offices and encrypted backups</li>
+        <li><strong>Our email service</strong> &mdash; to send and receive our emails</li>
       </ul>
-      <p>We do not share data with any advertising networks, data brokers, or third-party analytics companies.</p>
+      <p>For Off-Cloud offices and the App, the AI provider is the one <em>you</em> connect, under your own account with them. We do not share data with advertising networks or data brokers. We may disclose data where Indian law requires it.</p>
 
-      <h2>5. Data retention</h2>
+      <h2>5. How long we keep it</h2>
       <ul>
-        <li>Account data: retained until you delete your account</li>
-        <li>Historical token usage logs (from the retired hosted AI): retained for up to 90 days, then deleted</li>
-        <li>Affiliate application data: retained for 3 years from the date of application</li>
-        <li>Payment records: retained for 7 years as required by Indian GST law</li>
+        <li><strong>Access requests:</strong> declined &mdash; 30 days; not taken up &mdash; 90 days (we may keep only the company name and website); then deleted.</li>
+        <li><strong>Cloud trial office:</strong> the 7-day trial plus 14 days after it ends, then the whole office is deleted unless you continue. We remind you before.</li>
+        <li><strong>Off-Cloud trial office:</strong> the 14-day trial, then read-only for 30 days, after which the app clears its own working data (drafts, copies, caches) on your computer &mdash; never your mailbox itself. You can export before that.</li>
+        <li><strong>Ended tenders</strong> in trial offices: removed 3 days after the bid closing date (30 days for paying customers).</li>
+        <li><strong>Cloud customers:</strong> while subscribed; after cancelling, 30 days read-only with export, then the whole office is deleted and we confirm it by email.</li>
+        <li><strong>Off-Cloud customers:</strong> your data stays on your computer; we keep only billing records.</li>
+        <li><strong>Invoices and payment records:</strong> 8 years (Indian GST and income-tax rules).</li>
+        <li><strong>Backups:</strong> rolling 14 days, so a deletion is complete within 14 days.</li>
+        <li><strong>Accounts:</strong> until you delete your account; messages with us &mdash; as long as needed for the request, then deleted.</li>
       </ul>
 
       <h2>6. Your rights</h2>
-      <p>You have the right to:</p>
+      <p>Under India's Digital Personal Data Protection Act, 2023 you may:</p>
       <ul>
-        <li>Access the data we hold about you</li>
-        <li>Correct inaccurate data</li>
-        <li>Delete your account and associated data (email us to request)</li>
-        <li>Export your data in a portable format</li>
-        <li>Withdraw consent where processing is consent-based</li>
+        <li>Ask what personal data we hold about you and how we use it</li>
+        <li>Correct or complete it</li>
+        <li>Ask us to erase it (done within 30 days, except records the law requires us to keep)</li>
+        <li>Export your office data in a portable format</li>
+        <li>Withdraw consent where we rely on it (for example Cloud trial data or WhatsApp messages)</li>
+        <li>Name a person to act for you, and raise a grievance with us &mdash; and, if unresolved, with the Data Protection Board of India</li>
       </ul>
-      <p>To exercise any of these rights, submit a request via <a href="/partner">adris.tech/partner</a> with the description "Data Request". We respond within 7 business days.</p>
+      <p>Send requests through the <a href="/contact">contact page</a> with "Data Request" in the message. We reply within 7 business days.</p>
 
       <h2>7. Cookies</h2>
-      <p>The Adris desktop app does not use cookies. The website uses strictly necessary cookies only (session state for the theme toggle and tour progress). No third-party tracking cookies are set.</p>
+      <p>The website uses only what it needs to work: your sign-in session and, in your own browser, the office you are building and the theme you chose. No third-party tracking cookies are set. The App does not use cookies.</p>
 
       <h2>8. Security</h2>
-      <p>All data in transit is encrypted via TLS 1.2+. Data at rest in Supabase is AES-256 encrypted. API keys you enter in the App are stored in your operating system's native keychain (Windows Credential Manager on Windows, the Secret Service / keyring on Linux), not in our database. The adris.tech AI session key (a temporary credential delivered for your session) is stored only in application RAM and is never persisted to disk or our servers — it is automatically forgotten when the App closes. We perform regular security audits and notify affected users within 72 hours of a confirmed data breach.</p>
+      <p>Data in transit is encrypted (TLS 1.2+). Website data in Supabase is encrypted at rest. Cloud offices run on our own servers in India behind encrypted connections, with access limited to the people who run them; backups are encrypted. In an Off-Cloud office and the App, your data and API keys stay on your computer (keys in your operating system's keychain). Nothing in an office is sent from your email without your click. If a breach affects your personal data, we tell you and the Data Protection Board as the law requires, without delay.</p>
 
-      <h2>9. Children's privacy</h2>
-      <p>Adris is not directed at children under 13. We do not knowingly collect data from children. If you believe we have inadvertently collected data from a child, email us immediately and we will delete it.</p>
+      <h2>9. Children</h2>
+      <p>adris Office is for businesses and for people aged 18 or over. The App is not directed at children under 13. We do not knowingly collect data from children; if you believe we have, contact us and we will delete it.</p>
 
       <h2>10. Changes to this policy</h2>
-      <p>We may update this policy as the product evolves. We will notify you of material changes by email (if you have an account) and by updating the "Last updated" date above. Continued use of the App after the effective date constitutes acceptance.</p>
+      <p>We may update this policy as the product changes. We will tell customers of material changes by email and update the "Last updated" date above.</p>
 
       <h2>11. Contact</h2>
-      <p>Privacy questions, data requests, or concerns:</p>
+      <p>Privacy questions, data requests or grievances:</p>
       <ul>
-        <li>Contact: <a href="/partner">adris.tech/partner</a> — use type "Contact / Other"</li>
-        <li>Include "Privacy" or "Data Request" in your description</li>
+        <li>Contact: <a href="/contact">adris.tech/contact</a> &mdash; type "Contact / Other", with "Privacy" or "Data Request" in the message</li>
         <li>Response time: within 7 business days</li>
+        <li>adris.tech, Bengaluru, Karnataka, India</li>
       </ul>
     </div>
   </div>
