@@ -599,6 +599,26 @@
           <label>Your role
             <select id="f-role"><option>Owner</option><option>Director / partner</option><option>Manager</option><option>Other</option></select>
           </label>
+          <!-- 4 Dec 2026 (the owner: "a proper form to be filled to get access", the same gate for Off-Cloud and Cloud) -->
+          <fieldset class="bo-fs-set"><legend>Your business</legend>
+            <label>People in the company<select id="f-size" required><option value="">Choose</option><option>1-10</option><option>11-50</option><option>51-200</option><option>200+</option></select></label>
+            <label>Business email runs on<select id="f-mail" required><option value="">Choose</option><option>Google Workspace / Gmail</option><option>Microsoft 365 / Outlook</option><option>Zoho Mail</option><option>Other / not sure</option></select></label>
+            <label>Enquiries in a month (about)<select id="f-enq" required><option value="">Choose</option><option>Under 20</option><option>20-100</option><option>100-500</option><option>500+</option></select></label>
+            <label>GSTIN (optional)<input id="f-gst" maxlength="15" placeholder="29ABCDE1234F1Z5" /></label>
+            <label>What should your office fix first?<textarea id="f-goal" maxlength="300" rows="3" required placeholder="e.g. we take 2 days to reply to enquiries and forget follow-ups"></textarea></label>
+          </fieldset>
+          <fieldset class="bo-fs-set" id="fs-off"><legend>Your trial &middot; Off-Cloud &middot; 14 days on your computer</legend>
+            <label>The computer it will run on<select id="f-os"><option value="">Choose</option><option>Windows 11</option><option>Windows 10</option><option>Mac</option><option>Linux</option></select></label>
+            <label>Its memory (RAM)<select id="f-ram"><option value="">Choose</option><option>8 GB</option><option>16 GB</option><option>32 GB or more</option><option>Not sure</option></select></label>
+            <label>Is it on during office hours?<select id="f-on"><option value="">Choose</option><option>Yes, all day</option><option>Some of the day</option></select></label>
+            <label>Who installs it?<select id="f-inst"><option>We do it together on a call</option><option>Our own IT person</option></select></label>
+          </fieldset>
+          <fieldset class="bo-fs-set" id="fs-cloud"><legend>Your trial &middot; Cloud &middot; 7 days online</legend>
+            <label>People who will approve work<select id="f-appr"><option>1</option><option>2</option><option>3-5</option><option>More than 5</option></select></label>
+            <label class="bo-check"><input type="checkbox" id="f-cloudok" /> I am fine with our trial data on adris.tech servers in India (encrypted; deleted 14 days after the trial unless we continue).</label>
+          </fieldset>
+          <label>When would you like to start?<select id="f-start"><option>This week</option><option>Next week</option><option>Later this month</option></select></label>
+          <p class="bo-small" id="f-kind"></p>
           <label class="bo-check"><input type="checkbox" id="f-terms" required /> I agree to the <a href="/terms" target="_blank">terms</a> and <a href="/privacy" target="_blank">privacy policy</a>.</label>
           <p class="bo-err" id="f-err" hidden></p>
           <button class="btn bo-wide" type="submit" id="f-btn">Request access</button>
@@ -762,7 +782,11 @@ html,body{overflow-x:hidden;max-width:100%}
 .bo-sp{border:1px solid var(--rule-strong);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .bo-sp .was{font-size:13px;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
 .bo-sp .now{font-size:13.5px;color:#1a8f5a;font-weight:600}
-.bo-form[hidden],.bo-signin[hidden],.bo-done[hidden]{display:none!important}
+.bo-form[hidden],.bo-signin[hidden],.bo-done[hidden],.bo-fs-set[hidden]{display:none!important}
+.bo-fs-set{border:1px solid var(--rule-strong);border-radius:12px;padding:12px 14px 14px;margin:4px 0 0;display:flex;flex-direction:column;gap:10px}
+.bo-fs-set legend{font-size:12px;font-weight:600;letter-spacing:.02em;padding:0 6px;color:var(--ink)}
+.bo-form textarea{font:inherit;width:100%;box-sizing:border-box;margin-top:4px}
+.bo-opt{font-weight:400;opacity:.75}
 .bo-signin{border:1px solid var(--ink);border-radius:10px;padding:24px}
 .bo-signin .bo-h3{margin-top:0}
 .bo-who{margin:0 0 4px;font-size:14px}.bo-inline{display:inline;margin:0 0 0 6px}
@@ -1091,6 +1115,11 @@ async function renderRequest() {
   if ($('reqDone').hidden === false) return;
   await auth();
   $('signinBox').hidden = !!session; $('reqForm').hidden = !session;
+  const cloud = state.kind === 'cloud';
+  $('fs-off').hidden = cloud; $('fs-cloud').hidden = !cloud;
+  $('f-kind').innerHTML = 'Your trial: <b>' + (cloud ? 'Cloud, 7 days online (up to 100 AI tasks)' : 'Off-Cloud, 14 days on your computer') +
+    '</b>. No payment details. <button type="button" class="bo-link bo-inline" id="f-switch">Switch to ' + (cloud ? 'Off-Cloud' : 'Cloud') + '</button>';
+  $('f-switch').onclick = () => { switchKind(cloud ? 'offcloud' : 'cloud'); renderRequest(); };
   if (session) {
     const m = session.user.user_metadata || {};
     $('who').innerHTML = 'Signed in as <b>' + session.user.email + '</b> <button type="button" class="bo-link bo-inline" id="signout">not you?</button>';
@@ -1111,9 +1140,15 @@ $('reqForm').addEventListener('submit', async (ev) => {
   const err = $('f-err');
   if (!(await auth())) { renderRequest(); return; }
   const email = session.user.email || '';
-  if (!name || !company || site.length < 4 || !city || phone.replace(/\D/g, '').length < 10 || !$('f-terms').checked) {
-    err.textContent = 'Please fill every field (a 10-digit phone) and tick the terms.'; err.hidden = false; return;
-  }
+  const cloud = state.kind === 'cloud';
+  const miss = (!name || !company || site.length < 4 || !city || phone.replace(/\D/g, '').length < 10) ? 'Please fill your name, company, website, city and a 10-digit phone.'
+    : (!v('f-size') || !v('f-mail') || !v('f-enq') || v('f-goal').length < 10) ? 'Please tell us about your business, and what the office should fix first (a line is enough).'
+    : (!cloud && (!v('f-os') || !v('f-ram') || !v('f-on'))) ? 'Please tell us about the computer it will run on.'
+    : (!cloud && /Mac|Linux/.test(v('f-os'))) ? 'Off-Cloud runs on Windows 10 or 11 for now. Use a Windows computer, or switch to Cloud above.'
+    : (cloud && !$('f-cloudok').checked) ? 'Please tick that you are fine with the trial data on our servers in India - or switch to Off-Cloud.'
+    : (v('f-gst') && !/^[0-9]{2}[A-Z0-9]{13}$/i.test(v('f-gst'))) ? 'That GSTIN does not look right (15 characters) - fix it or leave it empty.'
+    : !$('f-terms').checked ? 'Please tick the terms.' : '';
+  if (miss) { err.textContent = miss; err.hidden = false; return; }
   err.hidden = true; const btn = $('f-btn'); btn.disabled = true; btn.textContent = 'Sending…';
   const R = state.result || {};
   const desc = ['OFFICE ACCESS REQUEST',
@@ -1121,6 +1156,12 @@ $('reqForm').addEventListener('submit', async (ev) => {
     'Rooms: ' + state.rooms.join(','), 'Kind: ' + (state.kind || 'offcloud'), 'Plan: ' + SIZE[size()],
     'Website: ' + site, 'City: ' + city, 'Phone: ' + phone, 'Role: ' + $('f-role').value,
     'Signed in: Google ' + email,
+    'Employees: ' + v('f-size'), 'Email system: ' + v('f-mail'), 'Enquiries a month: ' + v('f-enq'),
+    (v('f-gst') ? 'GSTIN: ' + v('f-gst').toUpperCase() : ''), 'Start: ' + v('f-start'),
+    'Trial: ' + (cloud ? 'Cloud 7 days' : 'Off-Cloud 14 days'),
+    (cloud ? 'Approvers: ' + v('f-appr') + '\nCloud data consent: yes'
+           : 'Computer: ' + v('f-os') + ', ' + v('f-ram') + ', on: ' + v('f-on') + '\nInstall: ' + v('f-inst')),
+    'First fix: ' + v('f-goal').replace(/\s+/g, ' '),
     (R.people ? 'Staff today: ' + R.people + ' people, ' + inr(R.staff).replace('₹', 'Rs ') + ' / month' : ''),
     (R.saving ? 'Estimated saving: ' + inr(R.saving).replace('₹', 'Rs ') + ' / month' : '')].filter(Boolean).join('\n');
   try {
