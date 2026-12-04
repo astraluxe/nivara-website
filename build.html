@@ -457,7 +457,7 @@
       <li><button type="button" data-step="3">3 Where it runs</button></li>
       <li><button type="button" data-step="4">4 Your office</button></li>
       <li><button type="button" data-step="5">5 Savings</button></li>
-      <li><button type="button" data-step="6">6 Request access</button></li>
+      <li><button type="button" data-step="6">6 Free trial</button></li>
     </ol>
   </section>
 
@@ -583,7 +583,7 @@
     <div class="bo-speed" id="speed"></div>
     <div class="bo-bar">
       <button class="btn ghost" type="button" data-go="4">&larr; Back</button><span class="bo-spacer"></span>
-      <button class="btn" type="button" data-next="6">Request access &rarr;</button>
+      <button class="btn" type="button" data-next="6">Start your free trial &rarr;</button>
     </div>
   </section>
 
@@ -591,8 +591,8 @@
   <section class="bo-panel" id="s6" data-panel="6" hidden>
     <div class="bo-req">
       <div>
-        <h2 class="bo-h2">6. Request access</h2>
-        <p class="bo-sub">We check every request and reply within one working day with your office link and your free trial. No payment details needed.</p>
+        <h2 class="bo-h2">6. Start your free trial</h2>
+        <p class="bo-sub">Sign in, tell us a little about your business and click <b>Start my free trial</b>. We check every request and reply within one working day. No payment details needed.</p>
         <div class="bo-picked" id="picked"></div>
         <ol class="bo-next">
           <li>We check your company (a real business with a website).</li>
@@ -602,8 +602,9 @@
         </ol>
       </div>
       <div>
+        <div class="bo-trial" id="trialCard"></div>
         <div class="bo-signin" id="signinBox" hidden>
-          <h3 class="bo-h3">Sign in to request access</h3>
+          <h3 class="bo-h3">Sign in to start your free trial</h3>
           <p class="bo-soft">So we know the request really comes from you. Your office choices are kept.</p>
           <button class="btn bo-wide" type="button" id="googleBtn">Continue with Google</button>
           <p class="bo-small">We only read your name and email address.</p>
@@ -640,11 +641,15 @@
           <p class="bo-small" id="f-kind"></p>
           <label class="bo-check"><input type="checkbox" id="f-terms" required /> I agree to the <a href="/terms" target="_blank">terms</a> and <a href="/privacy" target="_blank">privacy policy</a>.</label>
           <p class="bo-err" id="f-err" hidden></p>
-          <button class="btn bo-wide" type="submit" id="f-btn">Request access</button>
+          <button class="btn bo-wide bo-go" type="submit" id="f-btn">Start my free trial</button>
         </form>
         <div class="bo-done" id="reqDone" hidden>
-          <h2 class="bo-h2">Thank you - request received.</h2>
-          <p>We check every request and reply within one working day with your office link and your free trial.</p>
+          <h2 class="bo-h2">Your free trial is requested.</h2>
+          <ol class="bo-next">
+            <li>We check your request and reply within one working day, by email and WhatsApp.</li>
+            <li>We set the office up with you on a short Google Meet or in person. Your trial starts that day.</li>
+            <li>At the end of the trial: continue monthly (cancel any time), pay yearly with 2 months free, or stop with no charge.</li>
+          </ol>
           <p>Want to talk now? <a href="https://wa.me/917619530988?text=Hi%2C%20I%20just%20built%20my%20office%20on%20adris.tech" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
           <p><a href="/pricing">See all plans</a></p>
         </div>
@@ -813,6 +818,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .bo-form textarea{font:inherit;width:100%;box-sizing:border-box;margin-top:4px}
 .bo-opt{font-weight:400;opacity:.75}
 .bo-signin{border:1px solid var(--ink);border-radius:10px;padding:24px}
+.bo-trial{border:2px solid #1a8f5a;border-radius:12px;padding:20px 22px;margin:0 0 16px;background:rgba(26,143,90,.06)}
+.bo-trial-k{margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1a8f5a}
+.bo-trial-big{margin:4px 0 2px;font-size:34px;font-weight:600;letter-spacing:-.02em;color:#1a8f5a;line-height:1.1}
+.bo-trial-sub{margin:0 0 10px;font-size:14px}
+.bo-trial ul{margin:0 0 10px;padding-left:18px;font-size:13.5px;line-height:1.7}
+.bo-go{background:#1a8f5a!important;border-color:#1a8f5a!important;color:#fff!important;font-size:15px}
 .bo-signin .bo-h3{margin-top:0}
 .bo-who{margin:0 0 4px;font-size:14px}.bo-inline{display:inline;margin:0 0 0 6px}
 .bo-fs{padding:12px clamp(10px,2vw,24px)}
@@ -1190,8 +1201,18 @@ async function renderRequest() {
   await auth();
   $('signinBox').hidden = !!session; $('reqForm').hidden = !session;
   $('fs-off').hidden = cloud; $('fs-cloud').hidden = !cloud;
-  $('f-kind').innerHTML = 'Your trial: <b>' + (cloud ? 'Cloud, 7 days online (up to 100 AI tasks)' : 'Off-Cloud, 14 days on your computer') +
-    '</b>. No payment details. <button type="button" class="bo-link bo-inline" id="f-switch">Switch to ' + (cloud ? 'Off-Cloud' : 'Cloud') + '</button>';
+  // 4 Dec 2026 (the owner: "request access shall lead to trial ... show it clearly properly on screen")
+  const days = cloud ? 7 : 14;
+  $('trialCard').innerHTML = '<p class="bo-trial-k">Your free trial</p><p class="bo-trial-big">' + days + ' days free</p>' +
+    '<p class="bo-trial-sub">' + (cloud ? 'Cloud: online, nothing to install, up to 100 AI tasks.' : 'Off-Cloud: on one of your own computers, your data stays with you.') + '</p>' +
+    '<ul><li>No payment details, no agreement, no NDA</li><li>We set it up with you on a short call; day 1 is that day</li>' +
+    '<li>Then ' + inr(plan) + ' a month + GST, cancel any time, or yearly with <span class="bo-free">2 months free</span></li>' +
+    '<li>Or stop at the end with no charge</li></ul>' +
+    '<p class="bo-small">' + (session ? 'Fill the short form below and click <b>Start my free trial</b>.' : 'Step 1: sign in with Google. Step 2: a short form. Step 3: click <b>Start my free trial</b>.') +
+    ' <button type="button" class="bo-link bo-inline" id="f-switch">Try ' + (cloud ? 'Off-Cloud, 14 days' : 'Cloud, 7 days') + ' instead</button></p>' +
+    '<p class="bo-small">Prefer email? Write to <a href="mailto:founder@adris.tech?subject=Start%20trial">founder@adris.tech</a> with "Start trial".</p>';
+  $('f-kind').innerHTML = '';
+  $('f-btn').textContent = 'Start my ' + days + '-day free trial';
   $('f-switch').onclick = () => { switchKind(cloud ? 'offcloud' : 'cloud'); renderRequest(); };
   if (session) {
     const m = session.user.user_metadata || {};
@@ -1246,7 +1267,7 @@ $('reqForm').addEventListener('submit', async (ev) => {
     $('reqForm').hidden = true; $('reqDone').hidden = false;
   } catch (e) {
     err.textContent = 'Could not send just now - please try again in a minute, or write to founder@adris.tech.'; err.hidden = false;
-  } finally { btn.disabled = false; btn.textContent = 'Request access'; }
+  } finally { btn.disabled = false; btn.textContent = 'Start my ' + (state.kind === 'cloud' ? 7 : 14) + '-day free trial'; }
 });
 
 // ---------------------------------------------------------------- start: a shared link, a saved office, or step 1
