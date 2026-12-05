@@ -287,6 +287,66 @@ tr:hover td { background:rgba(124,92,255,.03); }
 @keyframes spin { to { transform:rotate(360deg); } }
 
 .empty { text-align:center; color:var(--muted); padding:32px; font-size:12px; }
+
+/* ── Website inbox (5 Dec 2026): what happened on the site, what the office did, and the owner's decision ── */
+.wi-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:18px; }
+.wi-stats .stat-card { padding:14px 16px; }
+.wi-stats .stat-card.hot { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+.wi-cols { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; align-items:start; }
+@media (max-width:1100px) { .wi-cols { grid-template-columns:minmax(0,1fr); } }
+.adm-shell > div, .wi-cols > * { min-width:0; }
+@media (max-width:600px) {
+  .wi-facts { grid-template-columns:96px minmax(0,1fr); }
+  .wi-head { flex-wrap:wrap; }
+  .wi-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .wi-decide .btn, .wi-btn-no { flex:1 1 100%; }
+  .adm-header { flex-wrap:wrap; gap:10px; }
+  .adm-header > div:last-child { flex-wrap:wrap; }
+}
+.wi-filters { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 12px; }
+.wi-filters button { border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:999px;
+  padding:6px 12px; font:500 12px var(--sans); cursor:pointer; }
+.wi-filters button.on { background:var(--text); color:var(--bg); border-color:var(--text); }
+.wi-list { display:flex; flex-direction:column; gap:10px; }
+.wi-card { border:1px solid var(--border); border-radius:12px; background:var(--surface); overflow:hidden; }
+.wi-card.need { border-color:var(--accent); }
+.wi-head { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; cursor:pointer; }
+.wi-head:hover { background:var(--surface2); }
+.wi-kind { font:600 10px var(--mono); letter-spacing:.06em; text-transform:uppercase; padding:4px 8px; border-radius:6px;
+  white-space:nowrap; background:var(--surface2); color:var(--muted); border:1px solid var(--border); }
+.wi-kind.trial { background:var(--accent); color:#fff; border-color:var(--accent); }
+.wi-kind.signup { color:var(--green); border-color:var(--green); }
+.wi-main { flex:1; min-width:0; }
+.wi-title { font-size:14px; font-weight:600; color:var(--text); }
+.wi-sub { font-size:12px; color:var(--muted); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.wi-when { font:11px var(--mono); color:var(--muted); white-space:nowrap; }
+.wi-state { display:inline-block; margin-top:7px; font:600 11px var(--sans); padding:3px 9px; border-radius:999px;
+  background:var(--surface2); color:var(--muted); }
+.wi-state.waiting { background:rgba(217,119,6,.14); color:var(--yellow); }
+.wi-state.sent { background:rgba(22,163,74,.14); color:var(--green); }
+.wi-state.declined, .wi-state.blocked { background:rgba(220,38,38,.12); color:var(--red); }
+.wi-body { display:none; border-top:1px solid var(--border); padding:14px 16px 16px; }
+.wi-card.open .wi-body { display:block; }
+.wi-facts { display:grid; grid-template-columns:140px 1fr; gap:6px 12px; font-size:13px; margin-bottom:12px; }
+.wi-facts dt { color:var(--muted); }
+.wi-facts dd { color:var(--text); word-break:break-word; }
+.wi-pre { white-space:pre-wrap; font:12px/1.55 var(--mono); background:var(--surface2); border:1px solid var(--border);
+  border-radius:10px; padding:12px; max-height:340px; overflow:auto; margin:6px 0 12px; color:var(--text); }
+.wi-decide { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px; }
+.wi-decide input { flex:1; min-width:180px; border:1px solid var(--border); background:var(--bg); color:var(--text);
+  border-radius:9px; padding:9px 12px; font:13px var(--sans); }
+.wi-btn-no { background:transparent; color:var(--red); border:1px solid var(--red); border-radius:9px; padding:9px 14px;
+  font:600 13px var(--sans); cursor:pointer; }
+.wi-note { font-size:12px; color:var(--muted); margin-top:8px; }
+.wi-side { border:1px solid var(--border); border-radius:12px; background:var(--surface); padding:14px 16px; }
+.wi-side h3 { font-size:14px; margin-bottom:4px; }
+.wi-commit { padding:9px 0; border-top:1px solid var(--border); font-size:12.5px; }
+.wi-commit:first-of-type { border-top:none; }
+.wi-commit a { color:var(--text); text-decoration:none; }
+.wi-commit a:hover { color:var(--accent); }
+.wi-commit .when { font:11px var(--mono); color:var(--muted); margin-top:2px; }
+.wi-count { display:inline-block; min-width:18px; padding:1px 6px; margin-left:6px; border-radius:999px; background:var(--red);
+  color:#fff; font:600 10.5px var(--sans); text-align:center; }
 </style>
 </head>
 <body>
@@ -335,7 +395,8 @@ tr:hover td { background:rgba(124,92,255,.03); }
          switchTab(), which matches them to panels by index - so moving them changes nothing about
          how the page works. -->
     <ul class="adm-side-nav">
-      <li><button class="tab active" onclick="switchTab('overview')">Overview</button></li>
+      <li><button class="tab active" onclick="switchTab('inbox')">Website inbox<span class="wi-count" id="wiBadge" style="display:none"></span></button></li>
+      <li><button class="tab" onclick="switchTab('overview')">Overview</button></li>
       <li><button class="tab" onclick="switchTab('users')">Users</button></li>
       <li><button class="tab" onclick="switchTab('affiliates')">Affiliates</button></li>
       <li><button class="tab" onclick="switchTab('announcements')">Announcements</button></li>
@@ -369,7 +430,37 @@ tr:hover td { background:rgba(124,92,255,.03); }
          would have made sixteen .tab elements and the sidebar's eight would never have lit up. -->
 
     <!-- OVERVIEW TAB -->
-    <div id="tab-overview" class="tab-panel active">
+    <!-- WEBSITE INBOX (5 Dec 2026, the owner: see what happens on the site, what the office did, and decide here) -->
+    <div id="tab-inbox" class="tab-panel active">
+      <div class="wi-stats">
+        <div class="stat-card hot"><div class="stat-label">Waiting for you</div><div class="stat-value" id="wiWaiting">-</div><div class="stat-sub">decide here or in the office</div></div>
+        <div class="stat-card"><div class="stat-label">Trial requests</div><div class="stat-value" id="wiTrials">-</div><div class="stat-sub" id="wiTrialsSub">last 7 days</div></div>
+        <div class="stat-card"><div class="stat-label">Messages</div><div class="stat-value" id="wiMsgs">-</div><div class="stat-sub">forms, last 7 days</div></div>
+        <div class="stat-card"><div class="stat-label">New sign-ups</div><div class="stat-value" id="wiSignups">-</div><div class="stat-sub">last 7 days</div></div>
+        <div class="stat-card"><div class="stat-label">Site last changed</div><div class="stat-value" id="wiLastChange" style="font-size:18px">-</div><div class="stat-sub" id="wiLastChangeSub">&nbsp;</div></div>
+      </div>
+      <div class="wi-cols">
+        <div>
+          <div class="wi-filters" id="wiFilters">
+            <button class="on" data-f="all">Everything</button>
+            <button data-f="need">Waiting for you</button>
+            <button data-f="trial">Trial requests</button>
+            <button data-f="message">Messages</button>
+            <button data-f="signup">Sign-ups</button>
+          </div>
+          <div class="wi-list" id="wiList"><div class="empty">Loading the website inbox...</div></div>
+          <p class="wi-note">The office reads the website every 10 minutes (07:00 to 23:00, the office server sleeps at night).
+            A decision made here reaches it on its next read; the card in the office inbox is decided at the same time.</p>
+        </div>
+        <aside class="wi-side">
+          <h3>Recent changes to the site</h3>
+          <p class="wi-note" style="margin:0 0 8px">Every update published to adris.tech, newest first.</p>
+          <div id="wiCommits"><div class="empty">Loading...</div></div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="tab-overview" class="tab-panel">
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-label">Total users</div>
@@ -784,7 +875,6 @@ tr:hover td { background:rgba(124,92,255,.03); }
           </label>
           <span class="bp-msg" id="bpMsg"></span>
         </div>
-      </div>
 
       <div class="dhead">
         <h2>Published</h2>
@@ -1190,7 +1280,7 @@ async function deleteFeedback(id, btn) {
 }
 
 function switchTab(name) {
-  const tabs = ['overview','users','affiliates','announcements','feedback','revenue','offers','pilot','reviews','blog'];
+  const tabs = ['inbox','overview','users','affiliates','announcements','feedback','revenue','offers','pilot','reviews','blog'];
   document.querySelectorAll('.tab').forEach((t,i) => {
     t.classList.toggle('active', tabs[i]===name);
   });
@@ -1201,6 +1291,7 @@ function switchTab(name) {
   if (name === 'pilot') loadPilot();
   if (name === 'reviews') loadReviews();
   if (name === 'blog') loadPosts();
+  if (name === 'inbox') loadInbox();
 }
 
 // ── Pilot program ─────────────────────────────────────────────────────────────
@@ -1275,6 +1366,7 @@ async function revokePilot(id) {
 // ── Render ────────────────────────────────────────────────────────────────────
 function renderDashboard() {
   show('dashboard');
+  loadInbox();                      // 5 Dec 2026: the Website inbox opens first
   document.getElementById('adminEmail').textContent = _session.user.email;
   const { users, tokens, all_time_tokens, purchases, announcements, feedback, month_start } = _data;
   const ms = new Date(month_start);
@@ -2081,6 +2173,229 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(() => document.getElementById('pinInput').focus(), 100);
   }
 })();
+
+
+// ── Website inbox (5 Dec 2026) ───────────────────────────────────────────────
+// Everything that came in through the site (trial requests from /build, contact and partner forms, enterprise
+// requests, sign-ups, feedback), merged into one list, newest first. site_desk is written by the office (what it did
+// with each request); site_decisions is where a decision made here goes - the database stamps who made it from the
+// login, and the office acts only on the owner's own account, only on a card that is still waiting.
+let _wi = { items: [], desk: {}, dec: {}, filter: 'all', open: {} };
+const WI_DAY = 86400000;
+
+function wiAgo(iso) {
+  if (!iso) return '';
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 90) return 'just now';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  if (s < 86400 * 30) return Math.round(s / 86400) + ' d ago';
+  return fmtDate(iso);
+}
+function wiFields(text) {
+  const out = {};
+  String(text || '').split('\n').slice(1).forEach(function (l) {
+    const i = l.indexOf(':');
+    if (i > 0) out[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim();
+  });
+  return out;
+}
+function wiKindOf(desc, type) {
+  const head = String(desc || '').trim().toUpperCase();
+  if (head.startsWith('OFFICE ACCESS REQUEST')) return ['trial', 'Trial request'];
+  if (head.startsWith('CHANNEL PARTNER APPLICATION')) return ['message', 'Partner application'];
+  if (head.startsWith('TENDER REPORT REQUEST')) return ['message', 'Tender report'];
+  return ['message', (type ? String(type).replace(/_/g, ' ') : 'Message')];
+}
+const WI_ROOMS = { front:'Front desk', enquiry:'Enquiries & quotations', followup:'Follow-ups', whatsapp:'WhatsApp & Discord desk',
+  orders:'Orders & dispatch', accounts:'Accounts & invoices', tenders:'Tenders', purchase:'Purchase', reports:'Owner reports',
+  leads:'Leads & new customers', proposals:'Proposals & agreements', meetings:'Meetings & calendar',
+  marketing:'LinkedIn & marketing', security:'Security & email checks' };
+
+async function loadInbox() {
+  const since = new Date(Date.now() - 120 * WI_DAY).toISOString();
+  const [pr, er, desk, dec] = await Promise.all([
+    _supa.from('partner_requests').select('id, name, company, email, partnership_type, description, product_url, created_at, signed_email')
+      .gte('created_at', since).order('created_at', { ascending: false }).limit(300),
+    _supa.from('enterprise_requests').select('id, company_name, contact_name, contact_email, company_size, seats_needed, requirements, created_at')
+      .gte('created_at', since).order('created_at', { ascending: false }).limit(100),
+    _supa.from('site_desk').select('*'),
+    _supa.from('site_decisions').select('*').order('id', { ascending: false }).limit(300),
+  ]);
+  const items = [];
+  (pr.data || []).forEach(function (r) {
+    const k = wiKindOf(r.description, r.partnership_type);
+    items.push({ key: 'partner_requests:' + r.id, kind: k[0], label: k[1], at: r.created_at,
+      title: r.company || r.name || r.email || 'Website visitor', who: r.name, email: r.email, signed: r.signed_email,
+      url: r.product_url, text: r.description || '' });
+  });
+  (er.data || []).forEach(function (r) {
+    items.push({ key: 'enterprise_requests:' + r.id, kind: 'message', label: 'Enterprise request', at: r.created_at,
+      title: r.company_name || r.contact_name || 'Enterprise request', who: r.contact_name, email: r.contact_email,
+      text: (r.requirements || '') + '\n\nCompany size: ' + (r.company_size || '-') + '; seats: ' + (r.seats_needed || '-') });
+  });
+  ((_data && _data.users) || []).filter(function (u) { return new Date(u.created_at) >= new Date(since); })
+    .forEach(function (u) {
+      items.push({ key: 'users:' + u.id, kind: 'signup', label: 'Sign-up', at: u.created_at, title: u.email,
+        email: u.email, text: '' });
+    });
+  ((_data && _data.feedback) || []).filter(function (f) { return new Date(f.created_at) >= new Date(since); })
+    .forEach(function (f) {
+      items.push({ key: 'feedback:' + f.id, kind: 'message', label: 'Feedback', at: f.created_at,
+        title: 'Feedback', text: f.message || '' });
+    });
+  items.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+  _wi.items = items;
+  _wi.desk = {};
+  (desk.data || []).forEach(function (d) { _wi.desk[d.request_key] = d; });
+  _wi.dec = {};
+  (dec.data || []).forEach(function (d) { if (!_wi.dec[d.request_key]) _wi.dec[d.request_key] = d; });
+  if (pr.error || desk.error) {
+    document.getElementById('wiList').innerHTML = '<div class="empty">Could not load the inbox: '
+      + esc((pr.error || desk.error).message) + '</div>';
+  }
+  renderInbox();
+  loadSiteChanges();
+}
+
+function wiNeeds(it) {
+  const d = _wi.desk[it.key], dec = _wi.dec[it.key];
+  return !!(d && d.can_decide && !(dec && !dec.picked_up_at));
+}
+
+function renderInbox() {
+  const week = Date.now() - 7 * WI_DAY;
+  const recent = function (k) { return _wi.items.filter(function (i) { return i.kind === k && new Date(i.at) >= week; }).length; };
+  const need = _wi.items.filter(wiNeeds);
+  document.getElementById('wiWaiting').textContent = need.length;
+  document.getElementById('wiTrials').textContent = recent('trial');
+  document.getElementById('wiTrialsSub').textContent = 'last 7 days (' + _wi.items.filter(function (i) { return i.kind === 'trial'; }).length + ' in 4 months)';
+  document.getElementById('wiMsgs').textContent = recent('message');
+  document.getElementById('wiSignups').textContent = recent('signup');
+  const badge = document.getElementById('wiBadge');
+  badge.style.display = need.length ? 'inline-block' : 'none';
+  badge.textContent = need.length;
+
+  const f = _wi.filter;
+  const list = _wi.items.filter(function (i) {
+    return f === 'all' || (f === 'need' ? wiNeeds(i) : i.kind === f);
+  });
+  const el = document.getElementById('wiList');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty">' + (f === 'need' ? 'Nothing is waiting for you.' :
+      f === 'trial' ? 'No trial requests yet. They arrive from adris.tech/build.' : 'Nothing here yet.') + '</div>';
+    return;
+  }
+  el.innerHTML = list.map(wiCard).join('');
+}
+
+function wiCard(it) {
+  const d = _wi.desk[it.key], dec = _wi.dec[it.key];
+  const need = wiNeeds(it);
+  const fields = it.kind === 'trial' ? wiFields(it.text) : {};
+  let sub = it.kind === 'trial'
+    ? [(fields.kind === 'cloud' ? 'Cloud 7-day trial' : 'Off-Cloud 14-day trial'), fields.industry, fields.city].filter(Boolean).join(' · ')
+    : it.kind === 'signup' ? 'Signed up on adris.tech' : String(it.text || '').replace(/\s+/g, ' ').slice(0, 140);
+  if (it.who && it.kind !== 'signup') sub = it.who + ' · ' + sub;
+  let state = '';
+  if (dec && !dec.picked_up_at) state = '<span class="wi-state waiting">You decided: ' + esc(dec.decision) + ' - the office acts on its next read</span>';
+  else if (d) state = '<span class="wi-state ' + esc(d.status) + '">' + esc(d.note || d.status) + '</span>';
+  else if (it.kind !== 'signup') state = '<span class="wi-state">The office has not read it yet</span>';
+  const kcls = it.kind === 'trial' ? 'trial' : it.kind === 'signup' ? 'signup' : '';
+  return '<div class="wi-card' + (need ? ' need' : '') + (_wi.open[it.key] ? ' open' : '') + '" data-key="' + esc(it.key) + '">'
+    + '<div class="wi-head" onclick="wiToggle(this)">'
+    + '<span class="wi-kind ' + kcls + '">' + esc(it.label) + '</span>'
+    + '<div class="wi-main"><div class="wi-title">' + esc(it.title) + '</div><div class="wi-sub">' + esc(sub) + '</div>' + state + '</div>'
+    + '<span class="wi-when" title="' + esc(fmtDateTime(it.at)) + '">' + esc(wiAgo(it.at)) + '</span></div>'
+    + '<div class="wi-body">' + wiDetail(it, fields, d, dec, need) + '</div></div>';
+}
+
+function wiDetail(it, fields, d, dec, need) {
+  if (it.kind === 'signup') return '<p class="wi-note" style="margin:0">' + esc(it.email) + ' signed up on ' + esc(fmtDateTime(it.at)) + '.</p>';
+  let h = '';
+  if (it.kind === 'trial') {
+    const rooms = String(fields.rooms || '').split(',').map(function (r) { return WI_ROOMS[r.trim()] || r.trim(); }).filter(Boolean).join(', ');
+    const rows = [
+      ['Name', (it.who || '-') + (fields.role ? ', ' + fields.role : '')],
+      ['Company', it.title], ['Email', (it.email || '-') + (it.signed ? (it.signed.toLowerCase() === String(it.email || '').toLowerCase() ? '  (proven by Google sign-in)' : '  (signed in as ' + it.signed + ')') : '  (not signed in)')],
+      ['Phone', fields.phone || '-'], ['City', fields.city || '-'], ['Website', fields.website || it.url || '-'],
+      ['Wants', fields.kind === 'cloud' ? 'Cloud trial, 7 days, up to 100 AI tasks' : 'Off-Cloud trial, 14 days, on their own computer'],
+      ['Plan after', fields.plan || '-'], ['Industry', fields.industry || '-'], ['Rooms', rooms || '-'],
+      ['Staff today', fields['staff today'] || '-'], ['Saving shown', fields['estimated saving'] || '-'],
+    ];
+    ['employees', 'email system', 'enquiries a month', 'gstin', 'start', 'computer', 'install', 'approvers', 'first fix'].forEach(function (k) {
+      if (fields[k]) rows.push([k.charAt(0).toUpperCase() + k.slice(1), fields[k]]);
+    });
+    h += '<dl class="wi-facts">' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
+  } else {
+    h += '<dl class="wi-facts"><dt>From</dt><dd>' + esc((it.who || '-') + (it.email ? ' <' + it.email + '>' : '')) + '</dd>'
+      + (it.url ? '<dt>Link</dt><dd>' + esc(it.url) + '</dd>' : '') + '</dl>'
+      + '<div class="sec" style="margin-top:4px">What they wrote</div><div class="wi-pre">' + esc(it.text) + '</div>';
+  }
+  if (d && d.checks) h += '<div class="sec" style="margin-top:4px">What the office found and drafted</div><div class="wi-pre">' + esc(d.checks) + '</div>';
+  if (dec) {
+    h += '<p class="wi-note">Your decision: <b>' + esc(dec.decision) + '</b> on ' + esc(fmtDateTime(dec.created_at))
+      + (dec.note ? ' ("' + esc(dec.note) + '")' : '')
+      + (dec.picked_up_at ? '. The office: ' + esc(dec.result || 'done') : '. Waiting for the office to pick it up.') + '</p>';
+  }
+  if (need) {
+    const trial = it.kind === 'trial';
+    h += '<div class="wi-decide">'
+      + '<input type="text" maxlength="300" placeholder="Note for the office (optional)" id="wiNote-' + esc(it.key) + '">'
+      + '<button class="btn" onclick="wiDecide(this, \'' + esc(it.key) + '\', \'approve\')">' + (trial ? 'Approve trial - send the invitation' : 'Approve - send the reply') + '</button>'
+      + '<button class="wi-btn-no" onclick="wiDecide(this, \'' + esc(it.key) + '\', \'decline\')">Decline - no reply</button>'
+      + '</div><p class="wi-note">Same as deciding the card ' + esc(d.card) + ' in the office inbox. Nothing is sent until the office picks this up.</p>';
+  }
+  return h;
+}
+
+function wiToggle(head) {
+  const card = head.parentElement, key = card.getAttribute('data-key');
+  _wi.open[key] = !_wi.open[key];
+  card.classList.toggle('open', _wi.open[key]);
+}
+
+async function wiDecide(btn, key, decision) {
+  const it = _wi.items.find(function (i) { return i.key === key; });
+  const sure = await rvConfirm(decision === 'approve' ? 'Approve and send?' : 'Decline this request?',
+    decision === 'approve'
+      ? 'The office sends the reply it drafted to ' + ((it && it.email) || 'them') + ' on its next read (within about 10 minutes).'
+      : 'No reply is sent. The card in the office inbox is closed.', decision === 'approve' ? 'Approve' : 'Decline');
+  if (!sure) return;
+  const noteEl = document.getElementById('wiNote-' + key);
+  btn.disabled = true;
+  const { error } = await _supa.from('site_decisions').insert({ request_key: key, decision: decision, note: noteEl ? noteEl.value.trim() : '' });
+  if (error) { btn.disabled = false; alert('Could not save the decision: ' + error.message); return; }
+  await loadInbox();
+}
+
+async function loadSiteChanges() {
+  const el = document.getElementById('wiCommits');
+  try {
+    const r = await fetch('https://api.github.com/repos/astraluxe/nivara-website/commits?per_page=15');
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    const rows = await r.json();
+    if (rows[0]) {
+      document.getElementById('wiLastChange').textContent = wiAgo(rows[0].commit.committer.date);
+      document.getElementById('wiLastChangeSub').textContent = fmtDateTime(rows[0].commit.committer.date);
+    }
+    el.innerHTML = rows.map(function (c) {
+      const msg = String(c.commit.message || '').split('\n')[0];
+      return '<div class="wi-commit"><a href="' + esc(c.html_url) + '" target="_blank" rel="noopener">' + esc(msg.length > 120 ? msg.slice(0, 117) + '...' : msg)
+        + '</a><div class="when">' + esc(fmtDateTime(c.commit.committer.date)) + '</div></div>';
+    }).join('') || '<div class="empty">No changes found.</div>';
+  } catch (e) {
+    el.innerHTML = '<div class="empty">Could not read the site history (' + esc(e.message) + ').</div>';
+  }
+}
+
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('#wiFilters button');
+  if (!b) return;
+  _wi.filter = b.getAttribute('data-f');
+  document.querySelectorAll('#wiFilters button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  renderInbox();
+});
 
 // ── Blog posts ────────────────────────────────────────────────────────────────
 // Same shape as the reviews section above, and for the same reason: a post is
