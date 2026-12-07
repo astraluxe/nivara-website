@@ -1,0 +1,128 @@
+{
+ "updated": "2026-12-07",
+ "apps": [
+  {
+   "slug": "gstflow",
+   "short": true,
+   "name": "GSTFlow",
+   "icon": "/images/apps/gstflow.png",
+   "brand": "#0e6b57",
+   "stage": "coming_soon",
+   "for": "shops, traders and freelancers in India",
+   "short_text": "GST invoices on your phone in a minute: CGST, SGST or IGST worked out, a UPI QR on every invoice, your monthly GST sheet.",
+   "title": "GSTFlow: GST invoices on your phone, free to start · adris.tech",
+   "meta": "GSTFlow makes GST invoices on your phone for shops, traders and freelancers in India. CGST, SGST or IGST worked out for you, a UPI QR on every invoice, your monthly GST sheet. Free to start, no login.",
+   "headline": [
+    "GST invoices on your phone,",
+    "free to start"
+   ],
+   "sub": "For shops, traders and freelancers in India. Make a tax invoice in a minute; GSTFlow works out CGST, SGST or IGST, puts a UPI QR on it and keeps your monthly GST sheet ready.",
+   "cta": "Get GSTFlow free",
+   "proof": [
+    "No login",
+    "No card",
+    "Data stays on your phone"
+   ],
+   "benefits_title": "Billing that knows GST, without the paperwork",
+   "benefits": [
+    {
+     "t": "The right tax, every time",
+     "d": "Add your state once. Inside your state it charges CGST and SGST, outside it IGST, at the rate you pick for each item."
+    },
+    {
+     "t": "Paid faster",
+     "d": "Share the invoice as a PDF on WhatsApp with a UPI QR code, and send a payment reminder in one tap."
+    },
+    {
+     "t": "GST month in one sheet",
+     "d": "The GST tab adds up your tax for the month and shares the GSTR 3B and GSTR 1 sheets with your accountant."
+    },
+    {
+     "t": "Clients and items saved",
+     "d": "Save a client or an item once with its price and GST rate; the next bill takes one tap."
+    },
+    {
+     "t": "Up to three companies",
+     "d": "With Pro, run up to three businesses from one phone and switch from the top bar."
+    },
+    {
+     "t": "Yours, on your phone",
+     "d": "No account and nothing uploaded. With Pro, save a backup file and restore it on a new phone."
+    }
+   ],
+   "tagline": "Your first GST invoice takes one minute. Every one after that takes one tap.",
+   "steps_title": "Three steps to your first invoice",
+   "steps": [
+    {
+     "t": "Install GSTFlow",
+     "d": "GSTFlow is coming to Google Play. Leave your details and we tell you the day it is out."
+    },
+    {
+     "t": "Add your business",
+     "d": "Your name, GSTIN if you have one, and your state. It goes on every invoice."
+    },
+    {
+     "t": "Bill your first client",
+     "d": "Pick the client, add what you sold, tap the GST rate and share the PDF."
+    }
+   ],
+   "plans_title": "Free to start, Pro when you grow",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "Rs 0",
+     "note": "30 invoices a month, 20 clients, 20 items, this month's GST sheet."
+    },
+    {
+     "name": "Pro monthly",
+     "price": "Rs 99",
+     "note": "a month. No limits, every month's GST sheets, backups, up to three companies."
+    },
+    {
+     "name": "Pro yearly",
+     "price": "Rs 999",
+     "note": "a year, about Rs 83 a month. Everything in Pro.",
+     "best": true
+    },
+    {
+     "name": "Pro for life",
+     "price": "Rs 2,999",
+     "note": "once. Everything in Pro, for as long as you use GSTFlow."
+    }
+   ],
+   "plans_note": "Cancel Pro any time; it stays on until the paid period ends. Payments by UPI, card or net banking through Razorpay.",
+   "faq": [
+    {
+     "q": "Is GSTFlow free?",
+     "a": "Yes. The Free plan makes up to 30 invoices a month with 20 clients and 20 items. Pro removes the limits for Rs 99 a month, Rs 999 a year or Rs 2,999 once."
+    },
+    {
+     "q": "Do I need to log in or make an account?",
+     "a": "No. GSTFlow keeps everything on your phone. There is no login and no card."
+    },
+    {
+     "q": "Does it work out CGST, SGST and IGST?",
+     "a": "Yes. Add your state once and the state of each client; GSTFlow charges CGST and SGST inside your state and IGST outside it."
+    },
+    {
+     "q": "Can I use it if I am not GST registered?",
+     "a": "Yes. Leave the GSTIN empty and make a bill of supply instead of a tax invoice."
+    },
+    {
+     "q": "Where is my data kept?",
+     "a": "On your phone. With Pro you can save a backup file and restore it on a new phone."
+    },
+    {
+     "q": "When is it on Google Play?",
+     "a": "Soon. Leave your details below and we tell you the day it is out."
+    }
+   ],
+   "final": {
+    "title": "Get GSTFlow free",
+    "text": "GSTFlow is coming to Google Play. Tell us how to reach you and we send you the link the day it is out.",
+    "button": "Tell me when GSTFlow is out",
+    "href": "/contact?type=other"
+   }
+  }
+ ]
+}

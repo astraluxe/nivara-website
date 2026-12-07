@@ -101,8 +101,16 @@
   ],
   "rewrites": [
     {
+      "source": "/apps",
+      "destination": "/apps.html"
+    },
+    {
+      "source": "/apps/:slug([a-z0-9-]+)",
+      "destination": "/apps.html"
+    },
+    {
       "source": "/gstflow",
-      "destination": "/gstflow.html"
+      "destination": "/apps.html"
     },
     {
       "source": "/build",
@@ -275,6 +283,10 @@
     {
       "source": "/ai-agents-for-business",
       "destination": "/ai-agents-for-business.html"
+    },
+    {
+      "source": "/:slug([a-z0-9-]+)",
+      "destination": "/apps.html"
     }
   ],
   "headers": [

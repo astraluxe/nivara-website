@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Apps made by AI agents · adris.tech</title>
+<meta name="description" content="Apps planned, built and tested by the AI agents of the adris.tech office. Free to start." />
+<link rel="canonical" id="canon" href="https://www.adris.tech/apps" />
+<meta property="og:title" id="ogt" content="Apps made by AI agents · adris.tech" />
+<meta property="og:description" id="ogd" content="Apps planned, built and tested by the AI agents of the adris.tech office." />
+<meta property="og:image" id="ogi" content="https://www.adris.tech/images/apps/gstflow.png" />
+<meta property="og:url" id="ogu" content="https://www.adris.tech/apps" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/png" id="fav" href="/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!--
+  7 Dec 2026 (the owner: "instead of making so many pages maybe one page ... and in tht one page only we will put our
+  apps like sort of marketplace"): ONE page for every app. /apps = all apps; /apps/<slug> and the short /<slug>
+  (e.g. /gstflow, said in the videos) = one app. Everything comes from /apps/catalog.json (written by the office's
+  AppFoundry after the owner approves it); the how-to videos from /tutorials/<slug>.json. Text from the data is only
+  ever set with textContent. No long dashes anywhere (the owner's rule).
+-->
+<style>
+  :root { --ink:#0b0b0c; --mute:#5f636a; --line:#e6e6e9; --bg:#ffffff; --soft:#f6f6f7; --brand:#0e6b57; --brand-soft:#e7f2ef;
+          --curve:cubic-bezier(0.22,1,0.36,1); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Space Grotesk",system-ui,sans-serif; color:var(--ink); background:var(--bg);
+         -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; }
+  .skip:focus { left:8px; z-index:50; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  /* text styles (named, on the type scale) */
+  .heading-1 { font-size:60px; line-height:60px; font-weight:600; letter-spacing:-0.02em; margin:0; text-wrap:balance; }
+  .heading-3 { font-size:36px; line-height:40px; font-weight:600; letter-spacing:-0.01em; margin:0; text-wrap:balance; }
+  .heading-5 { font-size:24px; line-height:32px; font-weight:600; margin:0; text-wrap:balance; }
+  .title-2 { font-size:18px; line-height:28px; font-weight:500; margin:0; }
+  .body-3 { font-size:16px; line-height:24px; font-weight:400; margin:0; text-wrap:pretty; }
+  .body-6 { font-size:14px; line-height:20px; font-weight:400; margin:0; text-wrap:pretty; }
+  .caption-3 { font-size:12px; line-height:16px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin:0; }
+  .button-md { font-size:16px; line-height:24px; font-weight:600; }
+  .mute { color:var(--mute); }
+
+  /* nav: a compact floating bar */
+  nav { position:sticky; top:12px; z-index:20; display:flex; justify-content:center; padding:0 16px; }
+  .bar { display:flex; align-items:center; gap:16px; padding:8px 8px 8px 12px; border:1px solid var(--line); border-radius:16px;
+         background:rgba(255,255,255,.78); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+  .bar a.home { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:600; }
+  .bar img { width:24px; height:24px; border-radius:6px; }
+  .bar .links { display:flex; gap:16px; }
+  .bar .links a { text-decoration:none; font-size:14px; line-height:20px; font-weight:500; color:var(--mute); }
+  .bar .links a:hover { color:var(--ink); }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 12px; min-height:48px;
+         border-radius:12px; background:var(--ink); color:#fff; text-decoration:none; border:1px solid var(--ink);
+         transition:transform 300ms var(--curve), opacity 300ms var(--curve); }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:scale(0.98); }
+  .btn:focus-visible, a:focus-visible, video:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+  .btn.small { min-height:40px; font-size:14px; line-height:20px; }
+  .btn.ghost { background:#fff; color:var(--ink); border-color:var(--line); }
+
+  /* hero */
+  .hero { padding-top:80px; padding-bottom:64px; display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+  .hero .eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+  .hero .eyebrow img { width:48px; height:48px; border-radius:12px; border:1px solid var(--line); }
+  .grad { background:linear-gradient(90deg,#000000,#666666); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero h1, .hero .sub { max-width:680px; }
+  .hero .sub { margin:24px 0 32px; color:var(--mute); }
+  .hero .cta { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .proof { margin-top:24px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { padding:4px 12px; border-radius:9999px; background:var(--brand-soft); color:var(--brand); font-size:12px;
+          line-height:16px; font-weight:600; }
+  .hero-video { justify-self:center; width:100%; max-width:300px; aspect-ratio:9/16; border-radius:24px; overflow:hidden;
+                background:var(--soft); border:1px solid var(--line); box-shadow:0 24px 60px rgba(14,107,87,.18); }
+  .hero-video video, .hero-video img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-video .empty { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+                       padding:24px; text-align:center; }
+  .hero-video .empty img { width:96px; height:96px; border-radius:24px; }
+
+  section { padding:64px 0; }
+  .soft { background:var(--soft); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card .title-2 { margin-bottom:8px; }
+  .steps { counter-reset:s; }
+  .steps .card::before { counter-increment:s; content:counter(s); display:inline-flex; width:32px; height:32px; border-radius:9999px;
+                         align-items:center; justify-content:center; background:var(--brand); color:#fff; font-weight:600;
+                         margin-bottom:16px; }
+
+  /* tagline reveal */
+  .reveal { padding:96px 0; }
+  .reveal p { max-width:680px; margin:0 auto; text-align:center; }
+  .reveal .w { color:rgba(11,11,12,.3); transition:color 500ms var(--curve); }
+  .reveal .w.on { color:var(--ink); }
+
+  /* videos */
+  .videos { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:32px; }
+  .clip { margin:0; }
+  .clip video { width:100%; aspect-ratio:9/16; border-radius:16px; background:#000; display:block; }
+  .clip figcaption { margin-top:8px; }
+  .skel { aspect-ratio:9/16; border-radius:16px; background:linear-gradient(90deg,#eee,#f6f6f7,#eee); background-size:200% 100%;
+          animation:sh 1.4s infinite; }
+  @keyframes sh { to { background-position:-200% 0; } }
+
+  /* plans */
+  .plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:32px; }
+  .plan .price { font-size:30px; line-height:36px; font-weight:600; margin:8px 0; }
+  .plan.best { border-color:var(--brand); }
+
+  details { border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff; }
+  details + details { margin-top:12px; }
+  summary { cursor:pointer; font-size:16px; line-height:24px; font-weight:500; }
+  details p { margin-top:8px; }
+
+  .final { text-align:center; }
+  .final .body-3 { max-width:560px; margin:16px auto 32px; }
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; }
+  footer .row { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
+  footer a { color:var(--mute); text-decoration:none; font-size:14px; line-height:20px; }
+  footer a:hover { color:var(--ink); }
+
+  .rise { opacity:0; transform:translateY(32px); transition:opacity 700ms var(--curve), transform 700ms var(--curve); }
+  .rise.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { transform:none; transition:opacity 300ms linear; }
+    .reveal .w { color:var(--ink); transition:none; }
+    .btn, .btn:hover { transition:none; transform:none; }
+    .skel { animation:none; }
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns:1fr; padding-top:48px; }
+    .hero-video { max-width:240px; }
+    .heading-1 { font-size:48px; line-height:48px; }
+    .grid3, .plans { grid-template-columns:1fr 1fr; }
+    .videos { grid-template-columns:1fr 1fr; }
+    .bar .links { display:none; }
+  }
+  @media (max-width: 520px) {
+    .heading-1 { font-size:36px; line-height:40px; }
+    .heading-3 { font-size:30px; line-height:36px; }
+    .grid3, .plans { grid-template-columns:1fr; }
+  }
+
+  /* the store grid (7 Dec 2026) */
+  .store { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
+  .app { display:flex; flex-direction:column; gap:12px; text-decoration:none; transition:transform 300ms var(--curve), border-color 300ms var(--curve); }
+  .app:hover { transform:translateY(-2px); border-color:var(--brand); }
+  .app:active { transform:scale(0.98); }
+  .app .top { display:flex; align-items:center; gap:12px; }
+  .app .top img { width:56px; height:56px; border-radius:14px; border:1px solid var(--line); }
+  .hide { display:none !important; }
+  @media (max-width: 860px) { .store { grid-template-columns:1fr 1fr; } }
+  @media (max-width: 520px) { .store { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Apps">
+  <div class="bar">
+    <a class="home" id="nav-home" href="/apps"><img id="nav-icon" src="/icon.png" alt="" /> <span id="nav-name">adris.tech apps</span></a>
+    <div class="links" id="nav-links"><a href="/apps" id="nav-all">All apps</a><a href="/build">Your own AI office</a></div>
+    <a class="btn small button-md" id="nav-cta" href="/build">Build your office</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- the store -->
+  <div id="store-view">
+    <div class="wrap hero" style="grid-template-columns:1fr">
+      <div>
+        <p class="caption-3 mute">adris.tech apps</p>
+        <h1 class="heading-1 grad" style="margin-top:16px">Apps made by<br />our AI agents</h1>
+        <p class="sub body-3">Every app here was planned, built and tested by the AI agents of the adris.tech office, with a person approving each step. Free to start.</p>
+      </div>
+    </div>
+    <section class="soft" style="padding-top:48px">
+      <div class="wrap">
+        <div class="store" id="store" aria-live="polite"><div class="skel" style="aspect-ratio:4/3"></div><div class="skel" style="aspect-ratio:4/3"></div><div class="skel" style="aspect-ratio:4/3"></div></div>
+      </div>
+    </section>
+    <section class="final">
+      <div class="wrap rise">
+        <h2 class="heading-3">Want an office like this for your business?</h2>
+        <p class="body-3 mute">The same AI office that made these apps can run your enquiries, quotes and follow-ups. You approve everything.</p>
+        <a class="btn button-md" href="/build">Build your AI office</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- one app -->
+  <div id="app-view" class="hide">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><img id="a-icon" src="/icon.png" alt="" /><p class="caption-3 mute">An adris.tech app</p></div>
+        <h1 class="heading-1 grad" id="a-head"></h1>
+        <p class="sub body-3" id="a-sub"></p>
+        <div class="cta">
+          <a class="btn button-md" id="a-cta" href="#get"></a>
+          <a class="btn ghost button-md" href="#videos">Watch how it works</a>
+        </div>
+        <div class="proof" id="a-proof"></div>
+      </div>
+      <div class="hero-video" id="hero-video">
+        <div class="empty"><img id="a-icon2" src="/icon.png" alt="" /><p class="body-6 mute">The intro video plays here once it is published.</p></div>
+      </div>
+    </div>
+    <section class="soft">
+      <div class="wrap rise">
+        <p class="caption-3 mute">What it does</p>
+        <h2 class="heading-3" style="margin-top:12px" id="a-btitle"></h2>
+        <div class="grid3" id="a-benefits"></div>
+      </div>
+    </section>
+    <div class="reveal"><div class="wrap"><p class="heading-3" id="tagline"></p></div></div>
+    <section id="videos" class="soft">
+      <div class="wrap rise">
+        <p class="caption-3 mute">How to</p>
+        <h2 class="heading-3" style="margin-top:12px">Short videos, one for each feature</h2>
+        <p class="body-3 mute" style="margin-top:12px">Made from the real app. Each one is under a minute.</p>
+        <div class="videos" id="clips" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+      </div>
+    </section>
+    <section id="get">
+      <div class="wrap rise">
+        <p class="caption-3 mute">How it works</p>
+        <h2 class="heading-3" style="margin-top:12px" id="a-stitle"></h2>
+        <div class="grid3 steps" id="a-steps"></div>
+      </div>
+    </section>
+    <section id="plans" class="soft">
+      <div class="wrap rise">
+        <p class="caption-3 mute">Plans</p>
+        <h2 class="heading-3" style="margin-top:12px" id="a-ptitle"></h2>
+        <div class="plans" id="a-plans"></div>
+        <p class="body-6 mute" style="margin-top:16px" id="a-pnote"></p>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="wrap rise" style="max-width:760px">
+        <p class="caption-3 mute">Questions</p>
+        <h2 class="heading-3" style="margin:12px 0 32px">What people ask first</h2>
+        <div id="a-faq"></div>
+      </div>
+    </section>
+    <section class="final">
+      <div class="wrap rise">
+        <h2 class="heading-3" id="a-ftitle"></h2>
+        <p class="body-3 mute" id="a-ftext"></p>
+        <a class="btn button-md" id="a-fbtn" href="/contact?type=other"></a>
+        <p class="body-6 mute" style="margin-top:32px"><a href="/apps">See every app</a> · Made with AI agents by <a href="/build">adris.tech</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- not found -->
+  <div id="none-view" class="hide">
+    <div class="wrap" style="padding:120px 24px;text-align:center">
+      <h1 class="heading-3">We could not find that page</h1>
+      <p class="body-3 mute" style="margin:16px 0 32px">It may have moved. Our apps are all on one page.</p>
+      <a class="btn button-md" href="/apps">See every app</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <a href="/">adris.tech</a>
+    <div style="display:flex;gap:16px"><a href="/apps">Apps</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact?type=other">Contact</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function safeImg(u) { return /^\/(images|apps)\/[a-z0-9\/._-]+$/i.test(u || "") ? u : "/icon.png"; }
+  function safeHref(u) { return /^(\/[a-z0-9\/?=&#._-]*|https:\/\/(www\.adris\.tech|play\.google\.com)\/[^\s"'<>]*)$/i.test(u || "") ? u : "/contact?type=other"; }
+  function rise() {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".rise").forEach(function (x) { reduced ? x.classList.add("in") : io.observe(x); });
+  }
+  function meta(title, desc, url, img) {
+    document.title = title;
+    var d = document.querySelector('meta[name="description"]'); if (d) d.content = desc;
+    $("ogt").content = title; $("ogd").content = desc; $("ogu").content = url; $("canon").href = url;
+    if (img) { $("ogi").content = "https://www.adris.tech" + img; $("fav").href = img; }
+  }
+  function link(a) { return a.short ? "/" + a.slug : "/apps/" + a.slug; }
+  function stageText(a) { return a.stage === "live" ? "Free on Google Play" : "Coming soon"; }
+
+  var path = location.pathname.replace(/\/+$/, "") || "/";
+  var m = path.match(/^\/apps\/([a-z0-9-]+)$/) || path.match(/^\/([a-z0-9-]+)$/);
+  var slug = path === "/apps" ? "" : (m ? m[1] : "");
+
+  fetch("/apps/catalog.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { apps: [] }; })
+    .catch(function () { return { apps: [] }; })
+    .then(function (cat) {
+      var apps = (cat.apps || []).filter(function (a) { return /^[a-z0-9-]+$/.test(a.slug || ""); });
+      if (!slug) return store(apps);
+      var a = apps.filter(function (x) { return x.slug === slug; })[0];
+      if (a) return app(a);
+      // an old page of the site without its .html (e.g. /ai-agents-for-business): go there
+      fetch("/" + slug + ".html", { method: "HEAD" }).then(function (r) {
+        if (r.ok) location.replace("/" + slug + ".html"); else none();
+      }).catch(none);
+    });
+
+  function none() { $("store-view").classList.add("hide"); $("none-view").classList.remove("hide"); document.title = "Not found · adris.tech"; }
+
+  function store(apps) {
+    $("nav-all").setAttribute("aria-current", "page");
+    var box = $("store"); box.innerHTML = "";
+    if (!apps.length) { box.appendChild(el("p", "body-6 mute", "Our first apps appear here soon.")); }
+    apps.forEach(function (a) {
+      var c = el("a", "card app"); c.href = link(a);
+      var top = el("div", "top"); var i = el("img"); i.src = safeImg(a.icon); i.alt = a.name + " app icon";
+      var n = el("div"); n.appendChild(el("p", "title-2", a.name)); n.appendChild(el("span", "pill", stageText(a)));
+      top.appendChild(i); top.appendChild(n); c.appendChild(top);
+      c.appendChild(el("p", "body-6 mute", a.short_text || ""));
+      if (a.for) c.appendChild(el("p", "caption-3 mute", "For " + a.for));
+      box.appendChild(c);
+    });
+    rise();
+  }
+
+  function app(a) {
+    $("store-view").classList.add("hide"); $("app-view").classList.remove("hide");
+    if (a.brand && /^#[0-9a-f]{6}$/i.test(a.brand)) document.documentElement.style.setProperty("--brand", a.brand);
+    var icon = safeImg(a.icon);
+    meta(a.title || (a.name + " · adris.tech"), a.meta || a.short_text || "", "https://www.adris.tech" + link(a), icon);
+    $("nav-icon").src = icon; $("nav-name").textContent = a.name; $("nav-home").href = link(a); $("nav-home").setAttribute("aria-current", "page");
+    var links = $("nav-links"); links.innerHTML = "";
+    [["#videos", "How to"], ["#plans", "Plans"], ["#faq", "Questions"], ["/apps", "All apps"]].forEach(function (x) { var l = el("a", "", x[1]); l.href = x[0]; links.appendChild(l); });
+    $("nav-cta").textContent = "Get " + a.name; $("nav-cta").href = "#get";
+    $("a-icon").src = icon; $("a-icon").alt = a.name + " app icon"; $("a-icon2").src = icon;
+    var h = $("a-head"); (a.headline || [a.name]).forEach(function (ln, i) { if (i) h.appendChild(el("br")); h.appendChild(document.createTextNode(ln)); });
+    $("a-sub").textContent = a.sub || "";
+    $("a-cta").textContent = a.cta || ("Get " + a.name + " free");
+    (a.proof || []).forEach(function (p) { $("a-proof").appendChild(el("span", "pill", p)); });
+    $("a-btitle").textContent = a.benefits_title || "";
+    (a.benefits || []).forEach(function (b) { var c = el("div", "card"); c.appendChild(el("p", "title-2", b.t)); c.appendChild(el("p", "body-6 mute", b.d)); $("a-benefits").appendChild(c); });
+    $("a-stitle").textContent = a.steps_title || "";
+    (a.steps || []).forEach(function (b) { var c = el("div", "card"); c.appendChild(el("p", "title-2", b.t)); c.appendChild(el("p", "body-6 mute", b.d)); $("a-steps").appendChild(c); });
+    if ((a.plans || []).length) {
+      $("a-ptitle").textContent = a.plans_title || "";
+      a.plans.forEach(function (p) { var c = el("div", "card plan" + (p.best ? " best" : "")); c.appendChild(el("p", "title-2", p.name)); c.appendChild(el("p", "price", p.price)); c.appendChild(el("p", "body-6 mute", p.note)); $("a-plans").appendChild(c); });
+      $("a-pnote").textContent = a.plans_note || "";
+    } else { $("plans").classList.add("hide"); }
+    var faq = a.faq || [];
+    faq.forEach(function (f) { var d = el("details"); d.appendChild(el("summary", "", f.q)); d.appendChild(el("p", "body-6 mute", f.a)); $("a-faq").appendChild(d); });
+    if (faq.length) {
+      var ld = el("script"); ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(function (f) {
+        return { "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }; }) });
+      document.head.appendChild(ld);
+    }
+    var fin = a.final || {};
+    $("a-ftitle").textContent = fin.title || ("Get " + a.name);
+    $("a-ftext").textContent = fin.text || "";
+    $("a-fbtn").textContent = fin.button || ("Get " + a.name); $("a-fbtn").href = safeHref(fin.href);
+    tagline(a.tagline || "");
+    videos(a.slug);
+    rise();
+  }
+
+  function tagline(text) {
+    var tag = $("tagline"); var words = text.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) { tag.parentNode.parentNode.classList.add("hide"); return; }
+    words.forEach(function (w, i) { tag.appendChild(el("span", "w", w)); if (i < words.length - 1) tag.appendChild(document.createTextNode(" ")); });
+    var spans = tag.querySelectorAll(".w");
+    if (reduced) { spans.forEach(function (s) { s.classList.add("on"); }); return; }
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var r = tag.getBoundingClientRect(), line = window.innerHeight * 0.62;
+      var k = Math.max(0, Math.min(1, (line - r.top) / Math.max(1, r.height + 120)));
+      var n = Math.round(k * spans.length);
+      spans.forEach(function (s, i) { s.classList.toggle("on", i < n); });
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+
+  function videos(s) {
+    var box = $("clips");
+    function empty(text) { box.innerHTML = ""; box.appendChild(el("p", "body-6 mute", text)); }
+    fetch("/tutorials/" + s + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { parts: [] }; })
+      .then(function (j) {
+        var parts = (j.parts || []).filter(function (p) { return /^https:\/\/www\.adris\.tech\/tutorials\//.test(p.url || ""); });
+        if (!parts.length) { empty("The how-to videos appear here as soon as they are published."); return; }
+        box.innerHTML = "";
+        parts.forEach(function (p, i) {
+          var f = el("figure", "clip");
+          var v = el("video"); v.controls = true; v.preload = "none"; v.playsInline = true;
+          v.src = p.url; if (/^https:\/\/www\.adris\.tech\/tutorials\//.test(p.poster || "")) v.poster = p.poster;
+          v.setAttribute("aria-label", "Video: " + p.title);
+          f.appendChild(v); f.appendChild(el("figcaption", "body-6", p.title)); box.appendChild(f);
+          if (i === 0) { var h = $("hero-video"); h.innerHTML = ""; var hv = v.cloneNode(); hv.controls = true; h.appendChild(hv); }
+        });
+      }).catch(function () { empty("The how-to videos could not load. Try again in a moment."); });
+  }
+})();
+</script>
+</body>
+</html>
