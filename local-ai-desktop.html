@@ -94,16 +94,15 @@
         <div class="nav-dropdown">
           <div class="nav-dropdown-inner">
             <a href="/apps"><span class="nav-dd-tag">01</span>All our apps</a>
-            <a href="/gstflow" data-app="gstflow" data-os="android"><span class="nav-dd-tag">02</span>GSTFlow for Android &middot; coming soon</a>
-            <a href="/gstflow" data-app="gstflow" data-os="windows"><span class="nav-dd-tag">03</span>GSTFlow for Windows &middot; coming soon</a>
+            <a href="/gstflow" data-app="gstflow" data-os="all"><span class="nav-dd-tag">02</span>GSTFlow &middot; Android and Windows &middot; coming soon</a>
             <div class="nav-dd-sep"></div>
-            <a href="/gstflow#join"><span class="nav-dd-tag">04</span>Join the waitlist</a>
+            <a href="/gstflow#join"><span class="nav-dd-tag">03</span>Join the waitlist</a>
           </div>
         </div>
       </li>
       <li><a href="/pricing">Pricing</a></li>
       <li class="has-dropdown">
-        <a href="/#platform" style="display:inline-flex;align-items:center;">Free app<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a href="/#platform" style="display:inline-flex;align-items:center;">Modules<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <div class="nav-dropdown">
           <div class="nav-dropdown-inner">
             <a href="/#platform"><span class="nav-dd-tag">01</span>Overview</a>
@@ -421,6 +420,6 @@ document.getElementById('themeToggle').addEventListener('click', function () {
 <!-- Keeps the "On this page" highlight on the section you are reading -->
 <script src="/page-nav.js" defer></script>
 
-<script>(function(){fetch("/apps/catalog.json").then(function(r){return r.json()}).then(function(c){(c.apps||[]).forEach(function(a){if(a.stage!=="live")return;document.querySelectorAll('[data-app="'+a.slug+'"]').forEach(function(el){var os=el.getAttribute("data-os"),t=el.querySelector(".nav-dd-tag");var tag=t?t.outerHTML:"";if(os==="android"){el.href=a.play||("/"+a.slug);el.innerHTML=tag+a.name+" for Android &middot; Google Play"}else if(os==="windows"&&a.windows){el.href=a.windows;el.innerHTML=tag+a.name+" for Windows &middot; download"}})})}).catch(function(){})})();</script>
+<script>(function(){fetch("/apps/catalog.json").then(function(r){return r.json()}).then(function(c){(c.apps||[]).forEach(function(a){if(a.stage!=="live")return;document.querySelectorAll('[data-app="'+a.slug+'"]').forEach(function(el){var os=el.getAttribute("data-os"),t=el.querySelector(".nav-dd-tag");var tag=t?t.outerHTML:"";if(os==="all"){el.href="/"+a.slug;el.innerHTML=tag+a.name+" &middot; Android"+(a.windows?" and Windows":"")+" &middot; get it free"}})})}).catch(function(){})})();</script>
 </body>
 </html>
