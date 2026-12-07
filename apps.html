@@ -30,6 +30,11 @@
   body { margin:0; font-family:"Space Grotesk",system-ui,sans-serif; color:var(--ink); background:var(--bg);
          -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
+  .wrap.backbar { padding-top:24px; }
+  .back { font-family:inherit; font-weight:500; display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; border:1px solid var(--line);
+          background:#fff; color:var(--ink); text-decoration:none; transition:background-color .3s cubic-bezier(.22,1,.36,1); }
+  .back:hover { background:var(--soft); }
+  .back:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
   .skip { position:absolute; left:-999px; top:8px; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; }
   .skip:focus { left:8px; z-index:50; }
   .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
@@ -205,6 +210,7 @@
 
   <!-- one app -->
   <div id="app-view" class="hide">
+    <div class="wrap backbar"><a class="back body-5" id="a-back" href="/apps"><span aria-hidden="true">&larr;</span> Back</a></div>
     <div class="wrap hero">
       <div>
         <div class="eyebrow"><img id="a-icon" src="/icon.png" alt="" /><p class="caption-3 mute">An adris.tech app</p></div>
@@ -368,6 +374,11 @@
 
   function app(a) {
     $("store-view").classList.add("hide"); $("app-view").classList.remove("hide");
+    var back = $("a-back"), from = "";
+    try { var r = new URL(document.referrer); if (r.origin === location.origin && r.pathname !== location.pathname) from = r.href; } catch (e) {}
+    back.textContent = ""; back.appendChild(el("span", "", "←")); back.appendChild(document.createTextNode(from ? " Back" : " All apps"));
+    back.href = from || "/apps";
+    back.onclick = function (ev) { if (from && history.length > 1) { ev.preventDefault(); history.back(); } };
     if (a.brand && /^#[0-9a-f]{6}$/i.test(a.brand)) document.documentElement.style.setProperty("--brand", a.brand);
     var icon = safeImg(a.icon);
     meta(a.title || (a.name + " · adris.tech"), a.meta || a.short_text || "", "https://www.adris.tech" + link(a), icon);
