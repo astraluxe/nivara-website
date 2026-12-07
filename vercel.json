@@ -272,5 +272,20 @@
       "source": "/ai-agents-for-business",
       "destination": "/ai-agents-for-business.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/tutorials/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
   ]
 }
