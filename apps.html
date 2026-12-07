@@ -344,6 +344,9 @@
     var h = $("a-head"); (a.headline || [a.name]).forEach(function (ln, i) { if (i) h.appendChild(el("br")); h.appendChild(document.createTextNode(ln)); });
     $("a-sub").textContent = a.sub || "";
     $("a-cta").textContent = a.cta || ("Get " + a.name + " free");
+    if (a.stage === "live" && /^https:\/\/play\.google\.com\/store\/apps\/details\?id=[a-z0-9_.]+$/i.test(a.play || "")) {
+      $("a-cta").href = a.play; $("nav-cta").href = a.play; $("nav-cta").textContent = "Get it on Google Play";
+    }
     (a.proof || []).forEach(function (p) { $("a-proof").appendChild(el("span", "pill", p)); });
     $("a-btitle").textContent = a.benefits_title || "";
     (a.benefits || []).forEach(function (b) { var c = el("div", "card"); c.appendChild(el("p", "title-2", b.t)); c.appendChild(el("p", "body-6 mute", b.d)); $("a-benefits").appendChild(c); });
