@@ -105,6 +105,10 @@
       "destination": "/build.html"
     },
     {
+      "source": "/pay",
+      "destination": "/pay.html"
+    },
+    {
       "source": "/office",
       "destination": "/office.html"
     },

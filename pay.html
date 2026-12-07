@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Payment · adris.tech</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" href="/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!--
+  7 Dec 2026: the payment page for every adris.tech app (GSTFlow first). The app's payment server sends the buyer here
+  (adris.tech/pay?l=<purchase id>); this page opens Razorpay's checkout with the name "adris.tech" (Razorpay's own
+  hosted pages showed an old brand name). It holds no secret: only the public Razorpay Key ID comes from the server.
+  Whether a payment counts is decided by the server asking Razorpay (pay_check), never by this page.
+-->
+<style>
+  :root { --ink:#0b0b0c; --mute:#6b6f76; --line:#e7e7ea; --bg:#f6f6f7; --ok:#1e7a3c; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Space Grotesk",system-ui,sans-serif; background:var(--bg); color:var(--ink);
+         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px; }
+  .card { width:100%; max-width:420px; background:#fff; border:1px solid var(--line); border-radius:16px;
+          padding:28px 24px; box-shadow:0 8px 30px rgba(0,0,0,.05); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; margin-bottom:22px; }
+  .brand img { width:34px; height:34px; border-radius:8px; }
+  .label { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 6px; }
+  .plan { font-size:20px; font-weight:600; margin:0 0 4px; }
+  .price { font-size:30px; font-weight:700; margin:10px 0 2px; }
+  .sub { color:var(--mute); font-size:14px; margin:0 0 22px; line-height:1.5; }
+  button, .btn { display:block; width:100%; padding:15px; border:0; border-radius:10px; background:var(--ink); color:#fff;
+           font:600 16px "Space Grotesk",system-ui,sans-serif; cursor:pointer; text-align:center; text-decoration:none; }
+  button[disabled] { opacity:.5; cursor:default; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); margin-top:10px; }
+  .msg { font-size:15px; line-height:1.55; margin:0 0 18px; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .foot { margin-top:20px; font-size:12px; color:var(--mute); line-height:1.6; text-align:center; }
+  .foot a { color:var(--mute); }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<main class="card" aria-live="polite">
+  <div class="brand"><img src="/icon.png" alt="" /> adris.tech</div>
+
+  <section id="loading"><p class="msg">Loading your payment...</p></section>
+
+  <section id="buy" class="hide">
+    <p class="label" id="kind-label">Your plan</p>
+    <p class="plan" id="plan"></p>
+    <p class="price" id="price"></p>
+    <p class="sub" id="terms"></p>
+    <button id="pay" type="button">Pay securely</button>
+    <p class="foot">UPI, cards and net banking through Razorpay. adris.tech never sees your card or UPI PIN.</p>
+  </section>
+
+  <section id="done" class="hide">
+    <p class="msg" id="done-msg"></p>
+    <a class="btn" id="back" href="#">Back to the app</a>
+    <p class="foot">If the app still shows the old plan, tap "Check my plan again" in it.</p>
+  </section>
+
+  <section id="problem" class="hide">
+    <p class="msg bad" id="problem-msg"></p>
+    <button id="retry" type="button" class="hide">Try again</button>
+  </section>
+
+  <p class="foot">Questions? <a href="mailto:support@adris.tech">support@adris.tech</a> ·
+    <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+</main>
+
+<script>
+(function () {
+  var API = "https://xkkqcqsacgdrfwbwdqsp.supabase.co/functions/v1/app-billing";
+  var APP_NAME = { gstflow: "GSTFlow" };
+  var id = new URLSearchParams(location.search).get("l") || "";
+  var info = null;
+  var $ = function (x) { return document.getElementById(x); };
+
+  function show(which) {
+    ["loading", "buy", "done", "problem"].forEach(function (s) { $(s).classList.toggle("hide", s !== which); });
+  }
+  function problem(text, canRetry) {
+    $("problem-msg").textContent = text;
+    $("retry").classList.toggle("hide", !canRetry);
+    show("problem");
+  }
+  function rupees(paise) {
+    return "Rs " + (paise / 100).toLocaleString("en-IN", { maximumFractionDigits: paise % 100 ? 2 : 0 });
+  }
+  function call(action) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: action, l: id }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "busy"); return j; }); });
+  }
+  function appName() { return (info && APP_NAME[info.app]) || "the app"; }
+
+  function finished(i) {
+    info = i;
+    $("done-msg").innerHTML = "";
+    var line = document.createElement("span");
+    line.className = i.status === "active" ? "ok" : "";
+    line.textContent = i.message || "Done.";
+    $("done-msg").appendChild(line);
+    $("back").textContent = "Back to " + appName();
+    $("back").href = i.app + "://";
+    show("done");
+  }
+
+  function render(i) {
+    info = i;
+    if (i.status !== "pending") {
+      if (i.status === "failed") return problem("This payment link has expired. Open the app and choose your plan again.", false);
+      return finished(i);
+    }
+    if (!i.rp_id || !i.key_id) return problem("Payments are busy right now. Please try again in a minute.", true);
+    $("plan").textContent = i.label;
+    $("kind-label").textContent = i.period === "once" ? "One payment" : "Subscription";
+    $("price").textContent = rupees(i.amount_paise) + (i.period === "month" ? " / month" : i.period === "year" ? " / year" : "");
+    $("terms").textContent = i.period === "once"
+      ? "Pay once. Pro on your devices for life."
+      : i.founding
+        ? "Founding price for the first year. It renews at the normal yearly price; cancel any time in the app."
+        : "Renews by itself. Cancel any time in the app; Pro stays until the end of the paid period.";
+    show("buy");
+  }
+
+  function checkAfterPay(tries) {
+    show("loading");
+    $("loading").firstElementChild.textContent = "Confirming your payment with Razorpay...";
+    call("pay_check").then(function (i) {
+      if (i.status === "pending" && tries > 0) return setTimeout(function () { checkAfterPay(tries - 1); }, 3000);
+      if (i.status === "pending") {
+        return finished({ app: i.app, status: "pending",
+          message: "Payment received by Razorpay. It can take a minute to show; go back to " + appName() + " and tap \"Check my plan again\"." });
+      }
+      finished(i);
+    }).catch(function () { setTimeout(function () { checkAfterPay(tries - 1); }, 3000); });
+  }
+
+  function open() {
+    if (!window.Razorpay) return problem("The payment window could not load. Check the internet and try again.", true);
+    $("pay").disabled = true;
+    var opts = {
+      key: info.key_id,
+      name: "adris.tech",
+      image: "https://adris.tech/icon.png",
+      description: info.label,
+      prefill: { email: info.email || "", contact: info.phone ? "+91" + info.phone : "" },
+      notes: { licence: id },
+      theme: { color: "#0b0b0c" },
+      handler: function () { checkAfterPay(8); },
+      modal: { ondismiss: function () { $("pay").disabled = false; } }
+    };
+    if (info.kind === "subscription") opts.subscription_id = info.rp_id; else opts.order_id = info.rp_id;
+    var rzp = new window.Razorpay(opts);
+    rzp.on("payment.failed", function (r) {
+      $("pay").disabled = false;
+      problem("The payment did not go through" + (r && r.error && r.error.description ? ": " + r.error.description : ".") +
+        " Nothing was charged. You can try again.", true);
+    });
+    rzp.open();
+  }
+
+  function load() {
+    show("loading");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return problem("This payment link is not valid. Open the app and choose your plan again.", false);
+    call("pay_info").then(render).catch(function (e) {
+      problem(/not valid/.test(e.message) ? "This payment link is not valid. Open the app and choose your plan again."
+        : "Payments are busy right now. Please try again in a minute.", true);
+    });
+  }
+
+  $("pay").addEventListener("click", open);
+  $("retry").addEventListener("click", function () { info && info.status === "pending" ? render(info) : load(); });
+  var s = document.createElement("script");
+  s.src = "https://checkout.razorpay.com/v1/checkout.js";
+  document.head.appendChild(s);
+  load();
+})();
+</script>
+</body>
+</html>
