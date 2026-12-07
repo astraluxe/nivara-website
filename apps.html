@@ -57,6 +57,11 @@
   .bar a.home { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:600; }
   .bar img { width:24px; height:24px; border-radius:6px; }
   .bar .links { display:flex; gap:16px; }
+  .sitehome { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; color:var(--ink);
+              text-decoration:none; border:1px solid var(--line); background:#fff; font-family:inherit; font-weight:500;
+              transition:background-color .3s cubic-bezier(.22,1,.36,1); }
+  .sitehome:hover { background:var(--soft); }
+  .sitehome:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
   .bar .links a { text-decoration:none; font-size:14px; line-height:20px; font-weight:500; color:var(--mute); }
   .bar .links a:hover { color:var(--ink); }
 
@@ -155,6 +160,7 @@
     .grid3, .plans { grid-template-columns:1fr 1fr; }
     .videos { grid-template-columns:1fr 1fr; }
     .bar .links { display:none; }
+    .sitehome span { display:none; }
   }
   @media (max-width: 520px) {
     .heading-1 { font-size:36px; line-height:40px; }
@@ -178,6 +184,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Apps">
   <div class="bar">
+    <a class="sitehome body-5" href="/" aria-label="adris.tech home"><svg viewBox="0 0 26 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/><path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="currentColor"/></svg><span>Home</span></a>
     <a class="home" id="nav-home" href="/apps"><img id="nav-icon" src="/icon.png" alt="" /> <span id="nav-name">adris.tech apps</span></a>
     <div class="links" id="nav-links"><a href="/apps" id="nav-all">All apps</a><a href="/build">Your own AI office</a></div>
     <a class="btn small button-md" id="nav-cta" href="/build">Build your office</a>
