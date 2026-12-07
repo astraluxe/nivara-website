@@ -119,6 +119,13 @@
 
   .final { text-align:center; }
   .final .body-3 { max-width:560px; margin:16px auto 32px; }
+  .wl { display:flex; gap:8px; max-width:480px; margin:0 auto; }
+  .wl input { flex:1; min-width:0; padding:8px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.18); font:inherit; font-size:16px; }
+  .wl input:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  #wl-note { margin-top:12px; } #wl-ok, #wl-err { margin-top:12px; }
+  .err { color:#B42318; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  @media (max-width:480px) { .wl { flex-direction:column; } }
   footer { border-top:1px solid var(--line); padding:32px 0 48px; }
   footer .row { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
   footer a { color:var(--mute); text-decoration:none; font-size:14px; line-height:20px; }
@@ -247,11 +254,19 @@
         <div id="a-faq"></div>
       </div>
     </section>
-    <section class="final">
+    <section class="final" id="join">
       <div class="wrap rise">
         <h2 class="heading-3" id="a-ftitle"></h2>
         <p class="body-3 mute" id="a-ftext"></p>
         <a class="btn button-md" id="a-fbtn" href="/contact?type=other"></a>
+        <form class="wl hide" id="wl" novalidate>
+          <label class="sr" for="wl-email">Your email</label>
+          <input id="wl-email" type="email" inputmode="email" autocomplete="email" placeholder="you@business.com" maxlength="160" required>
+          <button class="btn button-md" id="wl-btn" type="submit"></button>
+        </form>
+        <p class="body-6 mute hide" id="wl-note">One email the day it is on Google Play. Nothing else, and your email is never shared.</p>
+        <p class="body-5 hide" id="wl-ok" role="status"></p>
+        <p class="body-6 err hide" id="wl-err" role="alert"></p>
         <p class="body-6 mute" style="margin-top:32px"><a href="/apps">See every app</a> · Made with AI agents by <a href="/build">adris.tech</a></p>
       </div>
     </section>
@@ -369,9 +384,40 @@
     $("a-ftitle").textContent = fin.title || ("Get " + a.name);
     $("a-ftext").textContent = fin.text || "";
     $("a-fbtn").textContent = fin.button || ("Get " + a.name); $("a-fbtn").href = safeHref(fin.href);
+    if (a.stage !== "live") waitlist(a);
     tagline(a.tagline || "");
     videos(a.slug);
     rise();
+  }
+
+  // 7 Dec 2026: before Google Play, people join the waitlist here (Supabase app_waitlist: insert only, never readable)
+  var SUPA_URL = "https://xkkqcqsacgdrfwbwdqsp.supabase.co";
+  var SUPA_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0";
+  function waitlist(a) {
+    var f = $("wl"), btn = $("wl-btn"), ok = $("wl-ok"), err = $("wl-err");
+    $("a-fbtn").classList.add("hide"); f.classList.remove("hide"); $("wl-note").classList.remove("hide");
+    btn.textContent = "Tell me when it is live";
+    $("a-cta").href = "#join"; $("nav-cta").href = "#join";
+    var src = (new URLSearchParams(location.search).get("utm_source") || "site").replace(/[^a-z0-9_-]/gi, "").slice(0, 60);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = $("wl-email").value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 160) {
+        err.textContent = "Please type a full email address, like you@business.com."; err.classList.remove("hide"); return;
+      }
+      err.classList.add("hide"); btn.disabled = true; btn.textContent = "Saving...";
+      fetch(SUPA_URL + "/rest/v1/app_waitlist", { method: "POST", headers: { apikey: SUPA_ANON, Authorization: "Bearer " + SUPA_ANON,
+        "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ app: a.slug, email: email, source: src }) })
+        .then(function (r) {
+          if (!r.ok && r.status !== 409) throw new Error("HTTP " + r.status);
+          f.classList.add("hide"); $("wl-note").classList.add("hide");
+          ok.textContent = "You are on the list. We email you the day " + a.name + " is on Google Play."; ok.classList.remove("hide");
+        })
+        .catch(function () {
+          err.textContent = "Could not save just now. Please try again in a minute."; err.classList.remove("hide");
+          btn.disabled = false; btn.textContent = "Tell me when it is live";
+        });
+    });
   }
 
   function tagline(text) {
