@@ -119,13 +119,17 @@
 
   .final { text-align:center; }
   .final .body-3 { max-width:560px; margin:16px auto 32px; }
-  .wl { display:flex; gap:8px; max-width:480px; margin:0 auto; }
+  .wl { display:flex; flex-wrap:wrap; gap:8px; max-width:480px; margin:0 auto; }
+  .wl select { flex:1 1 180px; min-width:0; padding:8px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.18); font:inherit; font-size:16px; background:#fff; color:inherit; }
+  .wl select:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  .wl #wl-email { flex:1 1 100%; }
   .wl input { flex:1; min-width:0; padding:8px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.18); font:inherit; font-size:16px; }
   .wl input:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
   #wl-note { margin-top:12px; } #wl-ok, #wl-err { margin-top:12px; }
   .err { color:#B42318; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
-  @media (max-width:480px) { .wl { flex-direction:column; } }
+  .wl #wl-btn { flex:1 1 100%; }
+  @media (max-width:480px) { .wl { flex-direction:column; } .wl select, .wl input, .wl #wl-btn { flex:0 0 auto; width:100%; } }
   footer { border-top:1px solid var(--line); padding:32px 0 48px; }
   footer .row { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
   footer a { color:var(--mute); text-decoration:none; font-size:14px; line-height:20px; }
@@ -262,9 +266,25 @@
         <form class="wl hide" id="wl" novalidate>
           <label class="sr" for="wl-email">Your email</label>
           <input id="wl-email" type="email" inputmode="email" autocomplete="email" placeholder="you@business.com" maxlength="160" required>
+          <label class="sr" for="wl-kind">What do you do</label>
+          <select id="wl-kind" required>
+            <option value="">What do you do?</option>
+            <option>Shop or store</option>
+            <option>Trader or wholesaler</option>
+            <option>Freelancer</option>
+            <option>Services business</option>
+            <option>Accountant or CA</option>
+            <option>Other</option>
+          </select>
+          <label class="sr" for="wl-wants">Where you want it</label>
+          <select id="wl-wants">
+            <option value="android">On my Android phone</option>
+            <option value="windows">On my Windows computer</option>
+            <option value="both">On both</option>
+          </select>
           <button class="btn button-md" id="wl-btn" type="submit"></button>
         </form>
-        <p class="body-6 mute hide" id="wl-note">One email the day it is on Google Play. Nothing else, and your email is never shared.</p>
+        <p class="body-6 mute hide" id="wl-note">One email the day it is out. Nothing else, and your email is never shared.</p>
         <p class="body-5 hide" id="wl-ok" role="status"></p>
         <p class="body-6 err hide" id="wl-err" role="alert"></p>
         <p class="body-6 mute" style="margin-top:32px"><a href="/apps">See every app</a> · Made with AI agents by <a href="/build">adris.tech</a></p>
@@ -405,13 +425,15 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 160) {
         err.textContent = "Please type a full email address, like you@business.com."; err.classList.remove("hide"); return;
       }
+      var kind = $("wl-kind").value, wants = $("wl-wants").value;
+      if (!kind) { err.textContent = "Please pick what you do, so we build what you need."; err.classList.remove("hide"); return; }
       err.classList.add("hide"); btn.disabled = true; btn.textContent = "Saving...";
       fetch(SUPA_URL + "/rest/v1/app_waitlist", { method: "POST", headers: { apikey: SUPA_ANON, Authorization: "Bearer " + SUPA_ANON,
-        "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ app: a.slug, email: email, source: src }) })
+        "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ app: a.slug, email: email, source: src, kind: kind, wants: wants }) })
         .then(function (r) {
           if (!r.ok && r.status !== 409) throw new Error("HTTP " + r.status);
           f.classList.add("hide"); $("wl-note").classList.add("hide");
-          ok.textContent = "You are on the list. We email you the day " + a.name + " is on Google Play."; ok.classList.remove("hide");
+          ok.textContent = "You are on the list. We email you the day " + a.name + " is out."; ok.classList.remove("hide");
         })
         .catch(function () {
           err.textContent = "Could not save just now. Please try again in a minute."; err.classList.remove("hide");
