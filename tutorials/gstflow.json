@@ -1,5 +1,28 @@
 {
-  "app": "gstflow",
-  "note": "How-to videos shown in the GSTFlow app (Profile). The office adds each video here once it is published. Only YouTube / Instagram links are shown.",
-  "parts": []
+ "app": "gstflow",
+ "name": "GSTFlow",
+ "version": "0.7.0",
+ "get": "https://www.adris.tech/gstflow",
+ "updated": "2026-12-10T15:34:56",
+ "note": "How-to videos for GSTFlow, made by adris.tech from the real app.",
+ "parts": [
+  {
+   "id": "intro",
+   "title": "What is GSTFlow?",
+   "feature": "About GSTFlow",
+   "screen": "home",
+   "secs": 36.4,
+   "url": "https://www.adris.tech/tutorials/gstflow/intro.mp4?v=0.7.0",
+   "poster": "https://www.adris.tech/tutorials/gstflow/intro.jpg?v=0.7.0"
+  },
+  {
+   "id": "first-invoice",
+   "title": "Your first GST invoice in one minute",
+   "feature": "Make a GST invoice",
+   "screen": "invoice",
+   "secs": 42.1,
+   "url": "https://www.adris.tech/tutorials/gstflow/first-invoice.mp4?v=0.7.0",
+   "poster": "https://www.adris.tech/tutorials/gstflow/first-invoice.jpg?v=0.7.0"
+  }
+ ]
 }
