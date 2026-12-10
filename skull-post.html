@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-section="skull">
 <head>
 <meta charset="UTF-8" />
 <link rel="icon" type="image/png" href="/icon.png" />
@@ -23,7 +23,7 @@
 <style>
 /* skull - the security desk's own look (24 Oct 2026): the site's colours and theme, with a modern pixel display face,
    mono labels and stepped "pixel" corners. Body text stays in the site's readable face. */
-.sk-page { --sk-px: 6px; --sk-green: #7c5cff; }
+.sk-page { --sk-px: 6px; --sk-green: var(--accent); }
 .sk-page h1, .sk-page h2, .sk-page h3, .sk-pixel { font-family: "Press Start 2P", ui-monospace, monospace; font-weight: 400; font-synthesis: none; letter-spacing: 0; line-height: 1.35; }
 .sk-main { max-width: 1120px; margin: 0 auto; padding: 0 24px 80px; }
 .sk-mono, .sk-tag, .sk-meta { font-family: "JetBrains Mono", ui-monospace, monospace; }
@@ -122,6 +122,20 @@
           </div>
         </div>
       </li>
+      <li class="has-dropdown" data-services-menu>
+        <a href="/services" style="display:inline-flex;align-items:center;">Services<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/services"><span class="nav-dd-tag">01</span>We work for your company</a>
+            <a href="/services#outreach"><span class="nav-dd-tag">02</span>Find clients for you</a>
+            <a href="/services#websites"><span class="nav-dd-tag">03</span>Websites</a>
+            <a href="/services#software"><span class="nav-dd-tag">04</span>Custom apps and software</a>
+            <a href="/services#content"><span class="nav-dd-tag">05</span>Posts and short videos</a>
+            <div class="nav-dd-sep"></div>
+            <a href="/pricing#services-prices"><span class="nav-dd-tag">06</span>Service prices</a>
+          </div>
+        </div>
+      </li>
       <li class="has-dropdown" data-apps-menu>
         <a href="/apps" style="display:inline-flex;align-items:center;">Apps<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <div class="nav-dropdown">
@@ -205,6 +219,7 @@
 <div class="mobile-nav-drawer" id="mobileNav" aria-hidden="true">
   <div class="mobile-nav-inner">
     <ul>
+      <li><a href="/services" onclick="closeMobileNav()">Services &middot; we work for your company</a></li>
       <li data-apps-menu><a href="/apps" onclick="closeMobileNav()">Apps &middot; GSTFlow coming soon</a></li>
       <li><a href="/#platform"  onclick="closeMobileNav()">Platform</a></li>
       <li style="padding-left:14px;border-left:2px solid var(--rule)"><a href="/modules/krew"       onclick="closeMobileNav()" style="font-size:12px;color:var(--muted-2)">Krew - AI Agents</a></li>

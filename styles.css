@@ -2202,3 +2202,22 @@ p, li, td { overflow-wrap: break-word; }
 @media (max-width: 400px) {
   :root { --pad-x: 16px; }
 }
+
+/* 10 Dec 2026: black + white everywhere, ONE third colour per section:
+   adris Office and the desktop = violet (default), Services = orange, SKULL = red. */
+:root { --accent-rgb: 124, 92, 255; }
+[data-section="services"] { --accent: #E8590C; --accent-rgb: 232, 89, 12; }
+[data-section="skull"], .sk-page { --accent: #E03131; --accent-rgb: 224, 49, 49; }
+[data-section="services"] .fp-card.fp-dark .fp-tag, [data-section="services"] .fp-hero h1 em { color: var(--accent); }
+/* a button never lets its words spill out of it */
+.btn { max-width: 100%; }
+.btn > .arrow { flex: none; }
+.btn { height: auto; min-height: 36px; }
+@media (max-width: 520px) { .btn:not(.nav-right .btn) { white-space: normal; text-align: center; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; } }
+/* the menu button stays on screen on small phones (it ran 12px past a 390px screen) */
+@media (max-width: 480px) {
+  .nav-right { gap: 6px; }
+  .theme-toggle .tt-track { min-width: 76px; }
+  .theme-toggle .tt-l { padding: 0 5px; font-size: 9.5px; letter-spacing: .04em; }
+  #navSignIn { padding: 7px 10px !important; }
+}

@@ -5,8 +5,8 @@
 <link rel="icon" type="image/png" href="/icon.png" />
 <link rel="apple-touch-icon" href="/icon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pricing · adris.tech - free</title>
-<meta name="description" content="adris.tech is free. Every module and agent, no plans, no caps. Bring your own AI - or ask us for a custom adris or agentic AI office." />
+<title>Pricing · adris.tech - Office, Services, SKULL and bundles</title>
+<meta name="description" content="Every adris.tech price in one place: the free desktop, adris Office plans, adris Services (outreach, websites, software, content), SKULL security and bundles. In rupees and US dollars." />
 <link rel="canonical" href="https://adris.tech/pricing" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,6 +97,19 @@
 .op-c-head span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 980px) { .op-plans { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .op-plans { grid-template-columns: 1fr; } .op-row, .op-c-row { grid-template-columns: 1fr; } }
+.pr-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
+.pr-jump a { font-size: 13px; padding: 7px 14px; border: 1px solid var(--rule-strong); border-radius: 999px; color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s; }
+.pr-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.pr-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.pr-head .fp-sub a, .op-line a { color: var(--accent); }
+#office-plans, #services-prices, #skull-prices, #bundles, #desktop { scroll-margin-top: 80px; }
+.op-plans.pr-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 980px) { .op-plans.pr-3 { grid-template-columns: 1fr; } }
+.op-card .btn { align-self: flex-start; margin-top: auto; }
+.op-card .fp-list { margin-bottom: 22px; }
+.pr-web .op-c-row { grid-template-columns: 140px 110px 110px 1fr; }
+.pr-x .op-c-row { grid-template-columns: 1fr 120px 120px; }
+@media (max-width: 640px) { .pr-web .op-c-row, .pr-x .op-c-row { grid-template-columns: 1fr; } .op-c-head { display: none; } }
 .fp-end { padding-top: clamp(64px, 9vw, 104px); padding-bottom: 40px; text-align: center; }
 .fp-end-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 </style>
@@ -125,6 +138,20 @@
             <div class="nav-dd-sep"></div>
             <a href="/why-adris"><span class="nav-dd-tag">04</span>Why adris</a>
             <a href="/brief"><span class="nav-dd-tag">05</span>Product brief</a>
+          </div>
+        </div>
+      </li>
+      <li class="has-dropdown" data-services-menu>
+        <a href="/services" style="display:inline-flex;align-items:center;">Services<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/services"><span class="nav-dd-tag">01</span>We work for your company</a>
+            <a href="/services#outreach"><span class="nav-dd-tag">02</span>Find clients for you</a>
+            <a href="/services#websites"><span class="nav-dd-tag">03</span>Websites</a>
+            <a href="/services#software"><span class="nav-dd-tag">04</span>Custom apps and software</a>
+            <a href="/services#content"><span class="nav-dd-tag">05</span>Posts and short videos</a>
+            <div class="nav-dd-sep"></div>
+            <a href="/pricing#services-prices"><span class="nav-dd-tag">06</span>Service prices</a>
           </div>
         </div>
       </li>
@@ -203,6 +230,7 @@
       <li data-apps-menu><a href="/apps" onclick="closeMobileNav()">Apps &middot; GSTFlow coming soon</a></li>
       <li><a href="/#platform" onclick="closeMobileNav()">Platform</a></li>
       <li><a href="/#modules" onclick="closeMobileNav()">Modules ↗</a></li>
+      <li><a href="/services" onclick="closeMobileNav()">Services &middot; we work for your company</a></li>
       <li><a href="/pricing" onclick="closeMobileNav()">Pricing</a></li>
       <li><a href="/skull" onclick="closeMobileNav()"><span style="display:inline-flex;align-items:baseline;white-space:nowrap"><svg class="sk-ico" aria-hidden="true" viewBox="0 0 9 9" width="12" height="12" shape-rendering="crispEdges" style="vertical-align:-2px;margin-right:5px;fill:currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></svg>skull</span></a></li>
       <li><a href="/download" onclick="closeMobileNav()">Download</a></li>
@@ -222,15 +250,18 @@
 
   <section class="fp-hero wrap">
     <p class="fp-ey">Pricing</p>
-    <h1>Free desktop. <em>An office that works for you.</em></h1>
+    <h1>Every price, <em>in one place.</em></h1>
     <p class="fp-sub">
-      The adris desktop is free - every module, every agent, with the AI you already have. adris Office is a
-      digital office for your business that answers enquiries, drafts quotes and follows up - a free 14-day trial first,
-      then from &#8377;9,999 a month.
+      The adris desktop is free. adris Office is a digital office your team runs, from &#8377;9,999 a month after a free
+      14-day trial. adris Services is our office doing the work for you, priced per service. SKULL keeps it all safe.
+      Or take them together in a bundle.
     </p>
+    <nav class="pr-jump" aria-label="Jump to prices">
+      <a href="#desktop">Free desktop</a><a href="#office-plans">adris Office</a><a href="#services-prices">Services</a><a href="#skull-prices">SKULL</a><a href="#bundles">Bundles</a>
+    </nav>
   </section>
 
-  <section class="wrap" aria-label="Options">
+  <section class="wrap" id="desktop" aria-label="Options">
     <div class="fp-plans">
     <article class="fp-card">
       <div class="fp-tag">For everyone</div>
@@ -353,6 +384,178 @@
       <div class="op-c-row" role="row"><span>Best for</span><span>Answering customers where they already are</span><span>Your own approvals, alerts and Monday reports at no cost; a support server for tech customers</span></div>
     </div>
     <p class="op-note">Meta's rates for India as of December 2026; Meta sets and may change them.</p>
+    <p class="op-line">Outside India, adris Office Off-Cloud is $149 (Starter), $299 (Growth) or $499 (Business) a month. Cloud outside India is quoted on request.</p>
+  </section>
+
+<section class="op wrap" id="services-prices" data-section="services" aria-labelledby="sp-h">
+    <div class="fp-sec-head pr-head">
+      <div>
+        <p class="fp-ey">adris Services &middot; prices</p>
+        <h2 id="sp-h">We do the work for you</h2>
+        <p class="fp-sub fp-sub-sm">Starting prices for each service. The final price is agreed in writing before work starts, and it is open to discussion. <a href="/services">What each service includes</a>.</p>
+      </div>
+      <div class="op-seg" role="group" aria-label="Currency"><button type="button" data-cur="inr" class="on">₹ India</button><button type="button" data-cur="usd">$ International</button></div>
+    </div>
+    <div class="op-plans pr-3">
+      <article class="op-card">
+        <div class="fp-tag">Clients</div>
+        <h3>Find clients for you</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹24,999" data-usd="$799">₹24,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <ul class="fp-list">
+          <li>Up to 400 companies a month researched, with the person who decides</li>
+          <li>A first email for each company, follow-ups, replies sorted by interest</li>
+          <li>Meetings booked in your calendar; you approve every email</li>
+          <li>Sending domain and mailboxes billed at cost</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=outreach" class="btn btn-ghost">Ask about outreach</a>
+      </article>
+      <article class="op-card op-mid">
+        <div class="fp-tag">Custom software</div>
+        <h3>Apps and tools</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹35,000" data-usd="$1,499">₹35,000</span><span class="fp-per cur" data-inr="from, per project + GST" data-usd="from, per project">from, per project + GST</span></div>
+        <ul class="fp-list">
+          <li class="cur" data-inr="About ₹48,000 for each module in the first year" data-usd="About $1,999 for each module in the first year">About ₹48,000 for each module in the first year</li>
+          <li>Yearly care from year two: 40% of the first year</li>
+          <li>30 to 40% to start, the rest after you test and accept it</li>
+          <li>Android, Windows, web, on your own machines if you want</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=software" class="btn btn-ghost">Ask about a build</a>
+      </article>
+      <article class="op-card">
+        <div class="fp-tag">Content</div>
+        <h3>Posts and short videos</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹3,399" data-usd="$149">₹3,399</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <ul class="fp-list">
+          <li>8 posts a month made from your real product and photos</li>
+          <li class="cur" data-inr="With 4 short videos a month: ₹7,999 / month" data-usd="With 4 short videos a month: $299 / month">With 4 short videos a month: ₹7,999 / month</li>
+          <li class="cur" data-inr="One-time setup ₹699" data-usd="No setup fee">One-time setup ₹699</li>
+          <li>Every picture checked before it reaches you</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=content" class="btn btn-ghost">Ask about content</a>
+      </article>
+    </div>
+
+    <div class="op-sub">
+      <p class="fp-ey">Websites</p>
+      <div class="op-compare pr-web">
+        <div class="op-c-row op-c-head"><span>Plan</span><span>Setup</span><span>Every month</span><span>What you get</span></div>
+        <div class="op-c-row"><span>Essential</span><span class="cur" data-inr="₹4,999" data-usd="$499">₹4,999</span><span class="cur" data-inr="₹2,499" data-usd="$79">₹2,499</span><span>Your site from the free preview, on your domain. Hosting, SSL and backups. WhatsApp, tap to call and map. Up to 2 changes a month.</span></div>
+        <div class="op-c-row"><span>Growth</span><span class="cur" data-inr="₹7,999" data-usd="$799">₹7,999</span><span class="cur" data-inr="₹3,999" data-usd="$129">₹3,999</span><span>Everything in Essential, plus online booking or ordering links, a monthly report of visits, calls and bookings, your Google Business profile kept in sync, up to 5 changes a month.</span></div>
+        <div class="op-c-row"><span>Premium</span><span class="cur" data-inr="₹12,999" data-usd="$1,299">₹12,999</span><span class="cur" data-inr="₹5,999" data-usd="$199">₹5,999</span><span>Everything in Growth, plus two languages, changes within a working day, local search for your area and a fresh look at photos and content every quarter.</span></div>
+      </div>
+      <p class="op-note">You see a free preview of your site before you pay anything.</p>
+    </div>
+
+    <div class="op-sub">
+      <p class="fp-ey">Small extras for shops, clinics and restaurants</p>
+      <div class="op-compare pr-x">
+        <div class="op-c-row op-c-head"><span>Extra</span><span>One time</span><span>Every month</span></div>
+        <div class="op-c-row"><span>Google Maps business profile, set up and polished</span><span class="cur" data-inr="₹1,999" data-usd="$79">₹1,999</span><span>-</span></div>
+        <div class="op-c-row"><span>WhatsApp Business set up: catalogue, greeting, quick replies</span><span class="cur" data-inr="₹1,999" data-usd="$79">₹1,999</span><span>-</span></div>
+        <div class="op-c-row"><span>More Google reviews: a QR for happy customers and replies to reviews</span><span class="cur" data-inr="₹699" data-usd="$29">₹699</span><span class="cur" data-inr="₹1,399" data-usd="$59">₹1,399</span></div>
+        <div class="op-c-row"><span>Appointment reminders and follow-ups on WhatsApp</span><span class="cur" data-inr="₹1,299" data-usd="$49">₹1,299</span><span class="cur" data-inr="₹1,399" data-usd="$59">₹1,399</span></div>
+        <div class="op-c-row"><span>Table QR menu and help with delivery app listings</span><span class="cur" data-inr="₹1,999" data-usd="$79">₹1,999</span><span class="cur" data-inr="₹799" data-usd="$35">₹799</span></div>
+        <div class="op-c-row"><span>Logo and brand refresh</span><span class="cur" data-inr="₹3,299" data-usd="$149">₹3,299</span><span>-</span></div>
+        <div class="op-c-row"><span>A WhatsApp assistant that answers questions and takes bookings</span><span class="cur" data-inr="₹2,599" data-usd="$99">₹2,599</span><span class="cur" data-inr="₹1,399" data-usd="$59">₹1,399</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="op wrap" id="skull-prices" data-section="skull" aria-labelledby="kp-h">
+    <div class="fp-sec-head pr-head">
+      <div>
+        <p class="fp-ey">SKULL security &middot; prices</p>
+        <h2 id="kp-h">Find the holes before someone else does</h2>
+        <p class="fp-sub fp-sub-sm">From our security lab, <a href="/skull">SKULL.ORG</a>. We only ever check what you own and allow us to, in writing.</p>
+      </div>
+      <div class="op-seg" role="group" aria-label="Currency"><button type="button" data-cur="inr" class="on">₹ India</button><button type="button" data-cur="usd">$ International</button></div>
+    </div>
+    <div class="op-plans pr-3">
+      <article class="op-card">
+        <div class="fp-tag">One time</div>
+        <h3>Security check</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹14,999" data-usd="$349">₹14,999</span><span class="fp-per cur" data-inr="from + GST" data-usd="from">from + GST</span></div>
+        <ul class="fp-list">
+          <li>Your website, email setup and cloud settings</li>
+          <li>Leaked keys and passwords, outdated parts with known holes</li>
+          <li>A written report with the fixes in order, and one re-check after you fix</li>
+        </ul>
+        <a href="/skull#check" class="btn btn-ghost">Ask for a check</a>
+      </article>
+      <article class="op-card op-mid">
+        <div class="fp-tag">Every year</div>
+        <h3>SKULL care</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹40,000" data-usd="$999">₹40,000</span><span class="fp-per cur" data-inr="from, a year + GST" data-usd="from, a year">from, a year + GST</span></div>
+        <ul class="fp-list">
+          <li>A full check every quarter</li>
+          <li>A watch for your leaked keys and passwords, with alerts</li>
+          <li>Help with every fix; paid once a year</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=skull" class="btn btn-ghost">Ask about SKULL care</a>
+      </article>
+      <article class="op-card">
+        <div class="fp-tag">One time</div>
+        <h3>Compliance checklists</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹9,999" data-usd="$249">₹9,999</span><span class="fp-per cur" data-inr="from + GST" data-usd="from">from + GST</span></div>
+        <ul class="fp-list">
+          <li>DPDP Act, CERT-In, ISO 27001 and SOC 2</li>
+          <li>Where your company stands today, and what is missing</li>
+          <li>Made for your company, not a generic template</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=compliance" class="btn btn-ghost">Ask for checklists</a>
+      </article>
+    </div>
+    <p class="op-note">A security check is not a certified penetration test (VAPT). If you need one for an audit, we tell you.</p>
+  </section>
+
+  <section class="op wrap" id="bundles" aria-labelledby="bp-h">
+    <div class="fp-sec-head pr-head">
+      <div>
+        <p class="fp-ey">Bundles</p>
+        <h2 id="bp-h">Your office, our services and SKULL together</h2>
+        <p class="fp-sub fp-sub-sm">Everything in one monthly plan, for less than buying each part. adris Office here is Off-Cloud; Cloud adds the difference.</p>
+      </div>
+      <div class="op-seg" role="group" aria-label="Currency"><button type="button" data-cur="inr" class="on">₹ India</button><button type="button" data-cur="usd">$ International</button></div>
+    </div>
+    <div class="op-plans pr-3">
+      <article class="op-card">
+        <div class="fp-tag">Launch</div>
+        <h3>Office and a website</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹12,999" data-usd="$249">₹12,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <ul class="fp-list">
+          <li>adris Office Starter</li>
+          <li>Website Growth, with the setup free</li>
+          <li class="cur" data-inr="You save ₹999 a month and ₹7,999 setup" data-usd="You save $29 a month and $799 setup">You save ₹999 a month and ₹7,999 setup</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=bundle-launch" class="btn btn-ghost">Ask for Launch</a>
+      </article>
+      <article class="op-card op-mid">
+        <div class="fp-tag">Grow</div>
+        <h3>Office, website and posts</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹23,999" data-usd="$499">₹23,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <ul class="fp-list">
+          <li>adris Office Growth</li>
+          <li>Website Growth, with the setup free</li>
+          <li>8 posts a month</li>
+          <li class="cur" data-inr="You save ₹3,398 a month" data-usd="You save $78 a month">You save ₹3,398 a month</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=bundle-grow" class="btn btn-ghost">Ask for Grow</a>
+      </article>
+      <article class="op-card fp-dark">
+        <div class="fp-tag">Complete</div>
+        <h3>All three: Office, Services and SKULL</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹49,999" data-usd="$1,299">₹49,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <ul class="fp-list">
+          <li>adris Office Growth and Website Growth</li>
+          <li>8 posts and 4 short videos a month</li>
+          <li>We find clients for you every month</li>
+          <li>SKULL care all year</li>
+          <li class="cur" data-inr="You save over ₹10,000 a month" data-usd="You save over $300 a month">You save over ₹10,000 a month</li>
+        </ul>
+        <a href="/contact?type=custom_build&amp;for=bundle-complete" class="btn fp-cta-light">Ask for Complete</a>
+      </article>
+    </div>
+    <p class="op-line cur" data-inr="Add SKULL care to Launch or Grow for ₹30,000 a year, 25% off." data-usd="Add SKULL care to Launch or Grow for $749 a year, 25% off.">Add SKULL care to Launch or Grow for ₹30,000 a year, 25% off.</p>
   </section>
 
 <section class="fp-how wrap">
@@ -376,6 +579,12 @@
       <p class="fp-ey">Questions</p>
       <h2>The short answers</h2>
     </div>
+    <details><summary>What is the difference between adris Services and adris Office?</summary>
+      <p>adris Office is software your own team runs every day, on your computer or in our Cloud, on one monthly plan sized by rooms. With adris Services our office does the work for you and hands you the result, priced per service. Same agents and the same checks; the difference is who runs the work. A <a href="#bundles">bundle</a> gives you both, with SKULL.</p></details>
+    <details><summary>Are the charges the same for everything?</summary>
+      <p>No. The desktop is free, adris Office is one monthly plan, each service has its own starting price and SKULL is priced per check or per year. Service prices are starting points: the final price depends on your size and scope, is open to discussion and is fixed in writing before work starts. Bundles cost less than buying each part.</p></details>
+    <details><summary>Do you have prices outside India?</summary>
+      <p>Yes. Switch the prices to <b>$ International</b> above. We quote in US dollars, and the invoice currency is set in the scope.</p></details>
     <details><summary>Is it really free? What's the catch?</summary>
       <p>Yes. adris used to sell hosted AI, which cost us money per message. Now it runs on the AI you connect, so a user costs us nothing - and we charge nothing. We make money from adris Office - digital offices for businesses, on monthly, yearly or permanent plans.</p></details>
     <details><summary>Do I need to pay for an AI provider?</summary>
@@ -517,5 +726,18 @@ document.getElementById('navHam')?.addEventListener('click', function() {
 })();
 </script>
 <script>(function(){fetch("/apps/catalog.json").then(function(r){return r.json()}).then(function(c){(c.apps||[]).forEach(function(a){if(a.stage!=="live")return;document.querySelectorAll('[data-app="'+a.slug+'"]').forEach(function(el){var os=el.getAttribute("data-os"),t=el.querySelector(".nav-dd-tag");var tag=t?t.outerHTML:"";if(os==="all"){el.href="/"+a.slug;el.innerHTML=tag+a.name+" &middot; Android"+(a.windows?" and Windows":"")+" &middot; get it free"}})})}).catch(function(){})})();</script>
+<script>
+(function () {
+  function set(c) {
+    document.querySelectorAll('[data-cur]').forEach(function (x) { x.classList.toggle('on', x.dataset.cur === c); });
+    document.querySelectorAll('.cur').forEach(function (e) { var v = e.getAttribute('data-' + c); if (v) e.textContent = v; });
+    try { localStorage.setItem('cur', c); } catch (e) {}
+  }
+  document.querySelectorAll('[data-cur]').forEach(function (x) { x.addEventListener('click', function () { set(x.dataset.cur); }); });
+  var c = null; try { c = localStorage.getItem('cur'); } catch (e) {}
+  if (!c) { try { c = /^en-IN|^hi|^kn|^ta|^te|^mr|^bn/.test(navigator.language || '') || /Calcutta|Kolkata/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'inr' : 'usd'; } catch (e) { c = 'inr'; } }
+  set(c);
+})();
+</script>
 </body>
 </html>
