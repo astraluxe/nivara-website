@@ -101,6 +101,10 @@
   ],
   "rewrites": [
     {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
       "source": "/apps",
       "destination": "/apps.html"
     },

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Services: an AI office that works for your company · adris.tech</title>
+<meta name="description" content="adris.tech works for other companies with its own AI office: lead outreach, websites, security checks, custom apps and a private AI office. Fixed scope and price in writing, a person approves every step." />
+<link rel="canonical" href="https://www.adris.tech/services" />
+<meta property="og:title" content="Services · adris.tech" />
+<meta property="og:description" content="The same AI office that runs adris.tech, working for your company. Fixed scope, written price, a person approves every step." />
+<meta property="og:image" content="https://www.adris.tech/images/apps/gstflow.png" />
+<meta property="og:url" content="https://www.adris.tech/services" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/png" href="/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!--
+  10 Dec 2026 (the owner: "adris will have its own service firm which will work for other companies but showcase the
+  page showing wht we can actually do dont put random things there"): every service below is work the adris.tech office
+  already runs for itself today. No prices (the owner sets them per project), no client logos or numbers we do not have.
+  Enquiries go to /contact (partner.html, the custom-build form) with ?for=<service>. No long dashes (the owner's rule).
+-->
+<style>
+  :root { --ink:#0b0b0c; --mute:#5f636a; --line:#e6e6e9; --bg:#ffffff; --soft:#f6f6f7; --brand:#0e6b57; --brand-soft:#e7f2ef;
+          --curve:cubic-bezier(0.22,1,0.36,1); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Space Grotesk",system-ui,sans-serif; color:var(--ink); background:var(--bg);
+         -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap.backbar { padding-top:24px; }
+  .back { font-family:inherit; font-weight:500; display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; border:1px solid var(--line);
+          background:#fff; color:var(--ink); text-decoration:none; transition:background-color .3s cubic-bezier(.22,1,.36,1); }
+  .back:hover { background:var(--soft); }
+  .back:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; }
+  .skip:focus { left:8px; z-index:50; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  /* text styles (named, on the type scale) */
+  .heading-1 { font-size:60px; line-height:60px; font-weight:600; letter-spacing:-0.02em; margin:0; text-wrap:balance; }
+  .heading-3 { font-size:36px; line-height:40px; font-weight:600; letter-spacing:-0.01em; margin:0; text-wrap:balance; }
+  .heading-5 { font-size:24px; line-height:32px; font-weight:600; margin:0; text-wrap:balance; }
+  .title-2 { font-size:18px; line-height:28px; font-weight:500; margin:0; }
+  .body-3 { font-size:16px; line-height:24px; font-weight:400; margin:0; text-wrap:pretty; }
+  .body-6 { font-size:14px; line-height:20px; font-weight:400; margin:0; text-wrap:pretty; }
+  .caption-3 { font-size:12px; line-height:16px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin:0; }
+  .button-md { font-size:16px; line-height:24px; font-weight:600; }
+  .mute { color:var(--mute); }
+
+  /* nav: a compact floating bar */
+  nav { position:sticky; top:12px; z-index:20; display:flex; justify-content:center; padding:0 16px; }
+  .bar { display:flex; align-items:center; gap:16px; padding:8px 8px 8px 12px; border:1px solid var(--line); border-radius:16px;
+         background:rgba(255,255,255,.78); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+  .bar a.home { display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:600; }
+  .bar img { width:24px; height:24px; border-radius:6px; }
+  .bar .links { display:flex; gap:16px; }
+  .sitehome { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; color:var(--ink);
+              text-decoration:none; border:1px solid var(--line); background:#fff; font-family:inherit; font-weight:500;
+              transition:background-color .3s cubic-bezier(.22,1,.36,1); }
+  .sitehome:hover { background:var(--soft); }
+  .sitehome:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .bar .links a { text-decoration:none; font-size:14px; line-height:20px; font-weight:500; color:var(--mute); }
+  .bar .links a:hover { color:var(--ink); }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 12px; min-height:48px;
+         border-radius:12px; background:var(--ink); color:#fff; text-decoration:none; border:1px solid var(--ink);
+         transition:transform 300ms var(--curve), opacity 300ms var(--curve); }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:scale(0.98); }
+  .btn:focus-visible, a:focus-visible, video:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+  .btn.small { min-height:40px; font-size:14px; line-height:20px; }
+  .btn.ghost { background:#fff; color:var(--ink); border-color:var(--line); }
+
+  /* hero */
+  .svc-hero { padding-top:80px; padding-bottom:64px; display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+  .hero .eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+  .hero .eyebrow img { width:48px; height:48px; border-radius:12px; border:1px solid var(--line); }
+  .grad { background:linear-gradient(90deg,#000000,#666666); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero h1, .hero .sub { max-width:680px; }
+  .hero .sub { margin:24px 0 32px; color:var(--mute); }
+  .hero .cta { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .proof { margin-top:24px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { padding:4px 12px; border-radius:9999px; background:var(--brand-soft); color:var(--brand); font-size:12px;
+          line-height:16px; font-weight:600; }
+  .hero-video { justify-self:center; width:100%; max-width:300px; aspect-ratio:9/16; border-radius:24px; overflow:hidden;
+                background:var(--soft); border:1px solid var(--line); box-shadow:0 24px 60px rgba(14,107,87,.18); }
+  .hero-video video, .hero-video img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-video .empty { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+                       padding:24px; text-align:center; }
+  .hero-video .empty img { width:96px; height:96px; border-radius:24px; }
+
+  section { padding:64px 0; }
+  .soft { background:var(--soft); }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card .title-2 { margin-bottom:8px; }
+  .flow { counter-reset:s; }
+  .steps .card::before { counter-increment:s; content:counter(s); display:inline-flex; width:32px; height:32px; border-radius:9999px;
+                         align-items:center; justify-content:center; background:var(--brand); color:#fff; font-weight:600;
+                         margin-bottom:16px; }
+
+  /* tagline reveal */
+  .reveal { padding:96px 0; }
+  .reveal p { max-width:680px; margin:0 auto; text-align:center; }
+  .reveal .w { color:rgba(11,11,12,.3); transition:color 500ms var(--curve); }
+  .reveal .w.on { color:var(--ink); }
+
+  /* videos */
+  .videos { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:32px; }
+  .clip { margin:0; }
+  .clip video { width:100%; aspect-ratio:9/16; border-radius:16px; background:#000; display:block; }
+  .clip figcaption { margin-top:8px; }
+  .skel { aspect-ratio:9/16; border-radius:16px; background:linear-gradient(90deg,#eee,#f6f6f7,#eee); background-size:200% 100%;
+          animation:sh 1.4s infinite; }
+  @keyframes sh { to { background-position:-200% 0; } }
+
+  /* plans */
+  .plans { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:32px; }
+  .plan .price { font-size:30px; line-height:36px; font-weight:600; margin:8px 0; }
+  .plan.best { border-color:var(--brand); }
+
+  details { border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff; }
+  details + details { margin-top:12px; }
+  summary { cursor:pointer; font-size:16px; line-height:24px; font-weight:500; }
+  details p { margin-top:8px; }
+
+  .final { text-align:center; }
+  .final .body-3 { max-width:560px; margin:16px auto 32px; }
+  .wl { display:flex; flex-wrap:wrap; gap:8px; max-width:480px; margin:0 auto; }
+  .wl select { flex:1 1 180px; min-width:0; padding:8px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.18); font:inherit; font-size:16px; background:#fff; color:inherit; }
+  .wl select:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  .wl #wl-email { flex:1 1 100%; }
+  .wl input { flex:1; min-width:0; padding:8px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.18); font:inherit; font-size:16px; }
+  .wl input:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  #wl-note { margin-top:12px; } #wl-ok, #wl-err { margin-top:12px; }
+  .err { color:#B42318; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .wl #wl-btn { flex:1 1 100%; }
+  @media (max-width:480px) { .wl { flex-direction:column; } .wl select, .wl input, .wl #wl-btn { flex:0 0 auto; width:100%; } }
+  .svc-hero { display:block; } .flow li { display:block; } .proof a, .faq a { display:inline; padding:0; border:0; }
+  footer.wrap { display:block; text-align:left; }
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; }
+  footer .row { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; }
+  footer a { color:var(--mute); text-decoration:none; font-size:14px; line-height:20px; }
+  footer a:hover { color:var(--ink); }
+
+  .rise { opacity:0; transform:translateY(32px); transition:opacity 700ms var(--curve), transform 700ms var(--curve); }
+  .rise.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { transform:none; transition:opacity 300ms linear; }
+    .reveal .w { color:var(--ink); transition:none; }
+    .btn, .btn:hover { transition:none; transform:none; }
+    .skel { animation:none; }
+  }
+  @media (max-width: 860px) {
+    .svc-hero { grid-template-columns:1fr; padding-top:48px; }
+    .hero-video { max-width:240px; }
+    .heading-1 { font-size:48px; line-height:48px; }
+    .grid3, .plans { grid-template-columns:1fr 1fr; }
+    .videos { grid-template-columns:1fr 1fr; }
+    .bar .links { display:none; }
+    .sitehome span { display:none; }
+  }
+  @media (max-width: 520px) {
+    .heading-1 { font-size:36px; line-height:40px; }
+    .heading-3 { font-size:30px; line-height:36px; }
+    .grid3, .plans { grid-template-columns:1fr; }
+  }
+
+  /* the store grid (7 Dec 2026) */
+  .store { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
+  .app { display:flex; flex-direction:column; gap:12px; text-decoration:none; transition:transform 300ms var(--curve), border-color 300ms var(--curve); }
+  .app:hover { transform:translateY(-2px); border-color:var(--brand); }
+  .app:active { transform:scale(0.98); }
+  .app .top { display:flex; align-items:center; gap:12px; }
+  .app .top img { width:56px; height:56px; border-radius:14px; border:1px solid var(--line); }
+  .hide { display:none !important; }
+  @media (max-width: 860px) { .store { grid-template-columns:1fr 1fr; } }
+  @media (max-width: 520px) { .store { grid-template-columns:1fr; } }
+
+  .svc-hero { padding:72px 0 40px; }
+  .svc-hero p.body-3 { max-width:640px; margin-top:16px; }
+  .cta { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:12px; background:var(--ink);
+         color:#fff; text-decoration:none; transition:transform .5s var(--curve), opacity .3s var(--curve); }
+  .cta:hover { transform:translateY(-1px); } .cta:active { transform:scale(.98); }
+  .cta:focus-visible, .svc a:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  .ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin:24px 0 64px; }
+  .svc { border:1px solid var(--line); border-radius:16px; padding:24px; background:#fff; display:flex; flex-direction:column; gap:12px; }
+  .svc .num { color:var(--brand); }
+  .svc ul { margin:0; padding-left:18px; } .svc li { margin:4px 0; }
+  .svc .proof { background:var(--soft); border-radius:8px; padding:8px 12px; }
+  .svc a.more { margin-top:auto; font-weight:600; color:var(--brand); text-decoration:none; }
+  .flow { counter-reset:s; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin:24px 0 64px; padding:0; list-style:none; }
+  .flow li { border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .flow li::before { counter-increment:s; content:counter(s); display:inline-flex; width:28px; height:28px; border-radius:8px;
+         align-items:center; justify-content:center; background:var(--brand-soft); color:var(--brand); font-weight:600; margin-bottom:8px; }
+  .band { background:var(--soft); border-radius:24px; padding:40px 24px; margin:0 0 64px; }
+  .faq details { border-top:1px solid var(--line); padding:16px 0; } .faq summary { cursor:pointer; font-weight:600; }
+  .svc-hero { display:block; } .flow li { display:block; } .proof a, .faq a { display:inline; padding:0; border:0; }
+  footer.wrap { display:block; text-align:left; }
+  footer { border-top:1px solid var(--line); padding:24px 0 48px; }
+  @media (max-width:640px) { .heading-1 { font-size:36px; line-height:40px; } .svc-hero { padding-top:40px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Services">
+  <div class="bar">
+    <a class="sitehome body-5" href="/" aria-label="adris.tech home"><svg viewBox="0 0 26 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/><path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="currentColor"/></svg><span>Home</span></a>
+    <div class="links body-6"><a href="/apps">Apps</a><a href="/skull">Security</a><a href="/services" aria-current="page"><b>Services</b></a></div>
+    <a class="cta button-md" href="/contact?type=custom_build&for=Services">Talk to us</a>
+  </div>
+</nav>
+<main id="main" class="wrap">
+  <section class="svc-hero">
+    <p class="caption-3 mute">adris.tech services</p>
+    <h1 class="heading-1">Our AI office,<br>working for your company</h1>
+    <p class="body-3 mute">adris.tech is run by teams of AI agents, with a person checking every step. The same office that finds our
+      clients, builds our apps and guards our systems can do that work for you. You get a fixed scope and a written price
+      before anything starts.</p>
+    <div class="row"><a class="cta button-md" href="#services">See what we do</a>
+      <a class="cta ghost button-md" href="/contact?type=custom_build&for=Services">Ask for a quote</a></div>
+  </section>
+
+  <h2 class="heading-3" id="services">What we can do for you</h2>
+  <p class="body-3 mute">Only work our office already does every week for adris.tech itself.</p>
+  <div class="grid">
+    <article class="svc"><p class="caption-3 num">01 / Clients</p><h3 class="heading-5">Find and write to your next clients</h3>
+      <ul class="body-6"><li>The right companies for what you sell, and the person who decides.</li>
+        <li>A first email written for each company, follow-ups, replies sorted by interest.</li>
+        <li>Meetings booked in your calendar. You approve every email before it goes.</li></ul>
+      <p class="proof body-6">Proof: this is how adris.tech finds its own clients every day.</p>
+      <a class="more body-5" href="/contact?type=custom_build&for=Client%20outreach">Ask about outreach</a></article>
+    <article class="svc"><p class="caption-3 num">02 / Websites</p><h3 class="heading-5">A website for your business</h3>
+      <ul class="body-6"><li>A preview of your new site first, so you see it before you pay.</li>
+        <li>Live on your own domain, fast on phones, found on Google.</li>
+        <li>Monthly care: changes, checks and uptime.</li></ul>
+      <p class="proof body-6">Proof: the site you are reading, built and kept by our office.</p>
+      <a class="more body-5" href="/contact?type=custom_build&for=Website">Ask about a website</a></article>
+    <article class="svc"><p class="caption-3 num">03 / Security</p><h3 class="heading-5">A security check, with the fixes</h3>
+      <ul class="body-6"><li>Leaked keys and passwords, outdated parts with known holes.</li>
+        <li>A hardening checklist for your website, email and cloud.</li>
+        <li>Compliance checklists: DPDP Act, CERT-In, ISO 27001, SOC 2.</li></ul>
+      <p class="proof body-6">Proof: our security team, SKULL.ORG, publishes its work at adris.tech/skull.</p>
+      <a class="more body-5" href="/skull#check">Ask for a check</a></article>
+    <article class="svc"><p class="caption-3 num">04 / Software</p><h3 class="heading-5">Custom apps and software</h3>
+      <ul class="body-6"><li>Android and Windows apps, internal tools, dashboards.</li>
+        <li>Planned, built and tested by our agents; you test and accept it before the final invoice.</li>
+        <li>Your data stays yours; we can run it on your own machines.</li></ul>
+      <p class="proof body-6">Proof: GSTFlow, our GST invoice app, built this way.</p>
+      <a class="more body-5" href="/contact?type=custom_build&for=Custom%20software">Ask about a build</a></article>
+    <article class="svc"><p class="caption-3 num">05 / AI office</p><h3 class="heading-5">An AI office on your own machines</h3>
+      <ul class="body-6"><li>Agents for sales, writing, security and automation, set up for your team.</li>
+        <li>Runs on your computers, on the AI you already pay for. Nothing leaves your machines.</li>
+        <li>We set it up, train your team and stay on call.</li></ul>
+      <p class="proof body-6">Proof: the adris desktop app, free to download.</p>
+      <a class="more body-5" href="/contact?type=custom_build&for=AI%20office%20setup">Ask about setup</a></article>
+    <article class="svc"><p class="caption-3 num">06 / Content</p><h3 class="heading-5">Posts and short videos</h3>
+      <ul class="body-6"><li>Instagram posts, swipe carousels and short videos made from your real product.</li>
+        <li>Every picture checked for errors before it reaches you.</li>
+        <li>Posted at the hours your buyers are online.</li></ul>
+      <p class="proof body-6">Proof: our own Instagram and YouTube, made by our media team.</p>
+      <a class="more body-5" href="/contact?type=custom_build&for=Content">Ask about content</a></article>
+  </div>
+
+  <section class="band">
+    <h2 class="heading-3">How a project goes</h2>
+    <ol class="flow body-6">
+      <li><b>One call.</b> You tell us the problem. We say honestly if we are the right fit.</li>
+      <li><b>Scope and price in writing.</b> Fixed price per project, or a monthly plan for ongoing work.</li>
+      <li><b>Agreement online.</b> You accept it on our site and confirm by email. Then a welcome pack.</li>
+      <li><b>Your project page.</b> A private page with every step, your invoices and a box to ask us anything.</li>
+      <li><b>Built with checks.</b> Agents do the work; a person approves every step before it reaches you.</li>
+      <li><b>You accept, then we invoice.</b> Pay by UPI or bank transfer. Support stays on after delivery.</li>
+    </ol>
+  </section>
+
+  <section class="faq" aria-labelledby="faq">
+    <h2 class="heading-3" id="faq">Questions</h2>
+    <details><summary>How much does it cost?</summary><p class="body-6 mute">Every project gets a fixed price in writing after one call, before any work starts. Ongoing work (outreach, website care) is a monthly plan. No hidden charges.</p></details>
+    <details><summary>Is the work done by AI or by people?</summary><p class="body-6 mute">AI agents do most of the work. A person at adris.tech checks and approves every step, and nothing reaches you or your customers without that approval.</p></details>
+    <details><summary>What happens to our data?</summary><p class="body-6 mute">It is used only for your project, as our <a href="/privacy">Privacy Policy</a> says. Where you want it, the work runs on your own machines.</p></details>
+    <details><summary>How fast can you start?</summary><p class="body-6 mute">Usually within a week of the agreement. The scope says the dates.</p></details>
+    <details><summary>Do you work with companies outside India?</summary><p class="body-6 mute">Yes, by email and video calls. Invoices are in rupees or as agreed in the scope.</p></details>
+    <div class="row"><a class="cta button-md" href="/contact?type=custom_build&for=Services">Ask for a quote</a></div>
+  </section>
+</main>
+<footer class="wrap body-6 mute"><a href="/">adris.tech</a> · <a href="/apps">Apps</a> · <a href="/skull">Security</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+</body>
+</html>
