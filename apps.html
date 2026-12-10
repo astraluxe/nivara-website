@@ -113,6 +113,22 @@
   .clip { margin:0; }
   .clip video { width:100%; aspect-ratio:9/16; border-radius:16px; background:#000; display:block; }
   .clip figcaption { margin-top:8px; }
+  /* 10 Dec 2026 (owner): full screen showed a zoomed-in crop - a video in full screen always shows the whole frame */
+  video:fullscreen, video:-webkit-full-screen { object-fit:contain !important; background:#000; }
+  /* the cover: shown before play and again 4 s after a pause or at the end - picture + what the video is about */
+  .vwrap { position:relative; border-radius:16px; overflow:hidden; background:#000; }
+  .hero-video .vwrap { height:100%; border-radius:0; }
+  .vwrap video { display:block; }
+  .vcover { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; gap:10px; padding:16px;
+            border:0; margin:0; width:100%; text-align:left; cursor:pointer; color:#fff; font:inherit;
+            background:#000 center/cover no-repeat; transition:opacity .3s cubic-bezier(.22,1,.36,1); }
+  .vcover.vc-text::before { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.15) 55%, rgba(0,0,0,0)); }
+  .vcover > * { position:relative; }
+  .vcover .vc-play { width:52px; height:52px; border-radius:999px; background:#fff; color:#000; display:grid; place-items:center;
+                     font-size:20px; line-height:1; margin-bottom:auto; align-self:center; margin-top:auto; }
+  .vcover .vc-kicker { font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
+  .vcover .vc-title { font-size:18px; line-height:1.3; font-weight:600; }
+  .vcover.hide { opacity:0; pointer-events:none; }
   .skel { aspect-ratio:9/16; border-radius:16px; background:linear-gradient(90deg,#eee,#f6f6f7,#eee); background-size:200% 100%;
           animation:sh 1.4s infinite; }
   @keyframes sh { to { background-position:-200% 0; } }
@@ -478,6 +494,25 @@
     paint();
   }
 
+  // 10 Dec 2026 (owner): a cover with the title sits on the video before play, and comes back 4 s after a pause
+  // or when the video ends. Clicking it plays. Text goes in with textContent (data is never HTML).
+  function cover(v, p) {
+    var w = el("div", "vwrap"), c = document.createElement("button"), t;
+    c.type = "button"; c.className = "vcover"; c.setAttribute("aria-label", "Play: " + p.title);
+    if (v.poster) c.style.backgroundImage = 'url("' + v.poster.replace(/"/g, "") + '")';
+    c.appendChild(el("span", "vc-play", "▶"));
+    if (!v.poster) {                       // our posters already carry the title; a bare video gets it written on
+      c.classList.add("vc-text");
+      c.appendChild(el("span", "vc-kicker", (p.feature || "How to") + (p.secs ? " · " + Math.round(p.secs) + " s" : "")));
+      c.appendChild(el("span", "vc-title", p.title));
+    }
+    c.addEventListener("click", function () { c.classList.add("hide"); v.play().catch(function () {}); });
+    v.addEventListener("play", function () { clearTimeout(t); c.classList.add("hide"); });
+    v.addEventListener("pause", function () { clearTimeout(t); if (!v.seeking) t = setTimeout(function () { if (v.paused) c.classList.remove("hide"); }, 4000); });
+    v.addEventListener("ended", function () { clearTimeout(t); c.classList.remove("hide"); });
+    w.appendChild(v); w.appendChild(c);
+    return w;
+  }
   function videos(s) {
     var box = $("clips");
     function empty(text) { box.innerHTML = ""; box.appendChild(el("p", "body-6 mute", text)); }
@@ -491,8 +526,8 @@
           var v = el("video"); v.controls = true; v.preload = "none"; v.playsInline = true;
           v.src = p.url; if (/^https:\/\/www\.adris\.tech\/tutorials\//.test(p.poster || "")) v.poster = p.poster;
           v.setAttribute("aria-label", "Video: " + p.title);
-          f.appendChild(v); f.appendChild(el("figcaption", "body-6", p.title)); box.appendChild(f);
-          if (i === 0) { var h = $("hero-video"); h.innerHTML = ""; var hv = v.cloneNode(); hv.controls = true; h.appendChild(hv); }
+          f.appendChild(cover(v, p)); f.appendChild(el("figcaption", "body-6", p.title)); box.appendChild(f);
+          if (i === 0) { var h = $("hero-video"); h.innerHTML = ""; var hv = v.cloneNode(); hv.controls = true; h.appendChild(cover(hv, p)); }
         });
       }).catch(function () { empty("The how-to videos could not load. Try again in a moment."); });
   }
