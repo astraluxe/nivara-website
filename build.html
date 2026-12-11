@@ -508,6 +508,17 @@
       The <b>Front desk</b> - one Inbox where you approve everything, also on your phone - is always included.</p>
     <div class="bo-two">
       <div class="bo-rooms" id="rooms"></div>
+      <!-- 11 Dec 2026: how the tender room (GeM bid desk) works - shown when it is picked -->
+      <div class="bo-how" id="tenderHow" hidden>
+        <b>How the tender room works on GeM</b>
+        <ol>
+          <li><b>Set up once.</b> Register free as a GeM seller, pick your categories, and forward GeM's bid-alert emails to your office mailbox (one email rule). We help you on the set-up call.</li>
+          <li><b>A red card for every new bid.</b> Bid number, item, quantity, department, closing date, and whether it fits your business.</li>
+          <li><b>One click.</b> Press Open on GeM, then Download on the bid page. The office picks the file up from your Downloads folder by itself. No dragging files around.</li>
+          <li><b>The office reads the whole document</b> and adds to the card: eligibility (turnover, experience, small business and startup exemptions), the deposit (EMD), items, delivery terms and documents needed, a price estimate and a bid checklist, with reminders before the closing date.</li>
+        </ol>
+        <p>You submit the bid on GeM yourself. The office never logs in to GeM for you.</p>
+      </div>
       <div class="bo-live">
         <div class="bo-live-head"><span><i class="bo-dot"></i>Live preview &middot; your office</span><button type="button" class="bo-link bo-fsbtn" data-fs>Full screen &#x2197;</button></div>
         <div id="screen2" class="bo-screen"></div>
@@ -720,6 +731,8 @@ html,body{overflow-x:hidden;max-width:100%}
 .bo-room{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--rule-strong);padding:16px;cursor:pointer;transition:border-color .15s;background:var(--paper)}
 .bo-room:hover{border-color:var(--ink)}
 .bo-room.on{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.bo-how{margin-top:16px;border:1px solid var(--rule-strong);padding:16px 20px;background:var(--paper);font-size:14px;line-height:1.55}
+.bo-how ol{margin:10px 0 8px;padding-left:24px;list-style:decimal}.bo-how li{margin:6px 0}.bo-how p{margin:0;color:var(--muted)}
 .bo-room input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
 .bo-room b{display:block;font-weight:600;margin-bottom:4px}
 .bo-room span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
@@ -899,7 +912,7 @@ const ROOMS = {
               role: 'Dispatch coordinator updating customers', pay: 22000, share: 60 },
   accounts: { line: 'GST invoices, payments due and monthly statements.', needs: 'Needs: your price list and GSTIN',
               role: 'Accounts executive (invoices, reminders)', pay: 28000, share: 50 },
-  tenders:  { line: 'GeM / CPPP tenders found, checked and prepared.', needs: 'Needs: your products, your GeM login',
+  tenders:  { line: 'Every GeM bid for your categories becomes a card; one click to download it and the office reads the whole document for you.', needs: 'Needs: a free GeM seller account and its bid-alert emails',
               role: 'Tender executive searching and preparing bids', pay: 30000, share: 60 },
   purchase: { line: 'Supplier quotes collected and compared.', needs: 'Needs: your supplier list',
               role: 'Purchase executive collecting quotes', pay: 26000, share: 60 },
@@ -923,7 +936,7 @@ const SPEED = {
   whatsapp: ['Answer a WhatsApp or Discord question', 'when someone is free', 'a suggested answer in under a minute'],
   orders: ['Tell a customer where the order is', 'when they call to ask', 'the moment the status changes'],
   accounts: ['Payment reminder for an overdue invoice', 'once a month, if remembered', 'the day it falls due'],
-  tenders: ['Find matching tenders', 'a few hours a week of searching', 'checked every morning'],
+  tenders: ['Read a GeM bid document', 'an hour or more per bid', 'read in minutes after one click to download'],
   purchase: ['Compare supplier quotes', 'half a day in a spreadsheet', 'one table as soon as quotes arrive'],
   reports: ['Owner report', 'end of month, by hand', 'every Monday at 9, on WhatsApp or Discord'],
   front: ['Know what needs your decision', 'scattered across mail and calls', 'one list, on your phone'],
@@ -1051,10 +1064,12 @@ function paintRooms() {
     if (!r.fixed) l.querySelector('input').addEventListener('change', (ev) => {
       if (ev.target.checked) { if (!state.rooms.includes(k)) state.rooms.push(k); } else state.rooms = state.rooms.filter((x) => x !== k);
       l.classList.toggle('on', ev.target.checked); save(); count(); s2.set(screenState()); show(cur, false);
+      $('tenderHow').hidden = !state.rooms.includes('tenders');
     });
     box.appendChild(l);
   });
   if (!s2) s2 = new OfficeScreen($('screen2'), { interactive: false });
+  $('tenderHow').hidden = !state.rooms.includes('tenders');
   s2.set(screenState());
   count();
 }
