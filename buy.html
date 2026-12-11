@@ -169,6 +169,10 @@
     $("after").textContent = after;
     if (p.plan.indexOf("office-") === 0) { var l = document.createElement("a"); l.href = "/build"; l.textContent = " Build your office"; $("after").appendChild(l); }
     show("one");
+    try {                                   // details from an earlier try on this device (a failed AutoPay needs a fresh one)
+      var kept = JSON.parse(sessionStorage.getItem("adris_buyer") || "{}"), f0 = $("form");
+      ["name", "company", "email", "phone"].forEach(function (k) { if (kept[k] && !f0[k].value) f0[k].value = kept[k]; });
+    } catch (x) {}
     $("form").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target, err = $("err");
@@ -177,6 +181,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { err.textContent = "Please enter a valid email. The receipt goes there."; return f.email.focus(); }
       if (!/^(\+91)?[6-9]\d{9}$/.test(phone)) { err.textContent = "Please enter a 10 digit Indian mobile number."; return f.phone.focus(); }
       if (!f.agree.checked) { err.textContent = "Please tick the box to agree to the Terms."; return f.agree.focus(); }
+      try { sessionStorage.setItem("adris_buyer", JSON.stringify({ name: name, company: f.company.value.trim(), email: email, phone: phone })); } catch (x) {}
       err.textContent = ""; $("go").disabled = true; $("go").textContent = "Opening the payment page...";
       call({ action: "checkout", app: "services", plan: p.plan, name: name, company: f.company.value.trim(), email: email, phone: phone,
              note: f.note.value.trim(), install_id: "" })

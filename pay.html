@@ -165,6 +165,9 @@
       prefill: { email: info.email || "", contact: info.phone ? "+91" + info.phone : "" },
       notes: { licence: id },
       theme: { color: "#0b0b0c" },
+      // 11 Dec 2026: a UPI AutoPay that failed cannot be tried again on the SAME subscription (GPay answers "AutoPay
+      // already exists"), so Razorpay's own retry is off and a failure offers a FRESH payment instead
+      retry: { enabled: false },
       handler: function () { checkAfterPay(8); },
       modal: { ondismiss: function () { $("pay").disabled = false; } }
     };
@@ -172,10 +175,24 @@
     var rzp = new window.Razorpay(opts);
     rzp.on("payment.failed", function (r) {
       $("pay").disabled = false;
-      problem("The payment did not go through" + (r && r.error && r.error.description ? ": " + r.error.description : ".") +
-        " Nothing was charged. You can try again.", true);
+      var why = "The payment did not go through" + (r && r.error && r.error.description ? ": " + r.error.description : ".") + " Nothing was charged.";
+      if (info.kind !== "subscription") return problem(why + " You can try again.", true);
+      fresh(why);
     });
     rzp.open();
+  }
+
+  // a failed AutoPay: start a NEW payment (a new subscription), never the same one again
+  var freshMode = false;
+  function fresh(why) {
+    freshMode = true;
+    $("problem-msg").textContent = why + (info.app === "services"
+      ? " Your UPI app keeps the failed AutoPay request, so start a fresh payment (your details are kept)."
+      : " Your UPI app keeps the failed AutoPay request, so go back to " + appName() + " and tap Buy again for a fresh payment.");
+    $("retry").textContent = info.app === "services" ? "Start a fresh payment" : "Back to " + appName();
+    $("retry").classList.remove("hide");
+    $("retry").onclick = function () { location.href = info.app === "services" ? "/buy?item=" + encodeURIComponent(info.plan) : info.app + "://"; };
+    show("problem");
   }
 
   function load() {
@@ -188,7 +205,7 @@
   }
 
   $("pay").addEventListener("click", open);
-  $("retry").addEventListener("click", function () { info && info.status === "pending" ? render(info) : load(); });
+  $("retry").addEventListener("click", function () { if (freshMode) return; info && info.status === "pending" ? render(info) : load(); });
   var s = document.createElement("script");
   s.src = "https://checkout.razorpay.com/v1/checkout.js";
   document.head.appendChild(s);
