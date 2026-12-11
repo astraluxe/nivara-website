@@ -455,3 +455,10 @@
   .mhero-top { grid-template-columns: 1fr; }
   .grid-4 { grid-template-columns: 1fr; }
 }
+
+/* 11 Dec 2026 (the owner: "blank grey box remove those"): a 3-column grid whose last row is short let the grey
+   background show as an empty box - the last card stretches to fill the row instead */
+@media (min-width: 1101px) {
+  .grid-3 > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+  .grid-3 > :last-child:nth-child(3n+2) { grid-column: span 2; }
+}

@@ -116,6 +116,10 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
 .pr-head .fp-sub a, .op-line a { color: var(--accent); }
 #office-plans, #services-prices, #skull-prices, #bundles, #desktop { scroll-margin-top: 80px; }
 .op-plans.pr-3 { grid-template-columns: repeat(3, 1fr); }
+/* 11 Dec 2026 (the owner: "blank grey box remove those"): the grid's grey background showed through empty cells */
+.op-plans.pr-2 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 861px) { .fp-grid > :last-child:nth-child(3n+1) { grid-column: 1 / -1; } .fp-grid > :last-child:nth-child(3n+2) { grid-column: span 2; } }
+@media (min-width: 521px) and (max-width: 860px) { .fp-grid > :last-child:nth-child(2n+1) { grid-column: 1 / -1; } }
 @media (max-width: 980px) { .op-plans.pr-3 { grid-template-columns: 1fr; } }
 .op-card .btn { align-self: flex-start; margin-top: auto; }
 .op-card .fp-list { margin-bottom: 22px; }
@@ -663,7 +667,7 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
       </div>
       <div class="op-seg" role="group" aria-label="Currency"><button type="button" data-cur="inr" class="on">₹ India</button><button type="button" data-cur="usd">$ International</button></div>
     </div>
-    <div class="op-plans pr-3">
+    <div class="op-plans pr-3 pr-2">
       <article class="op-card">
         <div class="fp-tag">One time</div>
         <h3>Security check</h3>
