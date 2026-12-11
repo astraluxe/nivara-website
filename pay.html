@@ -119,7 +119,9 @@
     $("kind-label").textContent = i.period === "once" ? "One payment" : "Subscription";
     $("price").textContent = rupees(i.amount_paise) + (i.period === "month" ? " / month" : i.period === "year" ? " / year" : "");
     $("terms").textContent = i.period === "once"
-      ? "Pay once. Pro on your devices for life."
+      ? (i.kind === "subscription"
+        ? "One payment, Pro on your devices for life. Your UPI app may show it as AutoPay: it is set to a single payment, ends by itself after it, and nothing is ever charged again."
+        : "Pay once. Pro on your devices for life.")
       : i.founding
         ? "Founding price for the first year. It renews at the normal yearly price; cancel any time in the app."
         : "Renews by itself. Cancel any time in the app; Pro stays until the end of the paid period.";
