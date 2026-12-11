@@ -3,7 +3,7 @@
  "name": "GSTFlow",
  "version": "0.7.0",
  "get": "https://www.adris.tech/gstflow",
- "updated": "2026-12-10T15:34:56",
+ "updated": "2026-12-11T10:03:27",
  "note": "How-to videos for GSTFlow, made by adris.tech from the real app.",
  "parts": [
   {
@@ -13,7 +13,8 @@
    "screen": "home",
    "secs": 36.4,
    "url": "https://www.adris.tech/tutorials/gstflow/intro.mp4?v=0.7.0",
-   "poster": "https://www.adris.tech/tutorials/gstflow/intro.jpg?v=0.7.0"
+   "poster": "https://www.adris.tech/tutorials/gstflow/intro.jpg?v=0.7.0",
+   "youtube": "https://youtube.com/shorts/f4Airmju0t0"
   },
   {
    "id": "first-invoice",
