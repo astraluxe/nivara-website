@@ -128,7 +128,9 @@
       $("kind-label").textContent = i.period === "once" ? "One payment" : i.period === "month" ? "Monthly plan" : "Yearly plan";
       $("terms").textContent = (i.setup_paise ? "Today: " + rupees(i.amount_paise + i.setup_paise) + ", with the one-time setup of " + rupees(i.setup_paise) + ". " : "")
         + (i.period === "once"
-          ? "Your UPI app may show it as AutoPay: it is set to a single payment and ends by itself, so nothing is charged again."
+          ? (i.kind === "subscription"
+            ? "Your UPI app may show it as AutoPay: it is set to a single payment and ends by itself, so nothing is charged again."
+            : "One payment. Nothing is charged again.")
           : "Renews by itself. To stop it, write to support@adris.tech and nothing more is charged after the paid period.");
       gpayNote();
       return show("buy");
@@ -178,7 +180,8 @@
       theme: { color: "#0b0b0c" },
       // 11 Dec 2026: a UPI AutoPay that failed cannot be tried again on the SAME subscription (GPay answers "AutoPay
       // already exists"), so Razorpay's own retry is off and a failure offers a FRESH payment instead
-      retry: { enabled: false },
+      // 11 Dec 2026 (later): a one-time order (brand fixed at Razorpay) may be retried in the same window
+      retry: { enabled: info.kind !== "subscription" },
       handler: function () { checkAfterPay(8); },
       modal: { ondismiss: function () { $("pay").disabled = false; } }
     };
