@@ -612,7 +612,7 @@
         </dl>
         <div class="bo-seg" role="group" aria-label="Where it runs"><button type="button" data-k="offcloud">Own hardware</button><button type="button" data-k="cloud">Cloud</button></div>
         <p class="bo-alt" id="rOther"></p>
-        <p class="bo-small">An estimate from your numbers, before GST. The office drafts and your people approve - most owners use the time
+        <p class="bo-small">An estimate from your numbers. The office drafts and your people approve - most owners use the time
           freed for more sales, not fewer people.</p>
       </aside>
     </div>
@@ -955,7 +955,8 @@ const INDUSTRIES = {
   logistics: { name: 'Logistics & transport', blurb: 'Transporters, freight, warehousing', pick: ['enquiry', 'followup', 'orders'] },
   other: { name: 'Something else', blurb: 'Tell us in a few words', pick: ['enquiry', 'followup', 'reports'] }
 };
-const PRICE = { offcloud: [9999, 19999, 34999], cloud: [12499, 27999, 49999] };
+// 11 Dec 2026: founding prices (first 25 customers); no GST until we are GST-registered
+const PRICE = { offcloud: [5999, 11999, 20999], cloud: [10999, 23999, 42999] };
 const TASKS = [1500, 5000, 15000];
 const SIZE = ['Starter (1-3 rooms)', 'Growth (4-6 rooms)', 'Business (7+ rooms)'];
 
@@ -1111,7 +1112,7 @@ function renderOpts() {
   $('opts').innerHTML = ['offcloud', 'cloud'].map((k) => {
     const n = NEEDS[k], on = k === kind;
     return '<div class="bo-opt' + (on ? ' on' : '') + '"><div class="bo-opt-top"><span class="bo-kind-tag">' + (on ? 'Your choice' : 'Other option') + '</span>' +
-      '<b>' + n.title + '</b><span class="bo-opt-price">' + inr(PRICE[k][s]) + '<small> / month + GST</small></span>' +
+      '<b>' + n.title + '</b><span class="bo-opt-price">' + inr(PRICE[k][s]) + '<small> / month</small></span>' +
       '<span class="bo-soft">' + SIZE[s] + ' &middot; yearly = 10 months</span></div><p>' + n.line + '</p><p class="bo-opt-k">What you need</p><ul>' +
       n.needs.map((x) => '<li>' + x.replace('{T}', TASKS[s].toLocaleString('en-IN')) + '</li>').join('') + '</ul>' +
       (on ? '<span class="bo-opt-sel">&#10003; Selected</span>' : '<button type="button" class="btn ghost bo-switch" data-k="' + k + '">Switch to ' + (k === 'offcloud' ? 'own hardware' : 'Cloud') + '</button>') + '</div>';
@@ -1223,19 +1224,19 @@ async function renderRequest() {
   // 4 Dec 2026 (the owner: "show the details properly how much they will pay and how much they save and the time")
   renderCalc();
   const R = state.result || {}, cloud = state.kind === 'cloud', plan = PRICE[cloud ? 'cloud' : 'offcloud'][size()];
-  const gst = Math.round(plan * 0.18), hrsTxt = (R.hours || 0).toLocaleString('en-IN') + ' hours a month (about ' + Math.round((R.hours || 0) / 8) + ' staff days)';
+  const gst = 0, hrsTxt = (R.hours || 0).toLocaleString('en-IN') + ' hours a month (about ' + Math.round((R.hours || 0) / 8) + ' staff days)';
   const row = (k, v, cls) => '<div class="bo-prow' + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><span>' + v + '</span></div>';
   $('picked').innerHTML =
     '<p class="bo-ptitle"><b>' + officeName() + '</b> · ' + (cloud ? 'Cloud, we run it' : 'Off-Cloud, on your computer') + '</p>' +
     '<p class="bo-prooms">' + picked().map((k) => SR[k].name).join(' · ') + '</p>' +
     row('Free trial first', cloud ? '7 days online, up to 100 AI tasks' : '14 days on your computer', 'free') +
     row('Then your plan', SIZE[size()]) +
-    row('You pay', inr(plan) + ' / month + ' + inr(gst) + ' GST = <b>' + inr(plan + gst) + ' / month</b>') +
-    row('Or pay yearly', inr(plan * 10) + ' + GST a year <span class="bo-free">2 months free</span>') +
+    row('You pay', '<b>' + inr(plan) + ' / month</b> (no GST added yet)') +
+    row('Or pay yearly', inr(plan * 10) + ' a year <span class="bo-free">2 months free</span>') +
     row('Work the office takes over', inr(R.taken || 0) + ' / month of staff time') +
     (R.saving > 0 ? row('You save', '<b>' + inr(R.saving) + ' / month</b> (' + inr(R.saving * 12) + ' a year)', 'win') : '') +
     row('Time you get back', '<b>' + hrsTxt + '</b>', R.saving > 0 ? '' : 'win') +
-    '<p class="bo-small">From your numbers on step 5, before GST (GST is claimable as input credit if you are registered). ' +
+    '<p class="bo-small">From your numbers on step 5, ' +
     '<button type="button" class="bo-link bo-inline" id="toCalc">Change the numbers</button></p>';
   $('toCalc').onclick = () => show(5);
   if ($('reqDone').hidden === false) return;
@@ -1247,7 +1248,7 @@ async function renderRequest() {
   $('trialCard').innerHTML = '<p class="bo-trial-k">Your free trial</p><p class="bo-trial-big">' + days + ' days free</p>' +
     '<p class="bo-trial-sub">' + (cloud ? 'Cloud: online, nothing to install, up to 100 AI tasks.' : 'Off-Cloud: on one of your own computers, your data stays with you.') + '</p>' +
     '<ul><li>No payment details, no agreement, no NDA</li><li>We set it up with you on a short call; day 1 is that day</li>' +
-    '<li>Then ' + inr(plan) + ' a month + GST, cancel any time, or yearly with <span class="bo-free">2 months free</span></li>' +
+    '<li>Then ' + inr(plan) + ' a month, cancel any time, or yearly with <span class="bo-free">2 months free</span></li>' +
     '<li>Or stop at the end with no charge</li></ul>' +
     '<p class="bo-small">' + (session ? 'Fill the short form below and click <b>Start my free trial</b>.' : 'Step 1: sign in with Google. Step 2: a short form. Step 3: click <b>Start my free trial</b>.') +
     ' <button type="button" class="bo-link bo-inline" id="f-switch">Try ' + (cloud ? 'Off-Cloud, 14 days' : 'Cloud, 7 days') + ' instead</button></p>' +
