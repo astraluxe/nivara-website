@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="/icon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pricing · adris.tech - Office, Services, SKULL and bundles</title>
-<meta name="description" content="Every adris.tech price in one place: the free desktop, adris Office plans, adris Services (outreach, websites, software, content), SKULL security and bundles. In rupees and US dollars." />
+<meta name="description" content="Every adris.tech price in one place: the free desktop, adris Office plans, adris Services (outreach, websites, software, content), SKULL security, bundles and the Enterprise plan with custom software. In rupees and US dollars." />
 <link rel="canonical" href="https://adris.tech/pricing" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -124,6 +124,25 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
 @media (max-width: 640px) { .pr-web .op-c-row, .pr-x .op-c-row { grid-template-columns: 1fr; } .op-c-head { display: none; } }
 .fp-end { padding-top: clamp(64px, 9vw, 104px); padding-bottom: 40px; text-align: center; }
 .fp-end-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+/* 11 Dec 2026 (owner): bundles show what is inside, in numbers; Enterprise = Complete + a software team */
+.bd-plans { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1180px) { .bd-plans { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .bd-plans { grid-template-columns: 1fr; } }
+.bd-h { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 4px 0 10px; }
+.op-card .fp-list + .bd-h { margin-top: -8px; }
+.op-card .bd-h + .fp-list { margin-bottom: 18px; flex: 0 0 auto; }
+.fp-dark .bd-h { color: #b9a8ff; }
+.fp-dark .pr-ask, .fp-dark .pr-ask a { color: var(--on-dark-2); }
+.fp-dark .pr-ask a:hover { color: var(--on-dark); }
+.fp-dark .op-save.bd-save-dark { color: var(--on-dark-2); }
+.fp-dark .fp-list b, .fp-dark h3 { color: var(--on-dark); }
+.bd-h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; margin: 6px 0 8px; max-width: 760px; text-wrap: balance; }
+.bd-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule-strong); margin-top: 18px; }
+.bd-rooms div { background: var(--paper); padding: 14px 16px; font-size: 14px; line-height: 1.5; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#rooms .fp-sub, #software-rules .fp-sub { margin-left: 0; margin-right: 0; text-align: left; max-width: 760px; }
+.bd-rooms b { display: block; margin-bottom: 2px; }
+.bd-rooms span { color: var(--muted); }
+#rooms, #software-rules, #enterprise { scroll-margin-top: 80px; }
 </style>
 </head>
 <body>
@@ -278,52 +297,147 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
       <div>
         <p class="fp-ey">Bundles</p>
         <h2 id="bp-h">Your office, our services and SKULL together</h2>
-        <p class="fp-sub fp-sub-sm">Everything in one monthly plan, for less than buying each part. adris Office here is Off-Cloud; Cloud adds the difference.</p>
+        <p class="fp-sub fp-sub-sm">Everything in one monthly plan, for less than buying each part, with what you get each month in numbers. adris Office here is Off-Cloud; Cloud adds the difference. Enterprise adds your own software team.</p>
       </div>
       <div class="op-seg" role="group" aria-label="Currency"><button type="button" data-cur="inr" class="on">₹ India</button><button type="button" data-cur="usd">$ International</button></div>
     </div>
-    <div class="op-plans pr-3">
+    <div class="op-plans bd-plans">
       <article class="op-card">
         <div class="fp-tag">Launch</div>
         <h3>Office and a website</h3>
         <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹12,999" data-usd="$249">₹12,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <p class="bd-h">adris Office Starter</p>
         <ul class="fp-list">
-          <li>adris Office Starter</li>
-          <li>Website Growth, with the setup free</li>
-          <li class="cur" data-inr="You save ₹999 a month and ₹7,999 setup" data-usd="You save $29 a month and $799 setup">You save ₹999 a month and ₹7,999 setup</li>
+          <li>Front desk + up to <b>3 rooms</b> you pick from the list below</li>
+          <li>1 person approving, 1 mailbox</li>
+          <li>Off-Cloud: your own AI, no task limit from us. Cloud: 1,500 AI tasks a month</li>
+          <li>Support in 2 working days</li>
         </ul>
+        <p class="bd-h">Website Growth, setup free</p>
+        <ul class="fp-list">
+          <li>Hosting, SSL and backups on your domain</li>
+          <li>Booking or ordering links, WhatsApp and tap to call</li>
+          <li>A monthly report of visits, calls and bookings</li>
+          <li>Google Business profile kept in sync, up to <b>5 changes a month</b></li>
+        </ul>
+        <p class="op-save cur" data-inr="You save ₹999 a month and ₹7,999 setup" data-usd="You save $29 a month and $799 setup">You save ₹999 a month and ₹7,999 setup</p>
         <a href="/buy?item=bundle-launch" class="btn btn-ghost">Buy Launch</a>
         <span class="pr-ask">Questions? <a href="/contact?type=custom_build&amp;for=bundle-launch">Talk to us</a></span>
       </article>
-      <article class="op-card op-mid">
+      <article class="op-card">
         <div class="fp-tag">Grow</div>
         <h3>Office, website and posts</h3>
         <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹23,999" data-usd="$499">₹23,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <p class="bd-h">adris Office Growth</p>
         <ul class="fp-list">
-          <li>adris Office Growth</li>
-          <li>Website Growth, with the setup free</li>
-          <li>8 posts a month</li>
-          <li class="cur" data-inr="You save ₹3,398 a month" data-usd="You save $78 a month">You save ₹3,398 a month</li>
+          <li>Front desk + <b>4 to 6 rooms</b> you pick</li>
+          <li>3 people approving, 3 mailboxes</li>
+          <li>Off-Cloud: no task limit from us. Cloud: 5,000 AI tasks a month</li>
+          <li>Support in 1 working day</li>
         </ul>
+        <p class="bd-h">Website Growth, setup free</p>
+        <ul class="fp-list">
+          <li>Everything in Launch's website: hosting, bookings, monthly report, up to 5 changes a month</li>
+        </ul>
+        <p class="bd-h">Content</p>
+        <ul class="fp-list">
+          <li><b>8 posts a month</b> made from your real product and photos</li>
+          <li>Every picture checked before it reaches you</li>
+        </ul>
+        <p class="op-save cur" data-inr="You save ₹3,398 a month" data-usd="You save $78 a month">You save ₹3,398 a month</p>
         <a href="/buy?item=bundle-grow" class="btn btn-ghost">Buy Grow</a>
         <span class="pr-ask">Questions? <a href="/contact?type=custom_build&amp;for=bundle-grow">Talk to us</a></span>
       </article>
-      <article class="op-card fp-dark">
+      <article class="op-card op-mid">
         <div class="fp-tag">Complete</div>
-        <h3>All three: Office, Services and SKULL</h3>
+        <h3>Office, Services and SKULL</h3>
         <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹49,999" data-usd="$1,299">₹49,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
+        <p class="bd-h">adris Office Growth + Website Growth</p>
         <ul class="fp-list">
-          <li>adris Office Growth and Website Growth</li>
-          <li>8 posts and 4 short videos a month</li>
-          <li>We find clients for you every month</li>
-          <li>SKULL care all year</li>
-          <li class="cur" data-inr="You save over ₹10,000 a month" data-usd="You save over $300 a month">You save over ₹10,000 a month</li>
+          <li>Front desk + <b>4 to 6 rooms</b>, 3 people approving, 3 mailboxes</li>
+          <li>Your website with setup free and up to 5 changes a month</li>
         </ul>
-        <a href="/buy?item=bundle-complete" class="btn fp-cta-light">Buy Complete</a>
+        <p class="bd-h">Content</p>
+        <ul class="fp-list">
+          <li><b>8 posts and 4 short videos</b> a month</li>
+        </ul>
+        <p class="bd-h">We find clients for you</p>
+        <ul class="fp-list">
+          <li>Up to <b>400 companies a month</b> researched, with the person who decides</li>
+          <li>First emails and follow-ups; you approve every one</li>
+          <li>Replies sorted by interest, meetings booked in your calendar</li>
+        </ul>
+        <p class="bd-h">SKULL care, all year</p>
+        <ul class="fp-list">
+          <li>A full security check <b>every quarter</b></li>
+          <li>A watch for leaked keys and passwords, with alerts; help with every fix</li>
+        </ul>
+        <p class="op-save cur" data-inr="You save over ₹10,000 a month" data-usd="You save over $300 a month">You save over ₹10,000 a month</p>
+        <a href="/buy?item=bundle-complete" class="btn fp-cta">Buy Complete</a>
         <span class="pr-ask">Questions? <a href="/contact?type=custom_build&amp;for=bundle-complete">Talk to us</a></span>
+      </article>
+      <article class="op-card fp-dark" id="enterprise">
+        <div class="fp-tag">Enterprise</div>
+        <h3>Complete + your own software team</h3>
+        <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="from ₹1,49,999" data-usd="Quoted">from ₹1,49,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="on request">/ month + GST</span></div>
+        <p class="fp-desc">For hospital and diagnostics chains, manufacturers, distributors and other firms with many branches or teams.</p>
+        <p class="bd-h">Everything in Complete</p>
+        <ul class="fp-list">
+          <li>Office, website, content, client finding and SKULL care</li>
+        </ul>
+        <p class="bd-h">Custom software built for you</p>
+        <ul class="fp-list">
+          <li>Up to <b>4 software modules a year</b>, built for your own processes</li>
+          <li><b>1 module in build at a time</b>; the next starts when you accept the last</li>
+          <li>Android, Windows or web, on your servers or ours</li>
+          <li>Every module kept running and fixed while the plan runs</li>
+        </ul>
+        <p class="op-save bd-save-dark">Price fixed in writing after a free scoping call</p>
+        <a href="/contact?type=custom_build&amp;for=bundle-enterprise" class="btn fp-cta fp-cta-light">Book a scoping call</a>
+        <span class="pr-ask"><a href="#software-rules">How the software builds work</a></span>
       </article>
     </div>
     <p class="op-line cur" data-inr="Add SKULL care to Launch or Grow for ₹30,000 a year, 25% off." data-usd="Add SKULL care to Launch or Grow for $749 a year, 25% off.">Add SKULL care to Launch or Grow for ₹30,000 a year, 25% off.</p>
+
+    <div class="op-sub" id="rooms">
+      <p class="fp-ey">The rooms you can pick</p>
+      <p class="fp-sub fp-sub-sm">A room is one job your office does every day. The front desk is always included; your plan sets how many more rooms you pick.</p>
+      <div class="bd-rooms">
+        <div><b>Front desk</b><span>One Inbox where you approve everything, also on your phone. Always included.</span></div>
+        <div><b>Enquiries</b><span>Every enquiry answered and quoted the same day. You approve each one.</span></div>
+        <div><b>Follow-ups</b><span>No lead, quotation or payment reminder forgotten.</span></div>
+        <div><b>WhatsApp or Discord</b><span>Customer questions answered; your staff only approve.</span></div>
+        <div><b>Orders</b><span>Every order tracked from PO to delivery; customers told where it is.</span></div>
+        <div><b>Accounts</b><span>GST invoices, payments due and monthly statements.</span></div>
+        <div><b>Tenders</b><span>Every GeM bid for your categories becomes a card, and the office reads the whole document.</span></div>
+        <div><b>Purchase</b><span>Supplier quotes collected and compared.</span></div>
+        <div><b>Reports</b><span>A Monday report on WhatsApp or Discord: sales, pending, collections.</span></div>
+        <div><b>New buyers</b><span>Buyers in your trade found and first emails drafted for their decision makers.</span></div>
+        <div><b>Proposals</b><span>Proposals, short decks and agreements drafted from what was agreed.</span></div>
+        <div><b>Meetings</b><span>Google Meet booked at a time that suits both, reminders and notes saved.</span></div>
+        <div><b>Marketing</b><span>LinkedIn posts and articles drafted every week from your own work.</span></div>
+        <div><b>Email security</b><span>Your company email set-up checked every week; fake invoices and phishing flagged.</span></div>
+      </div>
+      <p class="op-note">An AI task is one piece of work, such as one reply drafted or one quote read. <a href="#ai-task">What counts as a task</a>.</p>
+    </div>
+
+    <div class="op-sub" id="software-rules">
+      <p class="fp-ey">Enterprise software &middot; how it works</p>
+      <h2 class="bd-h2">Software built for your business, the way large IT firms do it, sized for you</h2>
+      <p class="fp-sub fp-sub-sm">For example (each of these would be one module): a patient appointment and token desk for every branch, lab reports sent to patients, pharmacy stock across branches, doctor rotas, purchase approvals, or one dashboard over all your data.</p>
+      <div class="op-rows">
+        <div class="op-row"><b>What a module is</b><span>One working piece of software for one process, used by your own staff: its screens, its users and roles, its data and one connection to a system you already use. About 4 to 6 weeks of build.</span></div>
+        <div class="op-row"><b>How many</b><span>Up to 4 modules a year on the Enterprise plan, built one at a time. Modules you do not start in a plan year do not carry into the next. Need more, or two at once? Each extra module is quoted on its own (about &#8377;48,000 for the first year).</span></div>
+        <div class="op-row"><b>Before we build</b><span>A free scoping call, then a written scope for the module: screens, users, data, what it connects to and the tests it must pass. You sign it before any build starts.</span></div>
+        <div class="op-row"><b>While we build</b><span>A demo every week on your own sample data. Small changes inside the signed scope are included. A new feature becomes the next module, or is quoted before we do it.</span></div>
+        <div class="op-row"><b>Accepting it</b><span>You test it on your data. It counts as delivered only when you accept it in writing; the next module starts after that.</span></div>
+        <div class="op-row"><b>Where it runs</b><span>On your own servers, in our cloud in India, or as Android and Windows apps. Your data stays yours.</span></div>
+        <div class="op-row"><b>Code ownership</b><span>Who owns the code is written into the agreement before the first module starts. Full ownership of the code is available.</span></div>
+        <div class="op-row"><b>Hospitals and health data</b><span>Patient data is handled under India's DPDP Act, with an NDA and a data agreement signed first. Our software runs operations (appointments, reports, stock, staff); it does not make medical decisions.</span></div>
+        <div class="op-row"><b>After delivery</b><span>Every module is kept running and fixed while your plan runs. If you leave, yearly care for your modules is available at 40% of their first-year price.</span></div>
+      </div>
+      <p class="op-line">Just one piece of software, without a plan? <a href="#services-prices">Custom software starts at &#8377;35,000 per project</a>.</p>
+    </div>
   </section>
 
   <section class="wrap" id="desktop" aria-label="Options">
