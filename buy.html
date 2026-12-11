@@ -109,7 +109,7 @@
 
     <section id="problem" class="hide">
       <p class="msg" id="problem-msg" style="color:var(--bad);line-height:1.55"></p>
-      <a class="btn" href="/buy">See everything you can buy</a>
+      <a class="btn" id="problem-go" href="/buy">See everything you can buy</a>
     </section>
 
     <p class="foot">UPI, cards and net banking through Razorpay, shown as adris.tech. We never see your card or UPI PIN.<br />
@@ -136,6 +136,7 @@
   function listAll(prices) {
     var box = $("list"), seen = {};
     prices.forEach(function (p) {
+      if (p.plan.indexOf("test-") === 0) return;          // the owner's own test item is never listed
       var g = group(p.plan);
       if (!seen[g]) { var s = document.createElement("div"); s.className = "group"; var h = document.createElement("h2"); h.textContent = g; s.appendChild(h); box.appendChild(s); seen[g] = s; }
       var row = document.createElement("div"); row.className = "row";
@@ -161,7 +162,7 @@
     var b = document.createElement("b"); b.textContent = "You pay today: " + rupees(first);
     $("today").appendChild(b);
     if (p.setup_paise) $("today").appendChild(document.createTextNode(" (one-time setup " + rupees(p.setup_paise) + " and the first " + (p.period === "year" ? "year" : "month") + " " + rupees(p.amount_paise) + ")"));
-    $("today").appendChild(document.createTextNode(". This is the full amount."));
+    $("today").appendChild(document.createTextNode(p.gst_pct > 0 ? ". Includes " + p.gst_pct + "% GST." : ". This is the full amount; no GST is charged on it."));
     var after = "After you pay, we email you within one working day to start.";
     if (p.plan.indexOf("office-") === 0) after += " Want to try first? The office has a free trial: build your office.";
     if (p.plan.indexOf("web-") === 0) after += " You see your site before it goes live.";
@@ -188,6 +189,10 @@
     var prices = r.prices || [];
     if (!item) return listAll(prices);
     var p = prices.filter(function (x) { return x.plan === item; })[0];
+    if (!p && (item.indexOf("office-cloud-") === 0 || item === "ai-topup")) {
+      $("problem-msg").textContent = "adris Office Cloud is by request for now. Request access and we reply within one working day.";
+      $("problem-go").href = "/build"; $("problem-go").textContent = "Request Cloud access"; return show("problem");
+    }
     if (!p) return problem("This item is not for sale any more, or the link is wrong. Here is everything you can buy.");
     showOne(p);
   }).catch(function () { problem("Payments are busy right now. Please try again in a minute."); });

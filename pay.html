@@ -121,7 +121,8 @@
     if (!i.rp_id || !i.key_id) return problem("Payments are busy right now. Please try again in a minute.", true);
     $("plan").textContent = i.label;
     $("kind-label").textContent = i.period === "once" ? "One payment" : "Subscription";
-    $("price").textContent = rupees(i.amount_paise) + (i.period === "month" ? " / month" : i.period === "year" ? " / year" : "");
+    $("price").textContent = rupees(i.amount_paise) + (i.period === "month" ? " / month" : i.period === "year" ? " / year" : "")
+      + (i.gst_pct > 0 ? " incl. " + i.gst_pct + "% GST" : "");
     if (i.app === "services") {                  // 11 Dec 2026: the adris.tech/pricing items
       $("kind-label").textContent = i.period === "once" ? "One payment" : i.period === "month" ? "Monthly plan" : "Yearly plan";
       $("terms").textContent = (i.setup_paise ? "Today: " + rupees(i.amount_paise + i.setup_paise) + ", with the one-time setup of " + rupees(i.setup_paise) + ". " : "")
