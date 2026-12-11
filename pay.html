@@ -52,6 +52,7 @@
     <p class="price" id="price"></p>
     <p class="sub" id="terms"></p>
     <button id="pay" type="button">Pay securely</button>
+    <p class="foot hide" id="gpay-note">On a phone, choose PhonePe or Paytm for AutoPay. Google Pay cannot set up AutoPay from a phone browser; to use Google Pay, open this page on a computer and scan the QR code.</p>
     <p class="foot">UPI, cards and net banking through Razorpay. adris.tech never sees your card or UPI PIN.</p>
   </section>
 
@@ -129,6 +130,7 @@
         + (i.period === "once"
           ? "Your UPI app may show it as AutoPay: it is set to a single payment and ends by itself, so nothing is charged again."
           : "Renews by itself. To stop it, write to support@adris.tech and nothing more is charged after the paid period.");
+      gpayNote();
       return show("buy");
     }
     $("terms").textContent = i.period === "once"
@@ -138,6 +140,7 @@
       : i.founding
         ? "Founding price for the first year. It renews at the normal yearly price; cancel any time in the app."
         : "Renews by itself. Cancel any time in the app; Pro stays until the end of the paid period.";
+    gpayNote();
     show("buy");
   }
 
@@ -152,6 +155,14 @@
       }
       finished(i);
     }).catch(function () { setTimeout(function () { checkAfterPay(tries - 1); }, 3000); });
+  }
+
+  // 12 Dec 2026: Razorpay's docs (subscriptions/supported-banks-apps): on Standard Checkout, Google Pay does NOT
+  // support UPI AutoPay intent from a mobile browser (PhonePe and Paytm do; QR works for any app). The owner's GPay
+  // showed "Oops! something went wrong" exactly there.
+  function gpayNote() {
+    if (info && info.kind === "subscription" && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))
+      $("gpay-note").classList.remove("hide");
   }
 
   function open() {
