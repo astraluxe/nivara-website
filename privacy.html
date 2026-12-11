@@ -198,7 +198,7 @@ document.getElementById('navHam').addEventListener('click', function() {
 <section style="padding:0 0 clamp(72px,8vw,120px);">
   <div class="wrap">
     <div class="legal-wrap">
-      <p class="legal-meta">Last updated: 4 December 2026 · Effective immediately · Bengaluru, India</p>
+      <p class="legal-meta">Last updated: 11 December 2026 · Changes apply to new customers now and to existing customers from 25 December 2026 · Bengaluru, India</p>
       <p class="legal-intro">adris.tech ("we", "us", "our") runs the adris.tech website, adris Office and the free Adris desktop app. This policy explains what personal data we collect, why, how long we keep it, and how you can control it.</p>
 
       <h2>1. Who we are</h2>
@@ -222,7 +222,7 @@ document.getElementById('navHam').addEventListener('click', function() {
       <p>The free App stores its data <strong>on your device</strong>: agent conversations and memory, workflows, code projects and file paths, Vault (DNS) settings, downloaded models, and API keys (in your operating system's keychain). Its AI requests go directly from your device to the provider you connect, or run on a model on your own computer; they do not pass through adris.tech servers.</p>
 
       <h3>2e. Payment and billing data</h3>
-      <p>adris Office subscriptions, pilots and licences are invoiced with GST and paid by UPI or bank transfer. We keep the invoice and payment records (company name, address, GSTIN, amounts, dates, payment references). We never see card numbers, UPI PINs or bank passwords. Payments made for the App before 2 October 2026 were processed by Razorpay.</p>
+      <p>Payments for plans, services, apps and licences are processed by <strong>Razorpay</strong> (one-time payments, and UPI AutoPay mandates for monthly or yearly plans), or made by bank transfer. Razorpay handles your card, UPI or bank details under its own terms; we never see card numbers, UPI PINs or bank passwords. We keep the invoice and payment records (name, company, email, phone, address, GSTIN, amounts, dates, payment and mandate references) as tax law requires.</p>
 
       <h3>2f. Messages, calls and meetings</h3>
       <p>When you write to us by email or WhatsApp, or book a call or Google Meet, we keep the conversation and the contact details you used, to answer you and to follow up on your request. You can ask us to stop at any time.</p>
@@ -230,7 +230,14 @@ document.getElementById('navHam').addEventListener('click', function() {
       <h3>2g. Website analytics</h3>
       <p>Our website may use privacy-respecting analytics (no advertising cookies, no fingerprinting, no cross-site tracking): aggregate page views and referral sources only.</p>
 
-      <h3>2h. Sales partner applications</h3>
+      <h3>2h. Software we build for you</h3>
+      <ul>
+        <li>For custom builds and the Enterprise plan we use the data you give us only to build, test and support your software. We ask for sample or masked data wherever it is enough.</li>
+        <li><strong>Patient and other sensitive data</strong> (for example from a hospital or diagnostics chain) is handled only after an NDA and a data processing agreement are signed, is kept in India, is seen only by the people working on your module, and is returned or deleted when the work or the plan ends, as that agreement says.</li>
+        <li>When we show or offer an app on <a href="/apps">adris.tech/apps</a>, it never contains your data, your customers' or patients' data, or your name and branding. We name you only with your written consent.</li>
+      </ul>
+
+      <h3>2i. Sales partner applications</h3>
       <p>If you apply to become a sales partner, we store your name, email, company, website and the details you give, to review the application and run the partnership.</p>
 
       <h2>3. How we use your data</h2>
@@ -248,6 +255,7 @@ document.getElementById('navHam').addEventListener('click', function() {
       <p>Only these service providers, only to run the service:</p>
       <ul>
         <li><strong>Supabase</strong> - accounts, sign-in and website requests (AWS ap-south-1, Mumbai)</li>
+        <li><strong>Razorpay</strong> - payments and UPI AutoPay mandates</li>
         <li><strong>Google</strong> - Google sign-in; the Gemini API to draft text in Cloud offices; Google Meet / Calendar for meetings you book</li>
         <li><strong>Vercel</strong> - hosting of this website</li>
         <li><strong>Meta (WhatsApp Business)</strong> - WhatsApp messages you exchange with us</li>
