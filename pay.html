@@ -58,7 +58,7 @@
   <section id="done" class="hide">
     <p class="msg" id="done-msg"></p>
     <a class="btn" id="back" href="#">Back to the app</a>
-    <p class="foot">If the app still shows the old plan, tap "Check my plan again" in it.</p>
+    <p class="foot" id="app-foot">If the app still shows the old plan, tap "Check my plan again" in it.</p>
   </section>
 
   <section id="problem" class="hide">
@@ -103,21 +103,33 @@
     line.className = i.status === "active" ? "ok" : "";
     line.textContent = i.message || "Done.";
     $("done-msg").appendChild(line);
-    $("back").textContent = "Back to " + appName();
-    $("back").href = i.app + "://";
+    var svc = i.app === "services";              // bought on adris.tech/buy, not in an app
+    $("back").textContent = svc ? "Back to adris.tech" : "Back to " + appName();
+    $("back").href = svc ? "/" : i.app + "://";
+    $("app-foot").classList.toggle("hide", svc);
     show("done");
   }
 
   function render(i) {
     info = i;
     if (i.status !== "pending") {
-      if (i.status === "failed") return problem("This payment link has expired. Open the app and choose your plan again.", false);
+      if (i.status === "failed") return problem(i.app === "services"
+        ? "This payment link has expired. Nothing was charged. Choose the item again on adris.tech/buy."
+        : "This payment link has expired. Open the app and choose your plan again.", false);
       return finished(i);
     }
     if (!i.rp_id || !i.key_id) return problem("Payments are busy right now. Please try again in a minute.", true);
     $("plan").textContent = i.label;
     $("kind-label").textContent = i.period === "once" ? "One payment" : "Subscription";
     $("price").textContent = rupees(i.amount_paise) + (i.period === "month" ? " / month" : i.period === "year" ? " / year" : "");
+    if (i.app === "services") {                  // 11 Dec 2026: the adris.tech/pricing items
+      $("kind-label").textContent = i.period === "once" ? "One payment" : i.period === "month" ? "Monthly plan" : "Yearly plan";
+      $("terms").textContent = (i.setup_paise ? "Today: " + rupees(i.amount_paise + i.setup_paise) + ", with the one-time setup of " + rupees(i.setup_paise) + ". " : "")
+        + (i.period === "once"
+          ? "Your UPI app may show it as AutoPay: it is set to a single payment and ends by itself, so nothing is charged again."
+          : "Renews by itself. To stop it, write to support@adris.tech and nothing more is charged after the paid period.");
+      return show("buy");
+    }
     $("terms").textContent = i.period === "once"
       ? (i.kind === "subscription"
         ? "One payment, Pro on your devices for life. Your UPI app may show it as AutoPay: it is set to a single payment, ends by itself after it, and nothing is ever charged again."

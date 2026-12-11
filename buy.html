@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Buy · adris.tech</title>
+<meta name="description" content="Buy adris Office plans, websites and services at the prices on adris.tech/pricing. Pay by UPI, card or net banking." />
+<meta name="robots" content="noindex, follow" />
+<link rel="icon" type="image/png" href="/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!--
+  11 Dec 2026: the BUY page for everything with a fixed price on adris.tech/pricing (questions and custom quotes stay on
+  /contact - a different page on purpose). adris.tech/buy?item=<plan> shows one item; /buy alone lists all of them.
+  Prices come live from the app-billing server (app "services"), so this page never holds a price of its own.
+  "Continue to payment" makes the purchase on the server and goes to adris.tech/pay, which opens Razorpay as adris.tech.
+-->
+<style>
+  :root { --ink:#0b0b0c; --mute:#6b6f76; --line:#e7e7ea; --bg:#f6f6f7; --ok:#1e7a3c; --bad:#b3261e; --accent:#7C5CFF; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Space Grotesk",system-ui,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:720px; margin:0 auto; padding:16px; }
+  .top a { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; border:1px solid var(--line);
+           background:#fff; color:var(--ink); text-decoration:none; font-size:14px; font-weight:500; }
+  .top a:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  main { max-width:720px; margin:0 auto; padding:8px 16px 48px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px 24px; box-shadow:0 8px 30px rgba(0,0,0,.05); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; margin-bottom:20px; }
+  .brand img { width:34px; height:34px; border-radius:8px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 8px; font-weight:600; text-wrap:balance; }
+  .lead { color:var(--mute); font-size:15px; line-height:1.55; margin:0 0 24px; text-wrap:pretty; }
+  .label { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 6px; }
+  .plan { font-size:21px; font-weight:600; margin:0 0 4px; }
+  .price { font-size:30px; font-weight:700; margin:10px 0 2px; }
+  .sub { color:var(--mute); font-size:14px; margin:0 0 6px; line-height:1.55; }
+  .today { margin:14px 0 22px; padding:12px 14px; border-radius:10px; background:var(--bg); font-size:15px; line-height:1.5; }
+  .today b { font-weight:600; }
+  form { display:grid; gap:14px; }
+  label.f { display:grid; gap:6px; font-size:14px; font-weight:500; }
+  label.f span.opt { color:var(--mute); font-weight:400; }
+  input[type=text], input[type=email], input[type=tel], textarea { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px;
+           font:400 16px "Space Grotesk",system-ui,sans-serif; color:var(--ink); background:#fff; }
+  textarea { min-height:84px; resize:vertical; }
+  .agree { display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; color:var(--mute); }
+  .agree input { margin-top:3px; width:18px; height:18px; flex:none; }
+  .agree a, .foot a, .note a { color:var(--ink); }
+  button, .btn { display:block; width:100%; padding:15px; border:0; border-radius:10px; background:var(--ink); color:#fff;
+           font:600 16px "Space Grotesk",system-ui,sans-serif; cursor:pointer; text-align:center; text-decoration:none;
+           transition:transform .3s cubic-bezier(.22,1,.36,1), opacity .3s cubic-bezier(.22,1,.36,1); }
+  button:hover, .btn:hover { opacity:.9; } button:active, .btn:active { transform:scale(.98); }
+  button[disabled] { opacity:.5; cursor:default; }
+  .err { color:var(--bad); font-size:14px; line-height:1.5; margin:0; min-height:0; }
+  .note { margin-top:18px; font-size:14px; line-height:1.55; color:var(--mute); }
+  .foot { margin-top:20px; font-size:12px; color:var(--mute); line-height:1.6; text-align:center; }
+  .hide { display:none !important; }
+  .skip { position:absolute; left:-9999px; top:8px; background:#fff; padding:8px 12px; border-radius:8px; }
+  .skip:focus { left:16px; z-index:10; }
+  .group { margin:0 0 26px; }
+  .group h2 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; font-weight:600; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0; border-top:1px solid var(--line); }
+  .row:last-child { border-bottom:1px solid var(--line); }
+  .row .n { font-size:15px; line-height:1.4; }
+  .row .p { color:var(--mute); font-size:13px; margin-top:2px; }
+  .row a { flex:none; padding:9px 14px; border-radius:10px; background:var(--ink); color:#fff; text-decoration:none; font-weight:600; font-size:14px; }
+  .sk { height:16px; border-radius:6px; background:linear-gradient(90deg,#eee,#f6f6f6,#eee); margin:10px 0; }
+  @media (prefers-reduced-motion: reduce) { button, .btn { transition:none; } }
+</style>
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<div class="top">
+  <a href="/"><svg viewBox="0 0 26 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/><path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="currentColor"/></svg>adris.tech home</a>
+  <a href="/pricing">All prices</a>
+</div>
+<main id="content" aria-live="polite">
+  <div class="card">
+    <div class="brand"><img src="/icon.png" alt="adris.tech logo" /> adris.tech</div>
+
+    <section id="loading"><div class="sk" style="width:60%"></div><div class="sk" style="width:35%;height:28px"></div><div class="sk"></div><div class="sk" style="width:80%"></div></section>
+
+    <!-- one item -->
+    <section id="one" class="hide">
+      <p class="label" id="kind">Your purchase</p>
+      <p class="plan" id="plan"></p>
+      <p class="price" id="price"></p>
+      <p class="sub" id="terms"></p>
+      <div class="today" id="today"></div>
+      <form id="form" novalidate>
+        <label class="f">Your name <input type="text" name="name" autocomplete="name" required maxlength="80" /></label>
+        <label class="f">Business name <span class="opt">(optional)</span><input type="text" name="company" autocomplete="organization" maxlength="120" /></label>
+        <label class="f">Email <span class="opt">(the receipt goes here)</span><input type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+        <label class="f">Mobile number <span class="opt">(10 digits, India)</span><input type="tel" name="phone" autocomplete="tel" inputmode="numeric" required maxlength="14" /></label>
+        <label class="f">Anything we should know <span class="opt">(optional)</span><textarea name="note" maxlength="500"></textarea></label>
+        <label class="agree"><input type="checkbox" name="agree" required /> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button id="go" type="submit">Continue to payment</button>
+      </form>
+      <p class="note" id="after"></p>
+      <p class="note">A question before you buy? <a href="/contact">Talk to us on the contact page</a>.</p>
+    </section>
+
+    <!-- everything -->
+    <section id="all" class="hide">
+      <h1>Buy from adris.tech</h1>
+      <p class="lead">Everything here has a fixed price, so you can buy it now. For a custom quote (outreach, software, security checks), use the <a href="/contact" style="color:var(--ink)">contact page</a> instead.</p>
+      <div id="list"></div>
+    </section>
+
+    <section id="problem" class="hide">
+      <p class="msg" id="problem-msg" style="color:var(--bad);line-height:1.55"></p>
+      <a class="btn" href="/buy">See everything you can buy</a>
+    </section>
+
+    <p class="foot">UPI, cards and net banking through Razorpay, shown as adris.tech. We never see your card or UPI PIN.<br />
+      Questions? <a href="mailto:support@adris.tech">support@adris.tech</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+  </div>
+</main>
+<script>
+(function () {
+  var API = "https://xkkqcqsacgdrfwbwdqsp.supabase.co/functions/v1/app-billing";
+  var $ = function (x) { return document.getElementById(x); };
+  var item = (new URLSearchParams(location.search).get("item") || "").toLowerCase();
+  var GROUPS = [["office-", "adris Office plans"], ["bundle-", "Bundles"], ["pilot", "adris Office"], ["ai-topup", "adris Office"],
+    ["addon-", "Add-ons for your office"], ["content-", "Posts and short videos"], ["web-", "Websites"], ["extra-", "Small extras for shops, clinics and restaurants"]];
+  function group(plan) { for (var i = 0; i < GROUPS.length; i++) if (plan.indexOf(GROUPS[i][0]) === 0) return GROUPS[i][1]; return "Other"; }
+  function rupees(p) { return "₹" + (p / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
+  function per(p) { return p.period === "month" ? " / month" : p.period === "year" ? " / year" : " one time"; }
+  function show(w) { ["loading", "one", "all", "problem"].forEach(function (s) { $(s).classList.toggle("hide", s !== w); }); }
+  function problem(t) { $("problem-msg").textContent = t; show("problem"); }
+  function call(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "busy"); return j; }); });
+  }
+
+  function listAll(prices) {
+    var box = $("list"), seen = {};
+    prices.forEach(function (p) {
+      var g = group(p.plan);
+      if (!seen[g]) { var s = document.createElement("div"); s.className = "group"; var h = document.createElement("h2"); h.textContent = g; s.appendChild(h); box.appendChild(s); seen[g] = s; }
+      var row = document.createElement("div"); row.className = "row";
+      var t = document.createElement("div"); var n = document.createElement("div"); n.className = "n"; n.textContent = p.label;
+      var pr = document.createElement("div"); pr.className = "p"; pr.textContent = rupees(p.amount_paise) + per(p) + (p.setup_paise ? " · setup " + rupees(p.setup_paise) : "");
+      t.appendChild(n); t.appendChild(pr);
+      var a = document.createElement("a"); a.href = "/buy?item=" + encodeURIComponent(p.plan); a.textContent = "Buy"; a.setAttribute("aria-label", "Buy " + p.label);
+      row.appendChild(t); row.appendChild(a); seen[g].appendChild(row);
+    });
+    show("all");
+  }
+
+  function showOne(p) {
+    document.title = p.label + " · Buy · adris.tech";
+    $("kind").textContent = p.period === "once" ? "One payment" : p.period === "month" ? "Monthly plan" : "Yearly plan";
+    $("plan").textContent = p.label;
+    $("price").textContent = rupees(p.amount_paise) + (p.period === "once" ? "" : per(p));
+    var first = p.amount_paise + (p.setup_paise || 0);
+    $("terms").textContent = p.period === "once"
+      ? "Paid once. Your UPI app may show it as AutoPay: it is set to a single payment and ends by itself, so nothing is charged again."
+      : "Renews by itself through UPI AutoPay or your card. To stop it, write to support@adris.tech and nothing more is charged after the paid period.";
+    $("today").innerHTML = "";
+    var b = document.createElement("b"); b.textContent = "You pay today: " + rupees(first);
+    $("today").appendChild(b);
+    if (p.setup_paise) $("today").appendChild(document.createTextNode(" (one-time setup " + rupees(p.setup_paise) + " and the first " + (p.period === "year" ? "year" : "month") + " " + rupees(p.amount_paise) + ")"));
+    $("today").appendChild(document.createTextNode(". This is the full amount."));
+    var after = "After you pay, we email you within one working day to start.";
+    if (p.plan.indexOf("office-") === 0) after += " Want to try first? The office has a free trial: build your office.";
+    if (p.plan.indexOf("web-") === 0) after += " You see your site before it goes live.";
+    $("after").textContent = after;
+    if (p.plan.indexOf("office-") === 0) { var l = document.createElement("a"); l.href = "/build"; l.textContent = " Build your office"; $("after").appendChild(l); }
+    show("one");
+    $("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target, err = $("err");
+      var name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.replace(/[\s-]/g, "");
+      if (name.length < 2) { err.textContent = "Please enter your name."; return f.name.focus(); }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { err.textContent = "Please enter a valid email. The receipt goes there."; return f.email.focus(); }
+      if (!/^(\+91)?[6-9]\d{9}$/.test(phone)) { err.textContent = "Please enter a 10 digit Indian mobile number."; return f.phone.focus(); }
+      if (!f.agree.checked) { err.textContent = "Please tick the box to agree to the Terms."; return f.agree.focus(); }
+      err.textContent = ""; $("go").disabled = true; $("go").textContent = "Opening the payment page...";
+      call({ action: "checkout", app: "services", plan: p.plan, name: name, company: f.company.value.trim(), email: email, phone: phone,
+             note: f.note.value.trim(), install_id: "" })
+        .then(function (r) { if (!r.pay_url) throw new Error("Payments are busy right now. Please try again in a minute."); location.href = r.pay_url; })
+        .catch(function (x) { err.textContent = x.message === "busy" ? "Payments are busy right now. Please try again in a minute." : x.message; $("go").disabled = false; $("go").textContent = "Continue to payment"; });
+    });
+  }
+
+  call({ action: "prices", app: "services" }).then(function (r) {
+    var prices = r.prices || [];
+    if (!item) return listAll(prices);
+    var p = prices.filter(function (x) { return x.plan === item; })[0];
+    if (!p) return problem("This item is not for sale any more, or the link is wrong. Here is everything you can buy.");
+    showOne(p);
+  }).catch(function () { problem("Payments are busy right now. Please try again in a minute."); });
+})();
+</script>
+</body>
+</html>

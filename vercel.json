@@ -125,6 +125,10 @@
       "destination": "/pay.html"
     },
     {
+      "source": "/buy",
+      "destination": "/buy.html"
+    },
+    {
       "source": "/office",
       "destination": "/office.html"
     },
