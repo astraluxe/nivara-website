@@ -131,7 +131,10 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
 .bd-h { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 4px 0 10px; }
 .op-card .fp-list + .bd-h { margin-top: -8px; }
 .op-card .bd-h + .fp-list { margin-bottom: 18px; flex: 0 0 auto; }
-.fp-dark .bd-h { color: #b9a8ff; }
+.bd-from { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 16px; }
+.bd-src { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.bd-o { color: #7C5CFF; } .bd-s { color: #E8590C; } .bd-k { color: #E03131; }
+.fp-dark .bd-o { color: #b9a8ff; } .fp-dark .bd-s { color: #ff8a4c; } .fp-dark .bd-k { color: #ff6b6b; }
 .fp-dark .pr-ask, .fp-dark .pr-ask a { color: var(--on-dark-2); }
 .fp-dark .pr-ask a:hover { color: var(--on-dark); }
 .fp-dark .op-save.bd-save-dark { color: var(--on-dark-2); }
@@ -306,14 +309,15 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
         <div class="fp-tag">Launch</div>
         <h3>Office and a website</h3>
         <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹12,999" data-usd="$249">₹12,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
-        <p class="bd-h">adris Office Starter</p>
+        <p class="bd-from"><span class="bd-src bd-o">adris Office</span><span class="bd-src bd-s">adris Services</span></p>
+        <p class="bd-h bd-o">adris Office &middot; Starter</p>
         <ul class="fp-list">
           <li>Front desk + up to <b>3 rooms</b> you pick from the list below</li>
           <li>1 person approving, 1 mailbox</li>
           <li>Off-Cloud: your own AI, no task limit from us. Cloud: 1,500 AI tasks a month</li>
           <li>Support in 2 working days</li>
         </ul>
-        <p class="bd-h">Website Growth, setup free</p>
+        <p class="bd-h bd-s">adris Services &middot; Website, setup free</p>
         <ul class="fp-list">
           <li>Hosting, SSL and backups on your domain</li>
           <li>Booking or ordering links, WhatsApp and tap to call</li>
@@ -328,18 +332,19 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
         <div class="fp-tag">Grow</div>
         <h3>Office, website and posts</h3>
         <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹23,999" data-usd="$499">₹23,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
-        <p class="bd-h">adris Office Growth</p>
+        <p class="bd-from"><span class="bd-src bd-o">adris Office</span><span class="bd-src bd-s">adris Services</span></p>
+        <p class="bd-h bd-o">adris Office &middot; Growth</p>
         <ul class="fp-list">
           <li>Front desk + <b>4 to 6 rooms</b> you pick</li>
           <li>3 people approving, 3 mailboxes</li>
           <li>Off-Cloud: no task limit from us. Cloud: 5,000 AI tasks a month</li>
           <li>Support in 1 working day</li>
         </ul>
-        <p class="bd-h">Website Growth, setup free</p>
+        <p class="bd-h bd-s">adris Services &middot; Website, setup free</p>
         <ul class="fp-list">
           <li>Everything in Launch's website: hosting, bookings, monthly report, up to 5 changes a month</li>
         </ul>
-        <p class="bd-h">Content</p>
+        <p class="bd-h bd-s">adris Services &middot; Posts</p>
         <ul class="fp-list">
           <li><b>8 posts a month</b> made from your real product and photos</li>
           <li>Every picture checked before it reaches you</li>
@@ -352,22 +357,26 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
         <div class="fp-tag">Complete</div>
         <h3>Office, Services and SKULL</h3>
         <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="₹49,999" data-usd="$1,299">₹49,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="/ month">/ month + GST</span></div>
-        <p class="bd-h">adris Office Growth + Website Growth</p>
+        <p class="bd-from"><span class="bd-src bd-o">adris Office</span><span class="bd-src bd-s">adris Services</span><span class="bd-src bd-k">SKULL.ORG</span></p>
+        <p class="bd-h bd-o">adris Office &middot; Growth</p>
         <ul class="fp-list">
           <li>Front desk + <b>4 to 6 rooms</b>, 3 people approving, 3 mailboxes</li>
+        </ul>
+        <p class="bd-h bd-s">adris Services &middot; Website</p>
+        <ul class="fp-list">
           <li>Your website with setup free and up to 5 changes a month</li>
         </ul>
-        <p class="bd-h">Content</p>
+        <p class="bd-h bd-s">adris Services &middot; Posts and videos</p>
         <ul class="fp-list">
           <li><b>8 posts and 4 short videos</b> a month</li>
         </ul>
-        <p class="bd-h">We find clients for you</p>
+        <p class="bd-h bd-s">adris Services &middot; Finding clients</p>
         <ul class="fp-list">
           <li>Up to <b>400 companies a month</b> researched, with the person who decides</li>
           <li>First emails and follow-ups; you approve every one</li>
           <li>Replies sorted by interest, meetings booked in your calendar</li>
         </ul>
-        <p class="bd-h">SKULL care, all year</p>
+        <p class="bd-h bd-k">SKULL.ORG &middot; SKULL care, all year</p>
         <ul class="fp-list">
           <li>A full security check <b>every quarter</b></li>
           <li>A watch for leaked keys and passwords, with alerts; help with every fix</li>
@@ -380,12 +389,13 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
         <div class="fp-tag">Enterprise</div>
         <h3>Complete + your own software team</h3>
         <div class="fp-price"><span class="fp-amt op-amt cur" data-inr="from ₹1,49,999" data-usd="Quoted">from ₹1,49,999</span><span class="fp-per cur" data-inr="/ month + GST" data-usd="on request">/ month + GST</span></div>
+        <p class="bd-from"><span class="bd-src bd-o">adris Office</span><span class="bd-src bd-s">adris Services</span><span class="bd-src bd-k">SKULL.ORG</span></p>
         <p class="fp-desc">For hospital and diagnostics chains, manufacturers, distributors and other firms with many branches or teams.</p>
-        <p class="bd-h">Everything in Complete</p>
+        <p class="bd-h bd-o">Everything in Complete</p>
         <ul class="fp-list">
-          <li>Office, website, content, client finding and SKULL care</li>
+          <li>adris Office, website, posts and videos, client finding and SKULL care</li>
         </ul>
-        <p class="bd-h">Custom software built for you</p>
+        <p class="bd-h bd-s">adris Services &middot; Custom software</p>
         <ul class="fp-list">
           <li>Up to <b>4 software modules a year</b>, built for your own processes</li>
           <li><b>1 module in build at a time</b>; the next starts when you accept the last</li>
@@ -409,7 +419,7 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
         <div><b>WhatsApp or Discord</b><span>Customer questions answered; your staff only approve.</span></div>
         <div><b>Orders</b><span>Every order tracked from PO to delivery; customers told where it is.</span></div>
         <div><b>Accounts</b><span>GST invoices, payments due and monthly statements.</span></div>
-        <div><b>Tenders</b><span>Every GeM bid for your categories becomes a card, and the office reads the whole document.</span></div>
+        <div><b>Tenders</b><span>GeM bid alerts for your categories become cards; the office reads each bid document you download. You submit the bid yourself.</span></div>
         <div><b>Purchase</b><span>Supplier quotes collected and compared.</span></div>
         <div><b>Reports</b><span>A Monday report on WhatsApp or Discord: sales, pending, collections.</span></div>
         <div><b>New buyers</b><span>Buyers in your trade found and first emails drafted for their decision makers.</span></div>
@@ -432,7 +442,7 @@ a.pr-b:hover { background: var(--ink); color: var(--paper); }
         <div class="op-row"><b>While we build</b><span>A demo every week on your own sample data. Small changes inside the signed scope are included. A new feature becomes the next module, or is quoted before we do it.</span></div>
         <div class="op-row"><b>Accepting it</b><span>You test it on your data. It counts as delivered only when you accept it in writing; the next module starts after that.</span></div>
         <div class="op-row"><b>Where it runs</b><span>On your own servers, in our cloud in India, or as Android and Windows apps. Your data stays yours.</span></div>
-        <div class="op-row"><b>Code ownership</b><span>Your data, name and anything confidential stay yours. You keep a licence to use what we build for your business; by default adris.tech keeps the code and may offer the software to others, never with your data or name. Exclusive ownership can be bought, agreed in writing. See the <a href="/terms">Terms</a>.</span></div>
+        <div class="op-row"><b>Code ownership</b><span>Your data, name and anything confidential stay yours, and you keep a licence to use what we build for your business. adris.tech owns the code and may offer the software to others, never with your data or name. If we ever stop supporting your modules, you get their source code to keep running them for your own business. See the <a href="/terms">Terms</a>.</span></div>
         <div class="op-row"><b>Hospitals and health data</b><span>Patient data is handled under India's DPDP Act, with an NDA and a data agreement signed first. Our software runs operations (appointments, reports, stock, staff); it does not make medical decisions.</span></div>
         <div class="op-row"><b>After delivery</b><span>Every module is kept running and fixed while your plan runs. If you leave, yearly care for your modules is available at 40% of their first-year price.</span></div>
       </div>
