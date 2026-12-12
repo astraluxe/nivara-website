@@ -3,7 +3,7 @@
  "name": "GSTFlow",
  "version": "0.7.0",
  "get": "https://www.adris.tech/gstflow",
- "updated": "2026-12-11T10:03:27",
+ "updated": "2026-12-12T21:19:56",
  "note": "How-to videos for GSTFlow, made by adris.tech from the real app.",
  "parts": [
   {
@@ -13,8 +13,7 @@
    "screen": "home",
    "secs": 36.4,
    "url": "https://www.adris.tech/tutorials/gstflow/intro.mp4?v=0.7.0",
-   "poster": "https://www.adris.tech/tutorials/gstflow/intro.jpg?v=0.7.0",
-   "youtube": "https://youtube.com/shorts/f4Airmju0t0"
+   "poster": "https://www.adris.tech/tutorials/gstflow/intro.jpg?v=0.7.0"
   },
   {
    "id": "first-invoice",
@@ -24,6 +23,51 @@
    "secs": 42.1,
    "url": "https://www.adris.tech/tutorials/gstflow/first-invoice.mp4?v=0.7.0",
    "poster": "https://www.adris.tech/tutorials/gstflow/first-invoice.jpg?v=0.7.0"
+  },
+  {
+   "id": "add-client",
+   "title": "Save a client once, bill them in one tap",
+   "feature": "Clients",
+   "screen": "clients",
+   "secs": 26.6,
+   "url": "https://www.adris.tech/tutorials/gstflow/add-client.mp4?v=0.7.0",
+   "poster": "https://www.adris.tech/tutorials/gstflow/add-client.jpg?v=0.7.0"
+  },
+  {
+   "id": "items",
+   "title": "Save your items with their price and GST rate",
+   "feature": "Items",
+   "screen": "items",
+   "secs": 24.7,
+   "url": "https://www.adris.tech/tutorials/gstflow/items.mp4?v=0.7.0",
+   "poster": "https://www.adris.tech/tutorials/gstflow/items.jpg?v=0.7.0"
+  },
+  {
+   "id": "gst-summary",
+   "title": "See your GST for the month and share it",
+   "feature": "Monthly GST",
+   "screen": "gst",
+   "secs": 24.7,
+   "url": "https://www.adris.tech/tutorials/gstflow/gst-summary.mp4?v=0.7.0",
+   "poster": "https://www.adris.tech/tutorials/gstflow/gst-summary.jpg?v=0.7.0"
+  },
+  {
+   "id": "upi-qr",
+   "title": "Get paid faster with a UPI QR on every invoice",
+   "feature": "UPI payments",
+   "screen": "company",
+   "secs": 22.2,
+   "url": "https://www.adris.tech/tutorials/gstflow/upi-qr.mp4?v=0.7.0",
+   "poster": "https://www.adris.tech/tutorials/gstflow/upi-qr.jpg?v=0.7.0"
+  },
+  {
+   "id": "free-and-pro",
+   "title": "GSTFlow is free to start. Here is what Pro adds",
+   "feature": "Plans",
+   "screen": "plans",
+   "secs": 31.8,
+   "url": "https://www.adris.tech/tutorials/gstflow/free-and-pro.mp4?v=0.7.0",
+   "poster": "https://www.adris.tech/tutorials/gstflow/free-and-pro.jpg?v=0.7.0"
   }
  ]
 }
