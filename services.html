@@ -47,7 +47,7 @@
 .sv-card{border:1px solid var(--rule);border-radius:16px;padding:24px;background:var(--paper)}
 .sv-card h3{font-size:20px;line-height:28px;font-weight:600;margin:0 0 8px}
 .sv-card p{font-size:14px;line-height:20px;color:var(--muted);margin:0 0 12px;text-wrap:pretty}
-.sv-card ul{list-style:disc;margin:0;padding-left:18px;font-size:14px;line-height:20px;color:var(--muted)}
+.sv-card ul{margin:0;padding-left:18px;font-size:14px;line-height:20px;color:var(--muted)}
 .sv-card .sv-from{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--ink);margin-top:16px}
 .sv-card a.sv-more{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
 .sv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
@@ -69,9 +69,74 @@
 .sv-note{font-size:12px;line-height:16px;color:var(--muted);margin-top:16px}
 .sv-reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .sv-reveal.in{opacity:1;transform:none}
-@media (max-width:900px){.sv-grid,.sv-steps{grid-template-columns:1fr}.sv-h1{font-size:48px}.sv-tag p{font-size:30px;line-height:36px}.sv-hero{padding:64px 0 48px}}
-@media (max-width:480px){.sv-h1{font-size:36px;line-height:40px}.sv-h2{font-size:30px;line-height:36px}.sv-tag p{font-size:24px;line-height:32px}.sv-table{display:block;overflow-x:auto}}
-@media (prefers-reduced-motion:reduce){.sv-reveal{opacity:1;transform:none;transition:none}.sv-tag span{opacity:1;transition:none}}
+/* 17 Dec design pass */
+.sv-card ul{list-style:disc}
+.sv-hero{position:relative;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23000' fill-opacity='.08'/%3E%3C/svg%3E")}
+[data-theme="ink"] .sv-hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23fff' fill-opacity='.08'/%3E%3C/svg%3E")}
+.sv-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.sv-pill{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--rule);border-radius:9999px;font-size:12px;line-height:16px;font-weight:500;color:var(--muted);background:var(--paper);margin-bottom:24px}
+.sv-pill i{width:8px;height:8px;border-radius:9999px;background:#22A06B;display:inline-block}
+.sv-btn.violet{background:#7C5CFF;border-color:#7C5CFF;color:#fff}
+.sv-vis{position:relative;padding-bottom:112px}
+.sv-win{position:relative;margin-left:auto;width:92%;border:1px solid var(--rule);border-radius:16px;background:var(--paper);box-shadow:0 24px 64px rgba(14,14,12,.10);overflow:hidden}
+.sv-win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.sv-win-bar b{width:12px;height:12px;border-radius:9999px;background:var(--rule)}
+.sv-win-bar span{margin-left:8px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.sv-win-body{padding:24px 24px 80px}
+.sv-win-body h4{margin:0 0 4px;font-size:16px;line-height:24px;font-weight:600}
+.sv-win-body p{margin:0 0 16px;font-size:12px;line-height:16px;color:var(--muted)}
+.sv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:14px;line-height:20px}
+.sv-chip{font-size:12px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:9999px;white-space:nowrap}
+.sv-chip.done{background:rgba(34,160,107,.12);color:#1A7F55}
+.sv-chip.now{background:rgba(124,92,255,.14);color:#6A48F0}
+.sv-chip.next{background:var(--rule);color:var(--muted)}
+.sv-bar{height:8px;border-radius:9999px;background:var(--rule);margin-top:16px;overflow:hidden}
+.sv-bar i{display:block;height:100%;width:62%;background:#7C5CFF;border-radius:9999px;transform-origin:left;animation:svgrow 1.6s cubic-bezier(.22,1,.36,1) both .4s}
+@keyframes svgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sv-phone{position:absolute;left:0;bottom:0;width:200px;border:1px solid var(--rule);border-radius:24px;background:var(--paper);padding:12px;box-shadow:0 24px 48px rgba(14,14,12,.14);animation:svfloat 6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes svfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sv-phone-in{border-radius:12px;border:1px solid var(--rule);padding:12px}
+.sv-phone-in .t{font-size:12px;font-weight:600;margin-bottom:8px}
+.sv-phone-in .l{height:8px;border-radius:4px;background:var(--rule);margin:8px 0}
+.sv-phone-in .l.s{width:60%}
+.sv-phone-in .k{margin-top:12px;padding:8px;border-radius:8px;background:#7C5CFF;color:#fff;font-size:12px;font-weight:600;text-align:center}
+.sv-cap{position:absolute;right:0;bottom:80px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.sv-stack{padding:32px 0;border-top:1px solid var(--rule)}
+.sv-stack-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sv-stack-in span:first-child{font-size:14px;color:var(--muted);margin-right:12px}
+.sv-stack-in em{font-style:normal;font-family:var(--font-mono);font-size:12px;line-height:16px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px}
+.sv-ico{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:rgba(124,92,255,.10);color:#7C5CFF;margin-bottom:16px}
+.sv-ico svg{width:24px;height:24px}
+.sv-card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),opacity .7s cubic-bezier(.22,1,.36,1)}
+.sv-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(14,14,12,.08)}
+.sv-tag{background:#181818;color:#fff;border-top:0}
+.sv-tag p{color:#fff}
+.sv-steps{position:relative}
+.sv-step b{display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;border:1px solid #7C5CFF;color:#7C5CFF;font-size:12px;margin-bottom:16px}
+.sv-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv-price-tile{border:1px solid var(--rule);border-radius:16px;padding:24px;text-decoration:none;color:var(--ink);transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1)}
+.sv-price-tile:hover{transform:translateY(-4px);border-color:#7C5CFF}
+.sv-price-tile small{display:block;font-size:14px;line-height:20px;color:var(--muted);margin-bottom:8px}
+.sv-price-tile strong{display:block;font-size:30px;line-height:36px;font-weight:600}
+.sv-price-tile span{display:block;margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
+.sv-faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
+.sv-faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px}
+.sv-faq summary::-webkit-details-marker{display:none}
+.sv-faq summary::after{content:"+";font-size:24px;line-height:28px;color:var(--muted);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sv-faq details[open] summary::after{transform:rotate(45deg)}
+.sv-final{border-top:0;padding:48px 0 96px}
+.sv-final-card{background:#181818;color:#fff;border-radius:24px;padding:64px 48px}
+.sv-final-card .sv-h2{color:#fff}
+.sv-final-card .sv-lead{color:rgba(255,255,255,.65)}
+.sv-final-card .sv-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.sv-btn:focus-visible,.sv-ghost:focus-visible,.sv-price-tile:focus-visible{outline:2px solid #7C5CFF;outline-offset:2px}
+@media (max-width:900px){.sv-grid,.sv-steps,.sv-prices,.sv-faq-grid{grid-template-columns:1fr}.sv-h1{font-size:48px}.sv-tag p{font-size:30px;line-height:36px}.sv-hero{padding:64px 0 48px}
+  .sv-hero-grid{grid-template-columns:1fr}.sv-final-card{padding:40px 24px}}
+@media (max-width:480px){.sv-h1{font-size:36px;line-height:40px}.sv-h2{font-size:30px;line-height:36px}.sv-tag p{font-size:24px;line-height:32px}.sv-table{display:block;overflow-x:auto}
+  .sv-win{width:100%}.sv-phone{width:160px}}
+@media (prefers-reduced-motion:reduce){.sv-reveal{opacity:1;transform:none;transition:none}.sv-tag span{opacity:1;transition:none}
+  .sv-phone,.sv-bar i{animation:none}.sv-card:hover,.sv-price-tile:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -214,15 +279,15 @@ document.getElementById('themeToggle').addEventListener('click', function () {
   <div class="sv-eyebrow">Services</div>
   <h1 class="sv-h1">One team for the software<br>your business runs on</h1>
   <p class="sv-sub">From a first website to a full customer portal and the apps around it. Each service has a written scope, a fixed price and a weekly demo.</p>
-  <div class="sv-cta"><a class="sv-btn" href="/contact">Book a call</a><a class="sv-ghost" href="/pricing">See prices</a></div>
+  <div class="sv-cta"><a class="sv-btn violet" href="/contact">Book a call</a><a class="sv-ghost" href="/pricing">See prices</a></div>
 </div></section>
 <section class="sv-sec"><div class="sv-wrap">
-  <div class="sv-grid"><article class="sv-card sv-reveal" id="web"><h3>Web applications</h3><p>Customer portals, dashboards, booking and ordering systems, internal tools that replace spreadsheets.</p><ul><li>Designed around how your team works today</li><li>Sign in, roles and an admin panel</li><li>Hosted where you choose, with backups</li></ul><div class="sv-from">from $1,499 per project</div></article>
-<article class="sv-card sv-reveal" id="apps"><h3>Android and Windows apps</h3><p>Apps for your field staff, your customers or your front desk, built once and shipped to the Play Store and Windows.</p><ul><li>Works offline and syncs when back online</li><li>Play Store and Windows installer handled for you</li><li>Same app on phone and desktop</li></ul><div class="sv-from">from $1,499 per project</div></article>
-<article class="sv-card sv-reveal" id="automation"><h3>Automation and integrations</h3><p>The repetitive work between your tools: follow ups, reports, data moved from one system to another.</p><ul><li>Email, CRM, spreadsheets and accounting tools connected</li><li>Runs on a schedule or when something happens</li><li>A clear log of every run</li></ul><div class="sv-from">from $1,499 per project</div></article>
-<article class="sv-card sv-reveal" id="websites"><h3>Websites</h3><p>A fast, modern site on your domain that brings enquiries, kept up to date every month.</p><ul><li>Hosting, SSL and backups included</li><li>Contact forms, booking links and analytics</li><li>Changes every month in the plan</li></ul><div class="sv-from">from $499 setup and $79 a month</div></article>
-<article class="sv-card sv-reveal" id="video"><h3>Video production</h3><p>Explainer, product and social videos made for your product, ready for YouTube, LinkedIn and Instagram.</p><ul><li>Script, design and voice in one place</li><li>Vertical cuts for Reels and Shorts</li><li>Captions on every video</li></ul><div class="sv-from">from $149 a month</div></article>
-<article class="sv-card sv-reveal" id="security"><h3>Security checks</h3><p>An outside check of your website, email setup and cloud settings by SKULL, our security lab.</p><ul><li>Only what you own and allow in writing</li><li>A written report with fixes in order</li><li>One re-check after you fix</li></ul><div class="sv-from">from $349</div></article></div>
+  <div class="sv-grid"><article class="sv-card sv-reveal" id="web"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/><circle cx="8.5" cy="6.5" r=".6"/></svg></div><h3>Web applications</h3><p>Customer portals, dashboards, booking and ordering systems, internal tools that replace spreadsheets.</p><ul><li>Designed around how your team works today</li><li>Sign in, roles and an admin panel</li><li>Hosted where you choose, with backups</li></ul><div class="sv-from">from $1,499 per project</div></article>
+<article class="sv-card sv-reveal" id="apps"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div><h3>Android and Windows apps</h3><p>Apps for your field staff, your customers or your front desk, built once and shipped to the Play Store and Windows.</p><ul><li>Works offline and syncs when back online</li><li>Play Store and Windows installer handled for you</li><li>Same app on phone and desktop</li></ul><div class="sv-from">from $1,499 per project</div></article>
+<article class="sv-card sv-reveal" id="automation"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></div><h3>Automation and integrations</h3><p>The repetitive work between your tools: follow ups, reports, data moved from one system to another.</p><ul><li>Email, CRM, spreadsheets and accounting tools connected</li><li>Runs on a schedule or when something happens</li><li>A clear log of every run</li></ul><div class="sv-from">from $1,499 per project</div></article>
+<article class="sv-card sv-reveal" id="websites"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Websites</h3><p>A fast, modern site on your domain that brings enquiries, kept up to date every month.</p><ul><li>Hosting, SSL and backups included</li><li>Contact forms, booking links and analytics</li><li>Changes every month in the plan</li></ul><div class="sv-from">from $499 setup and $79 a month</div></article>
+<article class="sv-card sv-reveal" id="video"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>Video production</h3><p>Explainer, product and social videos made for your product, ready for YouTube, LinkedIn and Instagram.</p><ul><li>Script, design and voice in one place</li><li>Vertical cuts for Reels and Shorts</li><li>Captions on every video</li></ul><div class="sv-from">from $149 a month</div></article>
+<article class="sv-card sv-reveal" id="security"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Security checks</h3><p>An outside check of your website, email setup and cloud settings by SKULL, our security lab.</p><ul><li>Only what you own and allow in writing</li><li>A written report with fixes in order</li><li>One re-check after you fix</li></ul><div class="sv-from">from $349</div></article></div>
 </div></section>
 <section class="sv-sec" id="how"><div class="sv-wrap">
   <h2 class="sv-h2">How we work</h2>
@@ -234,22 +299,15 @@ document.getElementById('themeToggle').addEventListener('click', function () {
 <div class="sv-step sv-reveal"><b>05</b><h3>Handover</h3><p>The code, the accounts and the documents are yours. We show your team how it runs.</p></div>
 <div class="sv-step sv-reveal"><b>06</b><h3>Care after launch</h3><p>From year two, yearly care is 40% of the first year: updates, fixes and small changes.</p></div></div>
 </div></section>
-<section class="sv-sec"><div class="sv-wrap sv-faq">
-  <h2 class="sv-h2">The short answers</h2>
-  <details><summary>Who do you work with?</summary><p>Small and mid sized companies in the US, the UK and Europe that need software built or looked after, and do not want to hire a full team for it.</p></details>
+<section class="sv-sec"><div class="sv-wrap sv-faq sv-faq-grid"><div><h2 class="sv-h2">The short answers</h2><p class="sv-lead">Anything else, ask us on a call.</p></div><div><details><summary>Who do you work with?</summary><p>Small and mid sized companies in the US, the UK and Europe that need software built or looked after, and do not want to hire a full team for it.</p></details>
 <details><summary>Where are you based?</summary><p>Bengaluru, India. We hold calls in your working hours and reply to email within one working day.</p></details>
 <details><summary>How do prices work?</summary><p>Every project gets a written scope and a fixed price before any work starts. The prices on our pricing page are starting points, and the final price is open to discussion.</p></details>
 <details><summary>Who owns the code?</summary><p>You do. The code, the designs and the accounts are handed over to you at the end of the project.</p></details>
 <details><summary>Do you use AI?</summary><p>Yes. Our own AI agents do much of the engineering and testing work, which is how we keep prices low. Every release is reviewed and tested before you see it.</p></details>
 <details><summary>What if we are not happy?</summary><p>You pay the remaining amount only after you test the work and accept it. We fix what does not match the written scope.</p></details>
 <details><summary>Can you take over an app someone else built?</summary><p>Yes. We start with a paid code review, tell you what we found, and then quote the work.</p></details>
-<details><summary>Do you sign an NDA?</summary><p>Yes, before you share anything confidential with us.</p></details>
-</div></section>
-<section class="sv-final"><div class="sv-wrap">
-  <h2 class="sv-h2">Have a project in mind?</h2>
-  <p class="sv-lead">Send us two lines about the problem. We reply within one working day.</p>
-  <div class="sv-cta"><a class="sv-btn" href="/contact">Book a call</a></div>
-</div></section>
+<details><summary>Do you sign an NDA?</summary><p>Yes, before you share anything confidential with us.</p></details></div></div></section>
+<section class="sv-final"><div class="sv-wrap"><div class="sv-final-card sv-reveal"><h2 class="sv-h2">Have a project in mind?</h2><p class="sv-lead">Send us two lines about the problem. We reply within one working day.</p><div class="sv-cta"><a class="sv-btn violet" href="/contact">Book a call</a><a class="sv-ghost" href="/pricing">See prices</a></div></div></div></section>
 
 </main>
 <footer>
