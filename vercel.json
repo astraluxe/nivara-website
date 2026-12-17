@@ -97,6 +97,111 @@
       "source": "/krew-test.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/build",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/office",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/docs",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/models",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/services#how",
+      "permanent": false
+    },
+    {
+      "source": "/why-adris",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ai-agents-for-business",
+      "destination": "/services#automation",
+      "permanent": false
+    },
+    {
+      "source": "/local-ai-desktop",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/private-llm-runner",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/offline-automation-tool",
+      "destination": "/services#automation",
+      "permanent": false
+    },
+    {
+      "source": "/zapier-alternative",
+      "destination": "/services#automation",
+      "permanent": false
+    },
+    {
+      "source": "/contract-review-software",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/bridge",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/brief",
+      "destination": "/services",
+      "permanent": false
+    },
+    {
+      "source": "/download",
+      "destination": "/apps",
+      "permanent": false
+    },
+    {
+      "source": "/cloud",
+      "destination": "/pricing",
+      "permanent": false
+    },
+    {
+      "source": "/trial",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/free-trial",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/signup",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/modules/:path*",
+      "destination": "/services",
+      "permanent": false
     }
   ],
   "rewrites": [
