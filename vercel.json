@@ -202,6 +202,11 @@
       "source": "/modules/:path*",
       "destination": "/services",
       "permanent": false
+    },
+    {
+      "source": "/partner",
+      "destination": "/contact",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -291,7 +296,7 @@
     },
     {
       "source": "/contact",
-      "destination": "/partner.html"
+      "destination": "/contact.html"
     },
     {
       "source": "/terms",
