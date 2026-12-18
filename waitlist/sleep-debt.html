@@ -193,6 +193,24 @@
 @media (max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-mark{display:none}.ad-hero{padding:64px 0 56px}.ad-dark{padding:64px 0}}
 @media (max-width:480px){.ad-stats b{font-size:24px;line-height:32px}.ad-line{grid-template-columns:16px 1fr}.ad-line span:last-child{grid-column:2}}
 </style><style>
+
+.wl-goal{border:1px solid rgba(14,14,12,.1);border-radius:18px;padding:18px 20px;margin-bottom:20px;background:#fff}
+.wl-goal-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.wl-goal-top span{opacity:.7}
+.wl-bar{height:10px;border-radius:99px;background:rgba(14,14,12,.08);margin:12px 0 10px;overflow:hidden}
+.wl-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--wl-c,#6C55E0);transition:width .9s ease}
+.wl-goal p{margin:0;font-size:14px;opacity:.75}
+.wl-rw{text-align:left;margin-top:18px}
+.wl-rw h3{margin:0 0 6px;font-size:18px}
+.wl-link{display:flex;gap:8px;margin:10px 0}
+.wl-link input{flex:1;min-width:0;padding:12px 14px;border:1px solid rgba(14,14,12,.15);border-radius:12px;font-size:14px;background:#fff}
+.wl-link button,.wl-sh a{padding:11px 16px;border-radius:12px;border:0;background:#0E0E0C;color:#fff;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.wl-sh{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wl-sh a.wa{background:#1FA855} .wl-sh a.li{background:#0A66C2}
+.wl-tiers{list-style:none;padding:0;margin:0}
+.wl-tiers li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid rgba(14,14,12,.08);font-size:14px}
+.wl-tiers li b{min-width:78px}
+.wl-tiers li.on{color:#12823B}
 .wl-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .wl-vid{position:relative;justify-self:center;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:var(--tint);box-shadow:0 24px 64px rgba(14,14,12,.14)}
 .wl-vid video{width:100%;height:100%;object-fit:cover;display:block}
@@ -326,7 +344,7 @@
 </div></section>
 
 <section class="sv-sec" id="join"><div class="sv-wrap q-grid">
-  <div><form class="q-form" id="wl-form" novalidate>
+  <div><div class="wl-goal" data-app="sleep-debt" data-goal="300"><div class="wl-goal-top"><b><span class="wl-n">...</span> of 300 people</b><span>to make SleepBack official</span></div><div class="wl-bar"><i></i></div><p>If 300 people join by 15 January 2027, we build it. If not, we will tell you and stop. Share it with friends who would use it.</p></div><form class="q-form" id="wl-form" novalidate>
   <div class="q-row">
     <div class="q-f"><label for="wl-name">Name <small>(optional)</small></label><input id="wl-name" autocomplete="name" /></div>
     <div class="q-f"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required /><span class="err">Please enter a valid email.</span></div>
@@ -338,7 +356,7 @@
   <p class="wl-small">We use your email only to tell you about SleepBack. One click to leave the list. See our <a href="/privacy">privacy policy</a>.</p>
   <div class="q-msg" id="wl-msg" role="alert"></div>
 </form>
-<div class="q-done" id="wl-done"><h2>You are in.</h2><p>You are on the list. We will email you once, when the first version is ready to try.</p></div></div>
+<div class="q-done" id="wl-done"><h2>You are in.</h2><div id="wl-reward"></div><p>You are on the list. We will email you once, when the first version is ready to try.</p></div></div>
   <aside class="q-side"><div class="sv-card"><h3>Why a waitlist?</h3><p>We build SleepBack only if enough people want it. Your answers decide what we build first.</p><p class="wl-small">SleepBack is a wellbeing app, not a medical device. It does not diagnose or treat any condition.</p></div>
   <div class="sv-card"><h3>Who is behind it</h3><p>adris.tech, a software company in Bengaluru that builds apps, web applications and automation for companies in the US, UK and Europe.</p><p class="wl-small">adris.tech, 106, 1st A Main, 2nd B Cross, OMBR Layout, Banaswadi, Bengaluru, Karnataka 560043, India</p></div></aside>
 </div></section>
@@ -404,14 +422,38 @@
   window.WL_NOTE_OK = false;
   var sb = window.supabase ? window.supabase.createClient(URL, KEY) : null;
   var PEND = 'adris_wl_pending';
+  var GOALS = {"sleep-debt": [300, "people", "SleepBack"], "team-focus": [10, "teams", "Team Focus"], "clinic-app": [10, "clinics", "Your Clinic App"]};
+  var DEADLINE = '15 January 2027';
   var qs = new URLSearchParams(location.search);
   var source = (qs.get('src') || qs.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'direct')).slice(0, 60);
+  function refCode(){ var r = qs.get('ref'); try { if (r) localStorage.setItem('adris_wl_ref', r); else r = localStorage.getItem('adris_wl_ref'); } catch (err) {} return r && /^[a-f0-9]{7}$/.test(r) ? r : null; }
+  function rpc(fn, body){ return fetch(URL + '/rest/v1/rpc/' + fn, {method:'POST', headers:{apikey:KEY, Authorization:'Bearer ' + KEY, 'Content-Type':'application/json'}, body:JSON.stringify(body)}).then(function(r){ return r.ok ? r.json() : null; }); }
   function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
   function rows(apps, email, name, extra){ return apps.map(function(a){ return {app:a, email:email, name:name||null, source:extra.source||source,
-      kind:(extra.kind||'').slice(0,60)||null, wants:extra.wants||null}; }).map(function(r){ if (window.WL_NOTE_OK) r.note = (extra.note||'').slice(0,1000)||null; return r; }); }
+      kind:(extra.kind||'').slice(0,60)||null, wants:extra.wants||null, referred_by:refCode()}; }).map(function(r){ if (window.WL_NOTE_OK) r.note = (extra.note||'').slice(0,1000)||null; return r; }); }
   function post(list){ return fetch(URL + '/rest/v1/app_waitlist', {method:'POST', headers:{apikey:KEY, Authorization:'Bearer ' + KEY,
       'Content-Type':'application/json', Prefer:'return=minimal'}, body:JSON.stringify(list)}).then(function(r){ if(!r.ok) throw new Error(r.status); }); }
-  function done(){ var f = document.getElementById('wl-form'); if (f) f.style.display = 'none'; var d = document.getElementById('wl-done'); if (d) { d.classList.add('show'); d.scrollIntoView({block:'center'}); } }
+  function done(app, email){ var f = document.getElementById('wl-form'); if (f) f.style.display = 'none'; var d = document.getElementById('wl-done'); if (d) { d.classList.add('show'); d.scrollIntoView({block:'center'}); } reward(app, email); }
+  function reward(app, email){
+    var box = document.getElementById('wl-reward'), g = GOALS[app]; if (!box || !g) return;
+    rpc('wl_me', {p_app:app, p_email:email}).then(function(me){
+      if (!me || !me.code) return;
+      var link = location.origin + '/waitlist/' + app + '?ref=' + me.code;
+      var msg = 'I just joined the waitlist for ' + g[2] + '. If ' + g[0] + ' ' + g[1] + ' join by ' + DEADLINE + ', it gets built. Join me: ';
+      var n = me.referrals || 0;
+      function tier(k, label, txt){ return '<li class="' + (n >= k ? 'on' : '') + '"><b>' + (n >= k ? 'Unlocked' : k + (k === 1 ? ' friend' : ' friends')) + '</b><span>' + txt + '</span></li>'; }
+      box.innerHTML = '<div class="wl-rw"><h3>You are number ' + me.position + ' of ' + me.total + '</h3>'
+        + '<p class="wl-small">Each friend who joins with your link moves you up one day. Friends so far: ' + n + '.</p>'
+        + '<div class="wl-link"><input id="wl-ref" readonly value="' + link + '" /><button type="button" id="wl-copy">Copy</button></div>'
+        + '<div class="wl-sh"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + link) + '">WhatsApp</a>'
+        + '<a class="li" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link) + '">LinkedIn</a>'
+        + '<a target="_blank" rel="noopener" href="mailto:?subject=' + encodeURIComponent(g[2] + ' waitlist') + '&body=' + encodeURIComponent(msg + link) + '">Email</a></div>'
+        + '<ul class="wl-tiers">' + tier(1, '', 'Early-access badge and a higher place in the list') + tier(3, '', 'You vote on the first feature we build') + tier(5, '', 'Founding member: first test group and a direct line to the founder') + '</ul></div>';
+      var c = document.getElementById('wl-copy'); if (c) c.addEventListener('click', function(){ var i = document.getElementById('wl-ref'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (err) { document.execCommand('copy'); } c.textContent = 'Copied'; });
+    });
+  }
+  function goalBars(){ [].forEach.call(document.querySelectorAll('.wl-goal'), function(el){ rpc('wl_stats', {p_app:el.getAttribute('data-app')}).then(function(r){ if (!r) return; var goal = +el.getAttribute('data-goal'), t = r.total || 0; el.querySelector('.wl-n').textContent = t; el.querySelector('.wl-bar i').style.width = Math.min(100, Math.max(t ? 3 : 0, t / goal * 100)) + '%'; }); }); }
+  goalBars();
   function fail(btn, label){ var m = document.getElementById('wl-msg'); m.className = 'q-msg err'; m.textContent = 'Sending failed. Please try again, or email founder@adris.tech.'; if (btn) { btn.disabled = false; btn.textContent = label; } }
   function chosen(){ var p = document.querySelectorAll('#wl-apps input:checked'); return p.length ? [].map.call(p, function(i){ return i.value; }) : (window.WL_APP ? [window.WL_APP] : []); }
   function extra(){ return {kind:val('wl-kind'), wants:val('wl-wants'), note:val('wl-note')}; }
@@ -422,7 +464,7 @@
     var apps = chosen(); if (!ok) { document.getElementById('wl-email').focus(); return; }
     if (!apps.length) { var m = document.getElementById('wl-msg'); m.className = 'q-msg err'; m.textContent = 'Pick at least one app.'; return; }
     btn.disabled = true; btn.textContent = 'Sending...';
-    post(rows(apps, email, val('wl-name'), extra())).then(done).catch(function(){ fail(btn, label); });
+    post(rows(apps, email, val('wl-name'), extra())).then(function(){ done(apps[0], email); }).catch(function(){ fail(btn, label); });
   });
   var g = document.getElementById('wl-google');
   if (g && sb) g.addEventListener('click', function(){
@@ -437,7 +479,7 @@
     var s = res && res.data && res.data.session; if (!s) return;
     var p = JSON.parse(raw); if (Date.now() - (p.at || 0) > 3600e3) { localStorage.removeItem(PEND); return; }
     var meta = s.user.user_metadata || {}; var ex = p.extra || {}; ex.source = ('google ' + (p.source || '')).slice(0, 60);
-    post(rows(p.apps, s.user.email, meta.full_name || meta.name, ex)).then(function(){ localStorage.removeItem(PEND); done(); })
+    post(rows(p.apps, s.user.email, meta.full_name || meta.name, ex)).then(function(){ localStorage.removeItem(PEND); done(p.apps[0], s.user.email); })
       .catch(function(){ fail(null, ''); });
   });
 })();
