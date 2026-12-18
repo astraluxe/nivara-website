@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="/icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Team Focus: workload and focus time without spying | Early access</title>
+<meta name="description" content="See team focus time and overload early, with no screenshots, no keystroke logging and no webcam. For companies of 5 to 200 people. Join the pilot list." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Team Focus: workload and focus time without spying | Early access" />
+<meta property="og:description" content="See team focus time and overload early, with no screenshots, no keystroke logging and no webcam. For companies of 5 to 200 people. Join the pilot list." />
+<meta property="og:url" content="https://www.adris.tech/waitlist/team-focus" />
+<link rel="canonical" href="https://www.adris.tech/waitlist/team-focus" />
+<meta name="robots" content="noindex, follow" />
+<style>
+.q-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:start}
+.q-form{border:1px solid var(--rule);border-radius:16px;padding:32px;background:var(--paper)}
+.q-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q-f{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.q-f label,.q-legend{font-size:14px;line-height:20px;font-weight:500}
+.q-f label small{font-weight:400;color:var(--muted)}
+.q-f input,.q-f select,.q-f textarea{font:inherit;font-size:16px;line-height:24px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);transition:border-color .3s cubic-bezier(.22,1,.36,1)}
+.q-f textarea{min-height:144px;resize:vertical}
+.q-f input:focus,.q-f select:focus,.q-f textarea:focus{outline:2px solid #7C5CFF;outline-offset:1px;border-color:#7C5CFF}
+.q-f .err{display:none;font-size:12px;line-height:16px;color:#C8372D}
+.q-f.bad .err{display:block}.q-f.bad input,.q-f.bad textarea{border-color:#C8372D}
+.q-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.q-chips label{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--rule);border-radius:9999px;font-size:14px;line-height:20px;cursor:pointer;transition:border-color .3s cubic-bezier(.22,1,.36,1),background .3s cubic-bezier(.22,1,.36,1)}
+.q-chips input{accent-color:#7C5CFF}
+.q-chips label:has(input:checked){border-color:#7C5CFF;background:rgba(124,92,255,.08)}
+.q-send{width:100%;justify-content:center;margin-top:8px}
+.q-send[disabled]{opacity:.5;cursor:not-allowed}
+.q-msg{display:none;margin-top:16px;padding:16px;border-radius:8px;font-size:14px;line-height:20px}
+.q-msg.err{display:block;background:rgba(200,55,45,.08);color:#C8372D}
+.q-done{display:none;border:1px solid var(--rule);border-radius:16px;padding:40px 32px}
+.q-done.show{display:block}.q-done h2{margin:0 0 8px;font-size:30px;line-height:36px}
+.q-side{display:flex;flex-direction:column;gap:16px}
+.q-side .sv-card h3{font-size:18px;line-height:28px}
+.q-side ol{list-style:decimal;margin:0;padding-left:20px;font-size:14px;line-height:20px;color:var(--muted)}
+.q-side ol li{margin-bottom:8px}
+.q-mail{font-family:var(--font-mono);font-size:14px;color:var(--ink)}
+@media (max-width:900px){.q-grid{grid-template-columns:1fr}.q-row{grid-template-columns:1fr}.q-form{padding:24px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/backgrounds.css" />
+<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+.sv-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sv-hero{padding:96px 0 64px}
+.sv-eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.sv-h1{font-size:60px;line-height:1;font-weight:600;letter-spacing:-.02em;max-width:680px;text-wrap:balance;margin:0 0 24px;
+  background:linear-gradient(90deg,var(--ink),var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sv-sub{font-size:18px;line-height:28px;color:var(--muted);max-width:680px;text-wrap:pretty;margin:0 0 32px}
+.sv-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sv-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)}
+.sv-btn:hover{transform:translateY(-1px)}.sv-btn:active{transform:scale(.98)}
+.sv-btn:focus-visible,.sv-ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sv-ghost{display:inline-flex;padding:8px 12px;border-radius:8px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--rule-strong,var(--rule))}
+.sv-proof{margin-top:24px;font-size:14px;line-height:20px;color:var(--muted)}
+.sv-sec{padding:80px 0;border-top:1px solid var(--rule)}
+.sv-h2{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.01em;margin:0 0 16px;max-width:680px;text-wrap:balance}
+.sv-lead{font-size:16px;line-height:24px;color:var(--muted);max-width:680px;margin:0 0 40px;text-wrap:pretty}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv-card{border:1px solid var(--rule);border-radius:16px;padding:24px;background:var(--paper)}
+.sv-card h3{font-size:20px;line-height:28px;font-weight:600;margin:0 0 8px}
+.sv-card p{font-size:14px;line-height:20px;color:var(--muted);margin:0 0 12px;text-wrap:pretty}
+.sv-card ul{margin:0;padding-left:18px;font-size:14px;line-height:20px;color:var(--muted)}
+.sv-card .sv-from{font-family:var(--font-mono);font-size:12px;line-height:16px;color:var(--ink);margin-top:16px}
+.sv-card a.sv-more{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.sv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.sv-step{border:1px solid var(--rule);border-radius:16px;padding:24px}
+.sv-step b{display:block;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:8px}
+.sv-step h3{font-size:18px;line-height:28px;font-weight:600;margin:0 0 4px}
+.sv-step p{font-size:14px;line-height:20px;color:var(--muted);margin:0}
+.sv-tag{padding:96px 0;border-top:1px solid var(--rule)}
+.sv-tag p{font-size:48px;line-height:1.05;font-weight:600;max-width:900px;margin:0;text-wrap:balance}
+.sv-tag span{opacity:.3;transition:opacity .5s cubic-bezier(.22,1,.36,1)}.sv-tag span.on{opacity:1}
+.sv-faq details{border-top:1px solid var(--rule);padding:16px 0}
+.sv-faq summary{font-size:18px;line-height:28px;font-weight:500;cursor:pointer}
+.sv-faq p{font-size:16px;line-height:24px;color:var(--muted);margin:8px 0 0;max-width:760px}
+.sv-final{padding:96px 0;border-top:1px solid var(--rule);text-align:left}
+.sv-table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.sv-table th,.sv-table td{text-align:left;padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.sv-table th{font-weight:600}
+.sv-price{font-size:30px;line-height:36px;font-weight:600}
+.sv-note{font-size:12px;line-height:16px;color:var(--muted);margin-top:16px}
+.sv-reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sv-reveal.in{opacity:1;transform:none}
+/* 17 Dec design pass */
+.sv-card ul{list-style:disc}
+.sv-hero{position:relative;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23000' fill-opacity='.08'/%3E%3C/svg%3E")}
+[data-theme="ink"] .sv-hero{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23fff' fill-opacity='.08'/%3E%3C/svg%3E")}
+.sv-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.sv-pill{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--rule);border-radius:9999px;font-size:12px;line-height:16px;font-weight:500;color:var(--muted);background:var(--paper);margin-bottom:24px}
+.sv-pill i{width:8px;height:8px;border-radius:9999px;background:#22A06B;display:inline-block}
+.sv-btn.violet{background:#7C5CFF;border-color:#7C5CFF;color:#fff}
+.sv-vis{position:relative;padding-bottom:112px}
+.sv-win{position:relative;margin-left:auto;width:92%;border:1px solid var(--rule);border-radius:16px;background:var(--paper);box-shadow:0 24px 64px rgba(14,14,12,.10);overflow:hidden}
+.sv-win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.sv-win-bar b{width:12px;height:12px;border-radius:9999px;background:var(--rule)}
+.sv-win-bar span{margin-left:8px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.sv-win-body{padding:24px 24px 80px}
+.sv-win-body h4{margin:0 0 4px;font-size:16px;line-height:24px;font-weight:600}
+.sv-win-body p{margin:0 0 16px;font-size:12px;line-height:16px;color:var(--muted)}
+.sv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:14px;line-height:20px}
+.sv-chip{font-size:12px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:9999px;white-space:nowrap}
+.sv-chip.done{background:rgba(34,160,107,.12);color:#1A7F55}
+.sv-chip.now{background:rgba(124,92,255,.14);color:#6A48F0}
+.sv-chip.next{background:var(--rule);color:var(--muted)}
+.sv-bar{height:8px;border-radius:9999px;background:var(--rule);margin-top:16px;overflow:hidden}
+.sv-bar i{display:block;height:100%;width:62%;background:#7C5CFF;border-radius:9999px;transform-origin:left;animation:svgrow 1.6s cubic-bezier(.22,1,.36,1) both .4s}
+@keyframes svgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sv-phone{position:absolute;left:0;bottom:0;width:200px;border:1px solid var(--rule);border-radius:24px;background:var(--paper);padding:12px;box-shadow:0 24px 48px rgba(14,14,12,.14);animation:svfloat 6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes svfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sv-phone-in{border-radius:12px;border:1px solid var(--rule);padding:12px}
+.sv-phone-in .t{font-size:12px;font-weight:600;margin-bottom:8px}
+.sv-phone-in .l{height:8px;border-radius:4px;background:var(--rule);margin:8px 0}
+.sv-phone-in .l.s{width:60%}
+.sv-phone-in .k{margin-top:12px;padding:8px;border-radius:8px;background:#7C5CFF;color:#fff;font-size:12px;font-weight:600;text-align:center}
+.sv-cap{position:absolute;right:0;bottom:80px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.sv-stack{padding:32px 0;border-top:1px solid var(--rule)}
+.sv-stack-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.sv-stack-in span:first-child{font-size:14px;color:var(--muted);margin-right:12px}
+.sv-stack-in em{font-style:normal;font-family:var(--font-mono);font-size:12px;line-height:16px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px}
+.sv-ico{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:rgba(124,92,255,.10);color:#7C5CFF;margin-bottom:16px}
+.sv-ico svg{width:24px;height:24px}
+.sv-card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),opacity .7s cubic-bezier(.22,1,.36,1)}
+.sv-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(14,14,12,.08)}
+.sv-tag{border-top:0}
+
+.sv-steps{position:relative}
+.sv-step b{display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;border:1px solid #7C5CFF;color:#7C5CFF;font-size:12px;margin-bottom:16px}
+.sv-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv-price-tile{border:1px solid var(--rule);border-radius:16px;padding:24px;text-decoration:none;color:var(--ink);transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1)}
+.sv-price-tile:hover{transform:translateY(-4px);border-color:#7C5CFF}
+.sv-price-tile small{display:block;font-size:14px;line-height:20px;color:var(--muted);margin-bottom:8px}
+.sv-price-tile strong{display:block;font-size:30px;line-height:36px;font-weight:600}
+.sv-price-tile span{display:block;margin-top:8px;font-size:14px;line-height:20px;color:var(--muted)}
+.sv-faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
+.sv-faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px}
+.sv-faq summary::-webkit-details-marker{display:none}
+.sv-faq summary::after{content:"+";font-size:24px;line-height:28px;color:var(--muted);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sv-faq details[open] summary::after{transform:rotate(45deg)}
+.sv-final{border-top:0;padding:48px 0 96px}
+.sv-final-card{background:#181818;color:#fff;border-radius:24px;padding:64px 48px}
+.sv-final-card .sv-h2{color:#fff}
+.sv-final-card .sv-lead{color:rgba(255,255,255,.65)}
+.sv-final-card .sv-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.sv-btn:focus-visible,.sv-ghost:focus-visible,.sv-price-tile:focus-visible{outline:2px solid #7C5CFF;outline-offset:2px}
+@media (max-width:900px){.sv-grid,.sv-steps,.sv-prices,.sv-faq-grid{grid-template-columns:1fr}.sv-h1{font-size:48px}.sv-tag p{font-size:30px;line-height:36px}.sv-hero{padding:64px 0 48px}
+  .sv-hero-grid{grid-template-columns:1fr}.sv-final-card{padding:40px 24px}}
+@media (max-width:480px){.sv-h1{font-size:36px;line-height:40px}.sv-h2{font-size:30px;line-height:36px}.sv-tag p{font-size:24px;line-height:32px}.sv-table{display:block;overflow-x:auto}
+  .sv-win{width:100%}.sv-phone{width:160px}}
+@media (prefers-reduced-motion:reduce){.sv-reveal{opacity:1;transform:none;transition:none}.sv-tag span{opacity:1;transition:none}
+  .sv-phone,.sv-bar i{animation:none}.sv-card:hover,.sv-price-tile:hover{transform:none}}
+/* 17 Dec: SKULL-style dark hero + weekly update console */
+.ad-hero{background:#0E0E0C;color:#F2EFE9;padding:96px 0 80px;position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(242,239,233,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,239,233,.05) 1px,transparent 1px);background-size:48px 48px}
+.ad-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.ad-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,239,233,.6)}
+.ad-kicker i{width:8px;height:8px;border-radius:9999px;background:#7C5CFF;display:inline-block}
+.ad-word{font-family:var(--font-sans);font-weight:700;font-size:clamp(72px,11vw,144px);line-height:1;letter-spacing:-.05em;margin:24px 0;color:#F2EFE9}
+.ad-word b{color:#7C5CFF;font-weight:700}
+.ad-h1{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:0 0 16px;max-width:680px;color:#F2EFE9;text-wrap:balance}
+.ad-serif{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.ad-sub{font-size:18px;line-height:28px;color:rgba(242,239,233,.72);max-width:600px;margin:0 0 32px;text-wrap:pretty}
+.ad-hero .sv-ghost{color:#F2EFE9;border-color:rgba(242,239,233,.28)}
+.ad-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.ad-chips span{font-family:var(--font-mono);font-size:12px;color:rgba(242,239,233,.7);border:1px solid rgba(242,239,233,.18);border-radius:9999px;padding:4px 12px}
+.ad-mark{display:grid;place-items:center}
+.ad-mark svg{width:100%;max-width:380px;height:auto;filter:drop-shadow(16px 16px 0 #7C5CFF)}
+.ad-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.ad-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7C5CFF;margin-bottom:12px}
+.ad-dark{background:#0E0E0C;color:#F2EFE9;padding:96px 0}
+.ad-dark .sv-h2{color:#F2EFE9}.ad-dark .sv-lead{color:rgba(242,239,233,.65)}
+.ad-console{border:1px solid rgba(242,239,233,.16);border-radius:16px;background:#161614;padding:24px;font-family:var(--font-mono)}
+.ad-con-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,239,233,.55);margin-bottom:16px}
+.ad-con-top em{font-style:normal;border:1px solid rgba(242,239,233,.3);border-radius:9999px;padding:2px 8px}
+.ad-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.ad-stats div{border:1px solid rgba(242,239,233,.12);border-radius:8px;padding:12px}
+.ad-stats b{display:block;font-family:var(--font-sans);font-size:30px;line-height:36px;font-weight:600;color:#F2EFE9}
+.ad-stats span{font-size:12px;color:rgba(242,239,233,.55);text-transform:uppercase;letter-spacing:.08em}
+.ad-line{display:grid;grid-template-columns:16px 1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(242,239,233,.08);font-size:14px;line-height:20px;color:rgba(242,239,233,.8)}
+.ad-line i{width:8px;height:8px;border-radius:9999px;margin-top:6px;background:#22A06B}.ad-line i.v{background:#7C5CFF}.ad-line i.o{background:transparent;border:1px solid rgba(242,239,233,.4)}
+.ad-line b{font-weight:500;color:#F2EFE9}
+.ad-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ad-foot span{font-size:12px;border:1px solid rgba(242,239,233,.16);border-radius:4px;padding:2px 8px;color:rgba(242,239,233,.6)}
+.ad-note{font-size:12px;line-height:16px;color:rgba(242,239,233,.45);margin-top:16px}
+@media (max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-mark{display:none}.ad-hero{padding:64px 0 56px}.ad-dark{padding:64px 0}}
+@media (max-width:480px){.ad-stats b{font-size:24px;line-height:32px}.ad-line{grid-template-columns:16px 1fr}.ad-line span:last-child{grid-column:2}}
+</style>
+<style>
+.wl-points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.wl-small{font-size:12px;line-height:16px;color:var(--muted);margin-top:12px}
+@media (max-width:900px){.wl-points{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="nav-mark" aria-label="adris.tech home">
+      <svg class="logo" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+        <path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/>
+        <path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="currentColor"/>
+      </svg>
+      <span>adris<span style="color: var(--muted-2); font-weight: 400;">.tech</span></span>
+      <span class="dot"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li class="has-dropdown" data-services-menu>
+        <a href="/services" style="display:inline-flex;align-items:center;">Services<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/services"><span class="nav-dd-tag">01</span>All services</a>
+            <a href="/services#web"><span class="nav-dd-tag">02</span>Web applications</a>
+            <a href="/services#apps"><span class="nav-dd-tag">03</span>Android and Windows apps</a>
+            <a href="/services#automation"><span class="nav-dd-tag">04</span>Automation and integrations</a>
+            <a href="/services#websites"><span class="nav-dd-tag">05</span>Websites</a>
+            <a href="/services#video"><span class="nav-dd-tag">06</span>Video production</a>
+            <div class="nav-dd-sep"></div>
+            <a href="/services#how"><span class="nav-dd-tag">07</span>How we work</a>
+            <a href="/pricing"><span class="nav-dd-tag">08</span>Prices</a>
+          </div>
+        </div>
+      </li>
+      <li class="has-dropdown" data-apps-menu>
+        <a href="/apps" style="display:inline-flex;align-items:center;">Apps<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/apps"><span class="nav-dd-tag">01</span>All our apps</a>
+            <a href="/gstflow" data-app="gstflow" data-os="all"><span class="nav-dd-tag">02</span>GSTFlow &middot; Android and Windows &middot; coming soon</a>
+            <div class="nav-dd-sep"></div>
+            <a href="/gstflow#join"><span class="nav-dd-tag">03</span>Join the waitlist</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/pricing">Pricing</a></li>
+      <li class="has-dropdown">
+        <a href="/skull" style="display:inline-flex;align-items:center;"><span style="display:inline-flex;align-items:baseline;white-space:nowrap"><svg class="sk-ico" aria-hidden="true" viewBox="0 0 9 9" width="12" height="12" shape-rendering="crispEdges" style="vertical-align:-2px;margin-right:5px;fill:currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></svg>skull</span><span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/skull"><span class="nav-dd-tag">01</span>Overview</a>
+            <a href="/skull#services"><span class="nav-dd-tag">02</span>Services</a>
+            <a href="/skull#blog"><span class="nav-dd-tag">03</span>Research blog</a>
+            <a href="/skull#open-source"><span class="nav-dd-tag">04</span>Open source</a>
+            <div class="nav-dd-sep"></div>
+            <a href="/skull#rules"><span class="nav-dd-tag">05</span>How we work</a>
+            <a href="/skull#check"><span class="nav-dd-tag">06</span>Free security check</a>
+          </div>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="/contact" style="display:inline-flex;align-items:center;">Company<span class="dd-chevron"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-inner">
+            <a href="/blog"><span class="nav-dd-tag">01</span>Blog</a>
+            <a href="/sales-partners"><span class="nav-dd-tag">02</span>Sales partners</a>
+            <a href="/contact"><span class="nav-dd-tag">03</span>Contact</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="nav-right">
+      <a id="navSignIn" href="/signin" style="padding:7px 14px;border:1px solid var(--rule-strong);border-radius:8px;font-size:12px;font-weight:500;color:var(--ink);text-decoration:none;transition:all .15s;white-space:nowrap;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--rule-strong)';this.style.color='var(--ink)'">Sign in</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <span class="tt-track">
+          <span class="tt-thumb" aria-hidden="true"></span>
+          <span class="tt-l tt-paper">Paper</span>
+          <span class="tt-l tt-ink">Ink</span>
+        </span>
+      </button>
+      <a href="/contact" class="btn">
+        Book a call
+        <svg class="arrow" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+          <path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+      </a>
+      <button class="nav-ham" id="navHam" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section class="sv-hero"><div class="sv-wrap">
+  <div class="sv-eyebrow">Pilot list · Web and Windows</div>
+  <h1 class="sv-h1">Know when your team is overloaded, without watching their screens.</h1>
+  <p class="sv-sub">Team Focus shows focus time and workload by team, so you can spread work before people burn out. No screenshots, no keystrokes, no webcam.</p>
+  <div class="sv-cta"><a class="sv-btn violet" href="#join">Join the pilot list</a></div>
+</div></section>
+
+<section class="sv-sec"><div class="sv-wrap">
+  <h2 class="sv-h2">What Team Focus does</h2>
+  <div class="wl-points"><div class="sv-card"><h3>People see their own data first</h3><p>Each person sees their focus time and meetings. Managers see team totals, not screens.</p></div><div class="sv-card"><h3>Overload warnings</h3><p>A clear flag when a team has too many meetings or too little focus time, early enough to act.</p></div><div class="sv-card"><h3>Built for consent</h3><p>Designed for UK and EU rules from day one: a clear notice, consent and no hidden tracking.</p></div></div>
+</div></section>
+
+<section class="sv-sec" id="join"><div class="sv-wrap q-grid">
+  <div>
+    <form class="q-form" id="wl-form" novalidate>
+      <div class="q-row">
+        <div class="q-f"><label for="wl-name">Name <small>(optional)</small></label><input id="wl-name" autocomplete="name" /></div>
+        <div class="q-f"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required /><span class="err">Please enter a valid email.</span></div>
+      </div>
+      <div class="q-f"><label for="wl-kind">How big is your company?</label>
+        <select id="wl-kind"><option value="">Choose one</option><option>1 to 10 people</option><option>11 to 50 people</option><option>51 to 200 people</option><option>More than 200 people</option></select></div>
+      <button class="sv-btn violet q-send" id="wl-send" type="submit">Join the pilot list</button>
+      <p class="wl-small">We use your email only to tell you about Team Focus. One click to leave the list. See our <a href="/privacy">privacy policy</a>.</p>
+      <div class="q-msg" id="wl-msg" role="alert"></div>
+    </form>
+    <div class="q-done" id="wl-done"><h2>You are in.</h2><p>Thanks. We will email you about a short call and an early pilot when it is ready.</p></div>
+  </div>
+  <aside class="q-side"><div class="sv-card"><h3>Why a waitlist?</h3><p>We build Team Focus only if enough people want it. Your answer decides what we build first.</p><p class="wl-small">We are looking for a few companies to try an early version and tell us what is missing.</p></div>
+  <div class="sv-card"><h3>Who is behind it</h3><p>adris.tech, a software company in Bengaluru that builds apps, web applications and automation for companies in the US, UK and Europe.</p><p class="wl-small">adris.tech, 106, 1st A Main, 2nd B Cross, OMBR Layout, Banaswadi, Bengaluru, Karnataka 560043, India</p></div></aside>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand-mark" href="/#top">
+          <svg class="flogo" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+            <path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="currentColor"/>
+            <path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="currentColor"/>
+          </svg>
+          <span>adris.tech</span><span class="dot"></span>
+        </a>
+        <span class="tag">tech / blr</span>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/services#web">Web applications</a></li>
+          <li><a href="/services#apps">Android and Windows apps</a></li>
+          <li><a href="/services#automation">Automation</a></li>
+          <li><a href="/services#websites">Websites</a></li>
+          <li><a href="/services#video">Video production</a></li>
+          <li><a href="/skull">Security checks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/skull"><span style="display:inline-flex;align-items:baseline;white-space:nowrap"><svg class="sk-ico" aria-hidden="true" viewBox="0 0 9 9" width="12" height="12" shape-rendering="crispEdges" style="vertical-align:-2px;margin-right:5px;fill:currentColor"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></svg>skull · security</span></a></li>
+          <li><a href="/pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="/contact">Book a call</a></li>
+          <li><a href="/sales-partners">Sales partners</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="meta">© 2026 adris.tech · Bengaluru, India</span>
+      <span class="meta">Built in Bengaluru · Working with clients in the US, UK and Europe</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var URL='https://xkkqcqsacgdrfwbwdqsp.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
+  var APP='team-focus';
+  var f=document.getElementById('wl-form'), btn=document.getElementById('wl-send'), msg=document.getElementById('wl-msg');
+  var qs=new URLSearchParams(location.search);
+  var source=qs.get('src')||qs.get('utm_source')||(document.referrer?new URL(document.referrer).hostname:'direct');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.className='q-msg';
+    var email=document.getElementById('wl-email').value.trim();
+    var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    document.getElementById('wl-email').closest('.q-f').classList.toggle('bad',!ok);
+    if(!ok){document.getElementById('wl-email').focus();return;}
+    btn.disabled=true; btn.textContent='Sending...';
+    fetch(URL+'/rest/v1/app_waitlist',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({app:APP,email:email,name:document.getElementById('wl-name').value.trim()||null,source:source.slice(0,60),
+        kind:document.getElementById('wl-kind').value||null})})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); f.style.display='none'; document.getElementById('wl-done').classList.add('show'); })
+    .catch(function(){ msg.className='q-msg err'; msg.textContent='Sending failed. Please try again, or email founder@adris.tech.'; btn.disabled=false; btn.textContent='Join the pilot list'; });
+  });
+})();
+</script>
+
+</body>
+</html>
