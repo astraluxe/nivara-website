@@ -211,6 +211,10 @@
   ],
   "rewrites": [
     {
+      "source": "/waitlist",
+      "destination": "/waitlist/index.html"
+    },
+    {
       "source": "/waitlist/:app",
       "destination": "/waitlist/:app.html"
     },

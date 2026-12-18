@@ -10,6 +10,7 @@
 <meta property="og:title" content="Your clinic&#x27;s own app: booking, reminders and home exercises | Early access" />
 <meta property="og:description" content="A branded app for physio and dental clinics: patients book, get reminders and follow home exercises in one place, under your clinic&#x27;s name. Join the list." />
 <meta property="og:url" content="https://www.adris.tech/waitlist/clinic-app" />
+<meta property="og:image" content="https://www.adris.tech/media/waitlist/clinic-app.jpg" />
 <link rel="canonical" href="https://www.adris.tech/waitlist/clinic-app" />
 <meta name="robots" content="noindex, follow" />
 <style>
@@ -40,14 +41,12 @@
 .q-side ol li{margin-bottom:8px}
 .q-mail{font-family:var(--font-mono);font-size:14px;color:var(--ink)}
 @media (max-width:900px){.q-grid{grid-template-columns:1fr}.q-row{grid-template-columns:1fr}.q-form{padding:24px}}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
+</style><link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css" />
 <link rel="stylesheet" href="/backgrounds.css" />
-<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
-<style>
+<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script><style>
 .sv-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .sv-hero{padding:96px 0 64px}
 .sv-eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
@@ -193,11 +192,33 @@
 .ad-note{font-size:12px;line-height:16px;color:rgba(242,239,233,.45);margin-top:16px}
 @media (max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-mark{display:none}.ad-hero{padding:64px 0 56px}.ad-dark{padding:64px 0}}
 @media (max-width:480px){.ad-stats b{font-size:24px;line-height:32px}.ad-line{grid-template-columns:16px 1fr}.ad-line span:last-child{grid-column:2}}
-</style>
-<style>
+</style><style>
+.wl-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.wl-vid{position:relative;justify-self:center;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:var(--tint);box-shadow:0 24px 64px rgba(14,14,12,.14)}
+.wl-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.wl-mascot{width:88px;height:88px;flex:none}
+.wl-meet{display:flex;gap:16px;align-items:center;margin-top:24px;padding:12px 16px;border:1px solid var(--rule);border-radius:16px;max-width:520px;background:var(--paper)}
+.wl-meet p{margin:0;font-size:14px;line-height:20px;color:var(--muted)}
 .wl-points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .wl-small{font-size:12px;line-height:16px;color:var(--muted);margin-top:12px}
-@media (max-width:900px){.wl-points{grid-template-columns:1fr}}
+.wl-or{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:12px;color:var(--muted)}
+.wl-or:before,.wl-or:after{content:"";flex:1;height:1px;background:var(--rule)}
+.wl-g{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px;line-height:24px;font-weight:600;cursor:pointer;transition:border-color .3s cubic-bezier(.22,1,.36,1)}
+.wl-g:hover{border-color:#7C5CFF}
+.wl-g svg{width:20px;height:20px}
+.wl-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wl-card{border:1px solid var(--rule);border-radius:16px;padding:24px;background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.wl-card .wl-art{height:160px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.wl-card .wl-art img{width:140px;height:140px}
+.wl-card h3{margin:0;font-size:20px;line-height:28px}
+.wl-card p{margin:0;font-size:14px;line-height:20px;color:var(--muted)}
+.wl-card .wl-tag{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.wl-card a{margin-top:auto}
+.wl-pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.wl-pick label{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--rule);border-radius:9999px;font-size:14px;line-height:20px;cursor:pointer}
+.wl-pick input{accent-color:#7C5CFF}
+.wl-pick label:has(input:checked){border-color:#7C5CFF;background:rgba(124,92,255,.08)}
+@media (max-width:900px){.wl-hero,.wl-points,.wl-cards{grid-template-columns:1fr}.wl-vid{max-width:280px}}
 </style>
 </head>
 <body>
@@ -236,7 +257,7 @@
             <a href="/apps"><span class="nav-dd-tag">01</span>All our apps</a>
             <a href="/gstflow" data-app="gstflow" data-os="all"><span class="nav-dd-tag">02</span>GSTFlow &middot; Android and Windows &middot; coming soon</a>
             <div class="nav-dd-sep"></div>
-            <a href="/gstflow#join"><span class="nav-dd-tag">03</span>Join the waitlist</a>
+            <a href="/waitlist/sleep-debt"><span class="nav-dd-tag">03</span>SleepBack &middot; sleep debt coach &middot; waitlist</a><a href="/waitlist/team-focus"><span class="nav-dd-tag">04</span>Team Focus &middot; for teams &middot; pilot list</a><a href="/waitlist/clinic-app"><span class="nav-dd-tag">05</span>Clinic App &middot; for clinics &middot; waitlist</a><a href="/waitlist"><span class="nav-dd-tag">06</span>All waitlists</a>
           </div>
         </div>
       </li>
@@ -288,11 +309,15 @@
   </div>
 </nav>
 <main id="main">
-<section class="sv-hero"><div class="sv-wrap">
-  <div class="sv-eyebrow">For physio and dental clinics · iPhone, Android and web</div>
-  <h1 class="sv-h1">Your clinic&#x27;s own app. Booking, reminders and home exercises in one place.</h1>
-  <p class="sv-sub">Patients download your app, with your name and logo, not a stranger&#x27;s. They book, get reminders and follow their exercise plan. Your team runs it from one web page.</p>
-  <div class="sv-cta"><a class="sv-btn violet" href="#join">Join the clinic list</a></div>
+<section class="sv-hero"><div class="sv-wrap wl-hero" style="--tint:#FFF3E6">
+  <div>
+    <div class="sv-eyebrow">For physio and dental clinics · iPhone, Android and web</div>
+    <h1 class="sv-h1">Your clinic&#x27;s own app. Booking, reminders and home exercises in one place.</h1>
+    <p class="sv-sub">Patients download your app, with your name and logo, not a stranger&#x27;s. They book, get reminders and follow their exercise plan. Your team runs it from one web page.</p>
+    <div class="sv-cta"><a class="sv-btn violet" href="#join">Join the clinic list</a><a class="sv-ghost" href="/waitlist">See all new apps</a></div>
+    <div class="wl-meet"><img class="wl-mascot" src="/images/mascots/patch.svg" alt="" width="88" height="88" /><p>Meet Patch, the Clinic App mascot. Watch the 24 second preview to see the app.</p></div>
+  </div>
+  <div class="wl-vid"><video src="/media/waitlist/clinic-app.mp4" poster="/media/waitlist/clinic-app.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
 </div></section>
 
 <section class="sv-sec"><div class="sv-wrap">
@@ -301,21 +326,20 @@
 </div></section>
 
 <section class="sv-sec" id="join"><div class="sv-wrap q-grid">
-  <div>
-    <form class="q-form" id="wl-form" novalidate>
-      <div class="q-row">
-        <div class="q-f"><label for="wl-name">Name <small>(optional)</small></label><input id="wl-name" autocomplete="name" /></div>
-        <div class="q-f"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required /><span class="err">Please enter a valid email.</span></div>
-      </div>
-      <div class="q-f"><label for="wl-kind">What kind of clinic do you run?</label>
-        <select id="wl-kind"><option value="">Choose one</option><option>Physiotherapy</option><option>Dental</option><option>Chiropractic or osteopathy</option><option>Other</option></select></div>
-      <button class="sv-btn violet q-send" id="wl-send" type="submit">Join the clinic list</button>
-      <p class="wl-small">We use your email only to tell you about Clinic App. One click to leave the list. See our <a href="/privacy">privacy policy</a>.</p>
-      <div class="q-msg" id="wl-msg" role="alert"></div>
-    </form>
-    <div class="q-done" id="wl-done"><h2>You are in.</h2><p>Thanks. We will email you to arrange a short call about your clinic.</p></div>
+  <div><form class="q-form" id="wl-form" novalidate>
+  <div class="q-row">
+    <div class="q-f"><label for="wl-name">Name <small>(optional)</small></label><input id="wl-name" autocomplete="name" /></div>
+    <div class="q-f"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required /><span class="err">Please enter a valid email.</span></div>
   </div>
-  <aside class="q-side"><div class="sv-card"><h3>Why a waitlist?</h3><p>We build Clinic App only if enough people want it. Your answer decides what we build first.</p><p class="wl-small">We will build for a small first group of clinics and shape it around their feedback.</p></div>
+  <div class="q-row"><div class="q-f"><label for="wl-kind">What kind of clinic do you run?</label><select id="wl-kind"><option value="">Choose one</option><option>Physiotherapy</option><option>Dental</option><option>Chiropractic or osteopathy</option><option>Other</option></select></div><div class="q-f"><label for="wl-wants">Which phones do most of your patients use?</label><select id="wl-wants"><option value="">Choose one</option><option value="ios">Mostly iPhone</option><option value="android">Mostly Android</option><option value="both">A mix of both</option></select></div></div><div class="q-f"><label for="wl-note">What booking or exercise tools do you use today? (optional)</label><textarea id="wl-note" maxlength="1000" style="min-height:96px"></textarea></div>
+  <button class="sv-btn violet q-send" id="wl-send" type="submit">Join the clinic list</button>
+  <div class="wl-or">or</div>
+  <button class="wl-g" id="wl-google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+  <p class="wl-small">We use your email only to tell you about Clinic App. One click to leave the list. See our <a href="/privacy">privacy policy</a>.</p>
+  <div class="q-msg" id="wl-msg" role="alert"></div>
+</form>
+<div class="q-done" id="wl-done"><h2>You are in.</h2><p>Thanks. We will email you to arrange a short call about your clinic.</p></div></div>
+  <aside class="q-side"><div class="sv-card"><h3>Why a waitlist?</h3><p>We build Clinic App only if enough people want it. Your answers decide what we build first.</p><p class="wl-small">We will build for a small first group of clinics and shape it around their feedback.</p></div>
   <div class="sv-card"><h3>Who is behind it</h3><p>adris.tech, a software company in Bengaluru that builds apps, web applications and automation for companies in the US, UK and Europe.</p><p class="wl-small">adris.tech, 106, 1st A Main, 2nd B Cross, OMBR Layout, Banaswadi, Bengaluru, Karnataka 560043, India</p></div></aside>
 </div></section>
 </main>
@@ -372,28 +396,52 @@
     </div>
   </div>
 </footer>
+<script>window.WL_APP = 'clinic-app';</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
   var URL='https://xkkqcqsacgdrfwbwdqsp.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
-  var APP='clinic-app';
-  var f=document.getElementById('wl-form'), btn=document.getElementById('wl-send'), msg=document.getElementById('wl-msg');
-  var qs=new URLSearchParams(location.search);
-  var source=qs.get('src')||qs.get('utm_source')||(document.referrer?new URL(document.referrer).hostname:'direct');
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); msg.className='q-msg';
-    var email=document.getElementById('wl-email').value.trim();
-    var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-    document.getElementById('wl-email').closest('.q-f').classList.toggle('bad',!ok);
-    if(!ok){document.getElementById('wl-email').focus();return;}
-    btn.disabled=true; btn.textContent='Sending...';
-    fetch(URL+'/rest/v1/app_waitlist',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify({app:APP,email:email,name:document.getElementById('wl-name').value.trim()||null,source:source.slice(0,60),
-        kind:document.getElementById('wl-kind').value||null})})
-    .then(function(r){ if(!r.ok) throw new Error(r.status); f.style.display='none'; document.getElementById('wl-done').classList.add('show'); })
-    .catch(function(){ msg.className='q-msg err'; msg.textContent='Sending failed. Please try again, or email founder@adris.tech.'; btn.disabled=false; btn.textContent='Join the clinic list'; });
+  var sb = window.supabase ? window.supabase.createClient(URL, KEY) : null;
+  var PEND = 'adris_wl_pending';
+  var qs = new URLSearchParams(location.search);
+  var source = (qs.get('src') || qs.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'direct')).slice(0, 60);
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function rows(apps, email, name, extra){ return apps.map(function(a){ return {app:a, email:email, name:name||null, source:extra.source||source,
+      kind:(extra.kind||'').slice(0,60)||null, wants:extra.wants||null, note:(extra.note||'').slice(0,1000)||null}; }); }
+  function post(list){ return fetch(URL + '/rest/v1/app_waitlist', {method:'POST', headers:{apikey:KEY, Authorization:'Bearer ' + KEY,
+      'Content-Type':'application/json', Prefer:'return=minimal'}, body:JSON.stringify(list)}).then(function(r){ if(!r.ok) throw new Error(r.status); }); }
+  function done(){ var f = document.getElementById('wl-form'); if (f) f.style.display = 'none'; var d = document.getElementById('wl-done'); if (d) { d.classList.add('show'); d.scrollIntoView({block:'center'}); } }
+  function fail(btn, label){ var m = document.getElementById('wl-msg'); m.className = 'q-msg err'; m.textContent = 'Sending failed. Please try again, or email founder@adris.tech.'; if (btn) { btn.disabled = false; btn.textContent = label; } }
+  function chosen(){ var p = document.querySelectorAll('#wl-apps input:checked'); return p.length ? [].map.call(p, function(i){ return i.value; }) : (window.WL_APP ? [window.WL_APP] : []); }
+  function extra(){ return {kind:val('wl-kind'), wants:val('wl-wants'), note:val('wl-note')}; }
+  var f = document.getElementById('wl-form');
+  if (f) f.addEventListener('submit', function(e){
+    e.preventDefault(); var btn = document.getElementById('wl-send'), label = btn.textContent, email = val('wl-email');
+    var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email); document.getElementById('wl-email').closest('.q-f').classList.toggle('bad', !ok);
+    var apps = chosen(); if (!ok) { document.getElementById('wl-email').focus(); return; }
+    if (!apps.length) { var m = document.getElementById('wl-msg'); m.className = 'q-msg err'; m.textContent = 'Pick at least one app.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending...';
+    post(rows(apps, email, val('wl-name'), extra())).then(done).catch(function(){ fail(btn, label); });
+  });
+  var g = document.getElementById('wl-google');
+  if (g && sb) g.addEventListener('click', function(){
+    var apps = chosen(); if (!apps.length) { var m = document.getElementById('wl-msg'); m.className = 'q-msg err'; m.textContent = 'Pick at least one app.'; return; }
+    try { localStorage.setItem(PEND, JSON.stringify({apps:apps, extra:extra(), source:source, at:Date.now()})); } catch (err) {}
+    g.disabled = true;
+    sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + '/signin'}});
+  });
+  // back from Google (via /signin): write the saved choice with the Google email
+  var raw = null; try { raw = localStorage.getItem(PEND); } catch (err) {}
+  if (raw && sb) sb.auth.getSession().then(function(res){
+    var s = res && res.data && res.data.session; if (!s) return;
+    var p = JSON.parse(raw); if (Date.now() - (p.at || 0) > 3600e3) { localStorage.removeItem(PEND); return; }
+    var meta = s.user.user_metadata || {}; var ex = p.extra || {}; ex.source = ('google ' + (p.source || '')).slice(0, 60);
+    post(rows(p.apps, s.user.email, meta.full_name || meta.name, ex)).then(function(){ localStorage.removeItem(PEND); done(); })
+      .catch(function(){ fail(null, ''); });
   });
 })();
 </script>
+
 
 </body>
 </html>
