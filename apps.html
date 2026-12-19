@@ -382,7 +382,7 @@
   function store(apps) {
     $("nav-all").setAttribute("aria-current", "page");
     var box = $("store"); box.innerHTML = "";
-    if (!apps.length) { box.appendChild(el("p", "body-6 mute", "Our first apps appear here soon.")); }
+    // (the desktop card below means the grid is never empty)
     apps.forEach(function (a) {
       var c = el("a", "card app"); c.href = link(a);
       var top = el("div", "top"); var i = el("img"); i.src = safeImg(a.icon); i.alt = a.name + " app icon";
@@ -392,6 +392,14 @@
       if (a.for) c.appendChild(el("p", "caption-3 mute", "For " + a.for));
       box.appendChild(c);
     });
+    // the adris desktop app (its own page, /apps/desktop) - not in catalog.json, which the office rewrites
+    var d = el("a", "card app"); d.href = "/apps/desktop";
+    var dt = el("div", "top"); var di = el("img"); di.src = "/icon.png"; di.alt = "adris desktop app icon";
+    var dn = el("div"); dn.appendChild(el("p", "title-2", "adris desktop")); dn.appendChild(el("span", "pill", "Download"));
+    dt.appendChild(di); dt.appendChild(dn); d.appendChild(dt);
+    d.appendChild(el("p", "body-6 mute", "Our AI desktop app in one small installer. Free to start, and it runs on your own machine."));
+    d.appendChild(el("p", "caption-3 mute", "For Windows and Linux"));
+    box.appendChild(d);
     rise();
   }
 

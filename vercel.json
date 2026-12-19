@@ -140,7 +140,7 @@
     },
     {
       "source": "/local-ai-desktop",
-      "destination": "/services",
+      "destination": "/apps/desktop",
       "permanent": false
     },
     {
@@ -175,7 +175,7 @@
     },
     {
       "source": "/download",
-      "destination": "/apps",
+      "destination": "/apps/desktop",
       "permanent": false
     },
     {
@@ -225,6 +225,10 @@
     {
       "source": "/apps",
       "destination": "/apps.html"
+    },
+    {
+      "source": "/apps/desktop",
+      "destination": "/download.html"
     },
     {
       "source": "/apps/:slug([a-z0-9-]+)",
