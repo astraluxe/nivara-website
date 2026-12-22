@@ -48,7 +48,7 @@
     { h: 'And on your days off?', l: 'Sleeping in pays some of it back.', b: function () { return slider(A.off); }, key: 'off' },
     { h: 'What steals your sleep?', l: 'Pick as many as you like.', multi: true, b: function () { return opts([['late work', 'Late work'], ['phone', 'My phone'], ['early starts', 'Early starts'], ['kids', 'Kids'], ['shifts', 'Shift work'], ['busy mind', 'A busy mind']], 'two', A.steals, true); } },
     { h: 'Which phone do you use?', b: function () { return opts([['ios', 'iPhone'], ['android', 'Android'], ['both', 'Both']], '', A.phone); }, pick: function (v) { A.phone = v; } },
-    { h: 'Would you pay for an app that clears your sleep debt?', l: 'Your number stays free either way.', b: function () { return opts([['yes', 'Yes, if it works'], ['after trial', 'Maybe, after a free trial'], ['free only', 'Only if it is free']], '', A.pay); }, pick: function (v) { A.pay = v; } }
+    { h: 'If the app clears your sleep debt, how would you rather pay?', l: 'Checking your number stays free either way.', b: function () { return opts([['once', 'Once, and keep it'], ['yearly', 'A smaller price each year'], ['free only', 'Only if it is free']], '', A.pay); }, pick: function (v) { A.pay = v; } }
   ];
   function live() { var d = debt(); $('#oweN').textContent = hm(d); setRide(d); }
   function focusHead() { var h = $('h1,h2', body); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; } }
