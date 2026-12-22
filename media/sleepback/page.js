@@ -1,0 +1,147 @@
+/* SleepBack waitlist page: a six question survey that works out a rough sleep debt, then the sign-up. */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var URL_ = 'https://xkkqcqsacgdrfwbwdqsp.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
+  var APP = 'sleep-debt', GOAL = 300, PEND = 'adris_wl_pending';
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  var qs = new URLSearchParams(location.search), host = '';
+  try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  var source = (qs.get('src') || qs.get('utm_source') || host || 'direct').slice(0, 60);
+  function ref() { var r = qs.get('ref'); if (r) store.set('adris_wl_ref', r); else r = store.get('adris_wl_ref'); return r && /^[a-f0-9]{7}$/.test(r) ? r : null; }
+  var H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+  function rpc(fn, b) { return fetch(URL_ + '/rest/v1/rpc/' + fn, { method: 'POST', headers: H, body: JSON.stringify(b) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+
+  /* ---------- state ---------- */
+  var A = { need: null, work: 6, off: 7.5, steals: [], phone: null, pay: null }, step = 0, who = store.get('sb_who') || 'bear';
+  if (!WHO[who]) who = 'bear';
+  function hm(h) { var m = Math.round(h * 60); return m <= 0 ? '0h' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60 < 10 ? '0' : '') + m % 60 + 'm' : ''); }
+  // five work nights and two days off, against the sleep you say you need; extra sleep on days off counts back
+  function debt() { if (!A.need) return 0; return Math.max(0, 5 * (A.need - A.work) + 2 * (A.need - A.off)); }
+
+  /* ---------- balloon ---------- */
+  var ride = $('#ride'), mood = '', bagsOn = -1;
+  function drawRide(m) {
+    var s = balloon(m, [], { bar: 1, who: WHO[who] });
+    var b = BAGS.map(function (p, i) { return '<g class="bg off" data-i="' + i + '"><path d="M' + p[0] + ' 270 L' + p[0] + ' ' + (p[1] - 10) + '" ' + st('#7A5636', 2.5) + '/>' + bag(p[0], p[1]) + '</g>'; }).join('');
+    ride.innerHTML = '<svg viewBox="0 0 260 350" aria-hidden="true">' + b + s + '</svg>';
+  }
+  var shownMood = '';
+  function setRide(d, final) {
+    var m = final || (d <= 0 ? 'awake' : d < 5 ? 'awake' : d < 9 ? 'worried' : 'asleep');
+    if (m !== shownMood) { drawRide(m); shownMood = m; void ride.offsetWidth; }
+    var n = Math.min(8, Math.ceil(d));
+    all('.bg', ride).forEach(function (g) { var i = +g.dataset.i; g.classList.remove('drop'); g.classList.toggle('off', i >= n); });
+    var k = Math.min(1, d / 9); ride.style.transform = 'translateY(' + Math.round((k - .5) * (innerWidth < 900 ? 34 : 150)) + 'px)';
+    sky(k);
+  }
+  function sky(k) { $('.sky.night').style.opacity = k > .62 ? 1 : k > .3 ? .35 : 0; $('.sky.mid').style.opacity = k > .16 ? 1 : 0; $('.app').style.setProperty('--fg', k > .62 ? '#FFF8EC' : '#1B2A44'); }
+  function celebrate() { all('.bg:not(.off)', ride).forEach(function (g, i) { setTimeout(function () { g.classList.add('drop'); }, 160 * i); });
+    setTimeout(function () { drawRide('happy'); shownMood = 'happy'; ride.style.transform = 'translateY(' + (innerWidth < 900 ? -14 : -80) + 'px)'; sky(0); }, 1500); }
+
+  /* ---------- survey ---------- */
+  var body = $('#body'), owe = $('.owe'), TOTAL = 6;
+  function opts(list, cls, val, multi) { return '<div class="opts ' + cls + '">' + list.map(function (o) { var on = multi ? val.indexOf(o[0]) >= 0 : val === o[0]; return '<button type="button" class="opt" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+  function slider(v) { return '<div class="slide"><div class="num" id="sv" aria-live="polite">' + hm(v) + '</div><div class="pick"><button type="button" data-d="-.5" aria-label="Less">&minus;</button><input type="range" id="sr" min="3" max="11" step=".5" value="' + v + '" aria-label="Hours of sleep" /><button type="button" data-d=".5" aria-label="More">+</button></div></div>'; }
+  var Q = [
+    { h: 'How much sleep do you need to feel good?', b: function () { return opts([[7, '7 hours'], [7.5, '7h 30m'], [8, '8 hours'], [8.5, '8h 30m'], [9, '9 hours'], ['?', 'Not sure']], 'two', A.unsure ? '?' : A.need); }, pick: function (v) { A.unsure = v === '?'; A.need = A.unsure ? 8 : +v; } },
+    { h: 'On a work night, how much do you really get?', l: 'Think of this past week. No judgement.', b: function () { return slider(A.work); }, key: 'work' },
+    { h: 'And on your days off?', l: 'Sleeping in pays some of it back.', b: function () { return slider(A.off); }, key: 'off' },
+    { h: 'What steals your sleep?', l: 'Pick as many as you like.', multi: true, b: function () { return opts([['late work', 'Late work'], ['phone', 'My phone'], ['early starts', 'Early starts'], ['kids', 'Kids'], ['shifts', 'Shift work'], ['busy mind', 'A busy mind']], 'two', A.steals, true); } },
+    { h: 'Which phone do you use?', b: function () { return opts([['ios', 'iPhone'], ['android', 'Android'], ['both', 'Both']], '', A.phone); }, pick: function (v) { A.phone = v; } },
+    { h: 'Would you pay for an app that clears your sleep debt?', l: 'Your number stays free either way.', b: function () { return opts([['yes', 'Yes, if it works'], ['after trial', 'Maybe, after a free trial'], ['free only', 'Only if it is free']], '', A.pay); }, pick: function (v) { A.pay = v; } }
+  ];
+  function live() { var d = debt(); $('#oweN').textContent = hm(d); setRide(d); }
+  function focusHead() { var h = $('h1,h2', body); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; } }
+  function toSheet() { var r = $('.sheet').getBoundingClientRect(); if (r.top < 0 || (innerWidth < 900 && r.bottom > innerHeight + 40)) scrollTo({ top: Math.max(0, scrollY + r.bottom - innerHeight), behavior: 'smooth' }); }
+  function show(n, quiet) {
+    step = n; $('.app').classList.toggle('intro', n === 0); owe.classList.toggle('on', n >= 2 && n <= TOTAL);
+    if (n === 0) return intro();
+    if (n > TOTAL) return result();
+    var q = Q[n - 1], needNext = q.key || q.multi;
+    body.innerHTML = '<div class="step"><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="' + n + '" aria-label="Question ' + n + ' of 6"><i style="width:' + (n / TOTAL * 100) + '%"></i></div><h2>' + q.h + '</h2>' + (q.l ? '<p class="lead">' + q.l + '</p>' : '') + q.b()
+      + '<div class="row"><button type="button" class="cta back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M13.500 4.500 L7 11 L13.500 17.500" ' + st('currentColor', 3) + '/></svg></button>' + (needNext ? '<button type="button" class="cta" id="next">Next</button>' : '') + '</div></div>';
+    $('.back', body).onclick = function () { show(n - 1); };
+    if (needNext) $('#next').onclick = function () { show(n + 1); };
+    if (q.key) {
+      var r = $('#sr'), set = function (v) { v = Math.max(3, Math.min(11, v)); A[q.key] = v; r.value = v; r.style.setProperty('--p', (v - 3) / 8 * 100 + '%'); $('#sv').textContent = hm(v); live(); };
+      r.oninput = function () { set(+r.value); }; all('.pick button', body).forEach(function (b) { b.onclick = function () { set(A[q.key] + +b.dataset.d); }; }); set(A[q.key]);
+    } else all('.opt', body).forEach(function (b) { b.onclick = function () {
+      if (q.multi) { var v = b.dataset.v, i = A.steals.indexOf(v); if (i >= 0) A.steals.splice(i, 1); else A.steals.push(v); b.setAttribute('aria-pressed', i < 0); return; }
+      q.pick(b.dataset.v); all('.opt', body).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); setTimeout(function () { show(n + 1); }, 260); }; });
+    if (n >= 2) live(); if (!quiet) { focusHead(); toSheet(); }
+  }
+  function intro() {
+    body.innerHTML = '<div class="step"><h1>How much sleep do you owe?</h1><p class="lead">Six quick questions and you get your number. Free, no sign-up needed to see it.</p><div class="row"><button type="button" class="cta" id="go">Find my number</button></div><p class="fine">SleepBack is a sleep debt app we want to build. iPhone first, then Android.</p></div>';
+    $('#go').onclick = function () { show(1); }; setRide(2);
+  }
+  function result() {
+    var d = debt(), nights = Math.ceil(d * 60 / 45), done = step === 7 && A.need;
+    owe.classList.remove('on'); setRide(done ? d : 2);
+    var top = !done ? '<h2>Join the waitlist</h2><p class="lead">You skipped the questions, and that is fine.</p>'
+      : d <= 0 ? '<h2>You owe</h2><div class="num big">0h</div><p>Nothing to pay back this week. Enjoy the view.</p>'
+      : '<h2>You owe about</h2><div class="num big" id="rn">' + hm(d) + '</div><p>of sleep this week. Paid back 45 minutes at a time, that is <b>' + nights + (nights === 1 ? ' night' : ' nights') + '</b>. SleepBack would plan them around your week.</p>';
+    body.innerHTML = '<div class="step">' + top + '<form id="wf" novalidate><label class="f"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" /></label>'
+      + (done ? '<label class="tick"><input type="checkbox" id="ck" /><span>Also send my sleep hours, to help you build the right app. Optional.</span></label>' : '')
+      + '<button class="cta" id="sb" type="submit">Join the waitlist</button><div class="err" id="er" role="alert"></div></form><div class="or">or</div><button type="button" class="cta ghost" id="gg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.600 20.500H42V20H24v8h11.300C33.700 32.700 29.200 36 24 36c-6.600 0-12-5.400-12-12s5.400-12 12-12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.300-.1-2.400-.4-3.500z"/><path fill="#FF3D00" d="M6.300 14.700l6.600 4.800C14.700 15.100 19 12 24 12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 16.300 4 9.700 8.300 6.300 14.700z"/><path fill="#4CAF50" d="M24 44c5.200 0 9.900-2 13.400-5.200l-6.200-5.200C29.200 35.100 26.700 36 24 36c-5.200 0-9.600-3.300-11.300-8l-6.500 5C9.500 39.600 16.200 44 24 44z"/><path fill="#1976D2" d="M43.600 20.500H42V20H24v8h11.300c-.8 2.200-2.200 4.200-4.100 5.600l6.200 5.200C37 39.200 44 34 44 24c0-1.300-.1-2.400-.4-3.500z"/></svg>Continue with Google</button>'
+      + '<p class="fine">' + (done ? 'We save your email, phone type, what steals your sleep and your price answer. Your sleep hours stay on this device unless you tick the box. ' : '') + 'We only email about SleepBack, and you can leave any time. <a href="/privacy">Privacy policy</a></p>'
+      + (done ? '<p class="fine">A rough guide from your answers: five work nights and two days off. It is not medical advice.</p><p class="fine"><button type="button" class="skip" id="again" style="padding:0;font-size:14px;color:inherit">Change my answers</button></p>' : '') + '</div>';
+    if (done && d > 0) count($('#rn'), d);
+    var ag = $('#again'); if (ag) ag.onclick = function () { show(1); };
+    $('#wf').onsubmit = submit; $('#gg').onclick = google; focusHead(); toSheet();
+  }
+  function count(el, to) { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; var t0 = null; requestAnimationFrame(function f(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 1000); el.textContent = hm(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(f); }); }
+
+  /* ---------- sign-up ---------- */
+  function extra() {
+    var n = [], did = !!A.need; if (did) { n.push('survey v1'); if (A.pay) n.push('pay: ' + A.pay); if (A.steals.length) n.push('steals: ' + A.steals.join(', ')); var c = $('#ck'); if (c && c.checked) n.push('needs ' + hm(A.need) + (A.unsure ? ' (not sure)' : '') + ', work nights ' + hm(A.work) + ', days off ' + hm(A.off) + ', owes ' + hm(debt())); }
+    return { kind: did ? ('survey: ' + (A.steals[0] || 'done')).slice(0, 60) : 'skipped survey', wants: A.phone || null, note: n.join(' | ').slice(0, 1000) || null };
+  }
+  function row(email, name, ex, src) { return { app: APP, email: email, name: name || null, source: (src || source).slice(0, 60), kind: ex.kind || null, wants: ex.wants || null, note: ex.note || null, referred_by: ref() }; }
+  function post(r) { return fetch(URL_ + '/rest/v1/app_waitlist', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify(r) }).then(function (x) { if (x.status === 409) return 'again'; if (!x.ok) throw new Error(x.status); return 'new'; }); }
+  function submit(e) {
+    e.preventDefault(); var em = $('#em').value.trim(), er = $('#er'), b = $('#sb');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { er.textContent = 'That email does not look right. Please check it.'; $('#em').focus(); return; }
+    er.textContent = ''; b.disabled = true; b.textContent = 'Joining...';
+    post(row(em, null, extra())).then(function (k) { joined(em, k); }).catch(function () { b.disabled = false; b.textContent = 'Join the waitlist'; er.textContent = 'That did not go through. You are not signed up yet. Please check your connection and try again.'; });
+  }
+  function google() {
+    var go = function () { store.set(PEND, JSON.stringify({ apps: [APP], extra: extra(), source: source, at: Date.now() })); $('#gg').disabled = true; sb().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/signin' } }); };
+    lib(go, function () { $('#er').textContent = 'Google sign-in could not load. Please use your email instead.'; });
+  }
+  var client; function sb() { return client || (client = window.supabase.createClient(URL_, KEY)); }
+  function lib(ok, bad) { if (window.supabase) return ok(); var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'; s.onload = ok; s.onerror = bad || function () {}; document.head.appendChild(s); }
+  function joined(email, kind) {
+    step = 8; owe.classList.remove('on'); $('.app').classList.remove('intro'); celebrate(); goal();
+    body.innerHTML = '<div class="step"><h2>' + (kind === 'again' ? 'You are already on the list.' : 'You are in.') + '</h2><p class="lead" id="pl">' + (kind === 'again' ? 'This email joined before, so nothing changed. Your place is safe.' : 'We will email you how the list is going and whether SleepBack gets built.') + '</p><div id="rw"></div></div>'; focusHead(); toSheet();
+    rpc('wl_me', { p_app: APP, p_email: email }).then(function (me) {
+      var link = location.origin + '/waitlist/' + APP + (me && me.code ? '?ref=' + me.code : ''), n = me ? me.referrals || 0 : 0, msg = 'How much sleep do you owe? Six questions and you get your number: ';
+      function tier(k, x) { return '<li class="' + (n >= k ? 'on' : '') + '"><b>' + (n >= k ? 'Unlocked' : k + (k === 1 ? ' friend' : ' friends')) + '</b><span>' + x + '</span></li>'; }
+      $('#rw').innerHTML = (me && me.position ? '<p style="margin-top:14px">You are <b>number ' + me.position + ' of ' + me.total + '</b>. Each friend who joins with your link moves you up one day.</p>' : '<p style="margin-top:14px">Know someone who is always tired? Send them the question.</p>')
+        + '<div class="copy"><input id="lk" readonly aria-label="Your link" value="' + link + '" /><button type="button" id="cp">Copy</button></div><div class="row" style="margin-top:0"><a class="cta" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + link) + '">WhatsApp</a>' + (navigator.share ? '<button type="button" class="cta ghost" id="sh">Share</button>' : '<a class="cta ghost" href="mailto:?subject=' + encodeURIComponent('How much sleep do you owe?') + '&body=' + encodeURIComponent(msg + link) + '">Email</a>') + '</div>'
+        + (me && me.code ? '<ul class="tiers">' + tier(1, 'Early-access badge and a higher place') + tier(3, 'You vote on the first feature') + tier(5, 'Founding member: first test group') + '</ul>' : '');
+      $('#cp').onclick = function () { var i = $('#lk'); i.select(); if (navigator.clipboard) navigator.clipboard.writeText(i.value).catch(function () {}); this.textContent = 'Copied'; };
+      var s = $('#sh'); if (s) s.onclick = function () { navigator.share({ text: msg, url: link }).catch(function () {}); };
+    });
+  }
+  function goal() { rpc('wl_stats', { p_app: APP }).then(function (r) { if (!r) { $('#gn').textContent = GOAL + ' people'; $('#gl').textContent = 'is the goal.'; return; } var t = r.total || 0; $('#gn').textContent = t + ' of ' + GOAL; $('#gl').textContent = 'people have joined.'; $('.goal .t i').style.width = Math.max(t ? 2 : 0, Math.min(100, t / GOAL * 100)) + '%'; }); }
+
+  /* ---------- the rest of the page ---------- */
+  $('.puffs').innerHTML = '<svg width="100%" height="100%" aria-hidden="true">' + puff(-30, 120, 130, .35) + puff(innerWidth - 90, 90, 150, .35) + puff(innerWidth * .3, 330, 120, .22) + '</svg>';
+  $('#today').innerHTML = '<svg viewBox="-10 -10 410 864" role="img" aria-label="The Today screen: you owe 7h 40m, bed by 22:45">' + phoneToday(3, { debt: 7 + 40 / 60, tap: 99, id: 'td' }) + '</svg>';
+  function crew() { $('.crew').innerHTML = [['bear', 'Bear', '#A9C3E3'], ['sheep', 'Sheep', '#F9CFB4'], ['moon', 'Moon', '#7E9BC9'], ['cloud', 'Cloud', '#8FD0C4']].map(function (c) { return '<button type="button" data-w="' + c[0] + '" style="background:' + c[2] + '" aria-pressed="' + (who === c[0]) + '"><svg viewBox="0 -28 260 260" aria-hidden="true">' + WHO[c[0]](who === c[0] ? 'happy' : 'awake') + '</svg>' + c[1] + '</button>'; }).join('');
+    all('.crew button').forEach(function (b) { b.onclick = function () { who = b.dataset.w; store.set('sb_who', who); shownMood = ''; if (step === 8) drawRide('happy'); else setRide(step >= 2 && A.need ? debt() : 2); crew(); }; }); }
+  crew(); goal();
+  // Videos are kept off this website's host. Change this one address to move them.
+  var VIDEOS = 'https://astraluxe.github.io/adris-media/sleepback/';
+  all('.vids .v').forEach(function (box) { var v = $('video', box); v.src = VIDEOS + v.getAttribute('data-src'); var b = $('.pl', box), name = b.getAttribute('aria-label').slice(5);
+    function state(on) { box.classList.toggle('on', on); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); }
+    v.addEventListener('play', function () { state(true); all('.vids video').forEach(function (o) { if (o !== v) o.pause(); }); });
+    v.addEventListener('pause', function () { state(false); }); v.addEventListener('ended', function () { v.load(); });
+    box.onclick = function () { if (v.paused) { var p = v.play(); if (p) p.catch(function () { state(false); }); } else v.pause(); }; });
+  $('.top .skip').onclick = function () { A.need ? show(7) : (step = 7, $('.app').classList.remove('intro'), result()); };
+  all('[data-start]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); if (step === 0) show(1); }; });
+  show(0, true);
+  var raw = store.get(PEND);
+  if (raw) lib(function () { sb().auth.getSession().then(function (res) { var s = res && res.data && res.data.session; if (!s) return; var p = JSON.parse(raw); store.del(PEND); if (Date.now() - (p.at || 0) > 3600e3) return; var m = s.user.user_metadata || {};
+    post(row(s.user.email, m.full_name || m.name, p.extra || {}, 'google ' + (p.source || ''))).then(function (k) { joined(s.user.email, k); }).catch(function () { step = 7; $('.app').classList.remove('intro'); result(); $('#er').textContent = 'Google worked, but saving your place did not. Please try again.'; }); }); });
+})();
