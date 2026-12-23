@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>SleepBack: how much sleep do you owe?</title>
 <meta name="description" content="Six quick questions and you get your sleep debt number, free. Then help decide if SleepBack gets built." />
-<meta name="robots" content="noindex, follow" />
 <meta name="theme-color" content="#FFD9AE" />
 <link rel="icon" type="image/svg+xml" href="/media/sleepback/icon.svg" />
 <link rel="canonical" href="https://www.adris.tech/waitlist/sleep-debt" />
@@ -13,17 +12,17 @@
 <meta property="og:title" content="How much sleep do you owe?" />
 <meta property="og:description" content="Six quick questions and you get your number, free." />
 <meta property="og:url" content="https://www.adris.tech/waitlist/sleep-debt" />
-<meta property="og:image" content="https://www.adris.tech/media/sleepback/og.jpg" />
+<meta property="og:image" content="https://www.adris.tech/media/sleepback/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/media/sleepback/bricolage-grotesque-latin-700-normal.woff2" />
-<link rel="stylesheet" href="/media/sleepback/page.css?v=3" />
+<link rel="stylesheet" href="/media/sleepback/page.css?v=4" />
 </head>
 <body>
 <a class="sr" href="#body" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to the questions</a>
 <main>
 <div class="app intro">
   <div class="sky day"></div><div class="sky mid"></div><div class="sky night" style="opacity:0"></div><div class="puffs"></div>
-  <div class="top"><a class="word" href="/waitlist/sleep-debt">SleepBack</a><button type="button" class="skip">Just join</button></div>
+  <div class="top"><a class="word" href="/waitlist/sleep-debt"><img src="/media/sleepback/icon.svg" alt="" width="40" height="40" />SleepBack</a><button type="button" class="skip">Just join</button></div>
   <div class="in">
     <div class="stage"><div class="owe" aria-live="polite"><small>You owe</small><div class="num" id="oweN">0h</div></div><div id="ride"></div></div>
     <div class="sheet" id="body"><h1>How much sleep do you owe?</h1><noscript><p class="lead">This page needs JavaScript.</p></noscript></div>
@@ -38,6 +37,30 @@
     <div class="ph"><img loading="lazy" width="640" height="1385" src="/media/sleepback/plan.webp" alt="The Plan screen: 4h 10m paid back by Monday, with one night off" /><h3>Pay it back slowly</h3><p>A plan spread over your week, with a night off when you need one.</p></div>
     <div class="ph"><img loading="lazy" width="640" height="1385" src="/media/sleepback/skies.webp" alt="The Skies screen: a collection of skies earned by paying back sleep" /><h3>Collect the skies</h3><p>Pay back 2 hours in a week and you keep a new one. You never lose them.</p></div>
   </div>
+</div></section>
+
+<section class="s dawn"><div class="wrap">
+  <h2>Thirty seconds, morning and night.</h2>
+  <p class="lead">The rest of the time, the app stays out of your way. These are our designs for it.</p>
+  <div class="phones swipe" tabindex="0" role="group" aria-label="Six screens from the app">
+    <div class="ph"><div data-screen="lock"></div><h3>A nudge before bed</h3><p>Your number and tonight's bedtime, right on your lock screen.</p></div>
+    <div class="ph"><div data-screen="morning"></div><h3>A bag drops</h3><p>Wake up, see what last night paid back, and rise a little.</p></div>
+    <div class="ph"><div data-screen="typeit"></div><h3>No watch? One tap</h3><p>A rough guess is fine. Give the exact times if you like.</p></div>
+    <div class="ph"><div data-screen="busy"></div><h3>Busy week? Say so</h3><p>Mark the hard nights and the plan moves around them.</p></div>
+    <div class="ph"><div data-screen="missed"></div><h3>Missed a night?</h3><p>Nothing is lost. We never guess, and you can fill it in later.</p></div>
+    <div class="ph"><div data-screen="week"></div><h3>Your week in the air</h3><p>Every Sunday, one picture you can keep or share.</p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap split">
+  <h2>What we promise before we build it.</h2>
+  <ul class="vow">
+    <li><b>No card for the 7 free days.</b> No surprise charge after them.</li>
+    <li><b>Buy it once and it stays yours.</b> We never move it behind a subscription later.</li>
+    <li><b>Wrong night? Fix it in one tap.</b> Your number updates straight away.</li>
+    <li><b>One number. One bedtime.</b> No wall of charts.</li>
+    <li><b>No watch needed.</b> Your phone, or a quick guess, is enough.</li>
+  </ul>
 </div></section>
 
 <section class="s navy"><div class="wrap">
@@ -56,7 +79,7 @@
 
 <section class="s peach"><div class="wrap">
   <h2>We build it only if you want it.</h2>
-  <p class="lead" style="color:var(--ink)">If 300 people join within 4 weeks of our first video, we build SleepBack. If not, we tell you and stop.</p>
+  <p class="lead" style="color:var(--ink)">If 300 people join within 4 weeks of our first video on YouTube or Instagram, we build SleepBack. If not, we tell you and stop.</p>
   <div class="goal"><div class="num" id="gn">300 people</div><div id="gl">is the goal.</div><div class="t"><i></i></div><a class="cta" href="#top" data-start>Find my number</a></div>
 </div></section>
 
@@ -69,8 +92,9 @@
   <details><summary>What happens to my answers?</summary><p>Nothing leaves your device until you join. Then we save your email, phone type, what steals your sleep and your price answer. Your sleep hours are sent only if you tick the box.</p></details>
 </div></section>
 </main>
-<footer><div class="wrap"><span class="word">SleepBack</span><div class="l"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div></footer>
+<footer><div class="wrap"><span class="word"><img src="/media/sleepback/icon.svg" alt="" width="40" height="40" />SleepBack</span><div class="l"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div></footer>
 <script src="/media/sleepback/art.js?v=3"></script>
-<script src="/media/sleepback/page.js?v=5"></script>
+<script src="/media/sleepback/screens.js?v=1"></script>
+<script src="/media/sleepback/page.js?v=6"></script>
 </body>
 </html>

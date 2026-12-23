@@ -15,7 +15,7 @@ p{margin:0;text-wrap:pretty}a{color:inherit}button,input{font:inherit;color:inhe
 .sky.day{background:linear-gradient(#FFE7B0,#FFCF9F 45%,#F6B79A)}.sky.mid{background:linear-gradient(#FFD9AE,#F7C9AE 24%,#8FB0D3 52%,#3A6199)}.sky.night{background:linear-gradient(#5F86B5,#2F5488 40%,#142443 78%)}
 .puffs{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 0}
-.word{font-size:25px;text-decoration:none;color:var(--fg,var(--ink));transition:color .8s}
+.word{display:inline-flex;align-items:center;gap:10px;font-size:25px;text-decoration:none;color:var(--fg,var(--ink));transition:color .8s}
 .skip{font-weight:600;font-size:16px;color:var(--fg,var(--ink));padding:10px 0;transition:color .8s;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .in{flex:1;display:flex;flex-direction:column}
 .stage{flex:1;position:relative;min-height:290px}
@@ -56,12 +56,15 @@ form{margin-top:18px}.f{display:block;margin-bottom:10px}.f span{display:block;f
 .err{color:#B3321C;font-weight:600;font-size:15px;margin-top:10px}
 .copy{display:flex;gap:8px;margin:16px 0 10px}.copy input{flex:1;min-width:0;height:52px;border-radius:16px;border:2px solid var(--line);background:#fff;padding:0 14px;font-size:14px}.copy button{border:0;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:700;padding:0 20px;cursor:pointer}
 .tiers{list-style:none;padding:0;margin:18px 0 0}.tiers li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}.tiers b{flex:none;width:84px}.tiers .on{color:var(--green)}
+.word img{width:40px;height:40px;display:block}
 /* ---- below the fold ---- */
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 section.s{padding:76px 0}section.s>.wrap>h2{font-size:42px;max-width:640px}section.s>.wrap>.lead{max-width:560px;font-size:18px}
 .phones{display:grid;gap:40px;margin-top:40px}
 .ph{text-align:center}.ph h3{font-size:26px;margin-top:20px}.ph p{color:var(--mute);max-width:300px;margin:6px auto 0}
 .ph img,.ph svg{width:min(270px,74vw);height:auto;border:9px solid var(--ink);border-radius:42px;display:block;margin:0 auto;background:var(--ink)}.ph svg{border:0;border-radius:0;background:none;width:min(272px,74.5vw)}
+.dawn{background:#FBE9D0}.dawn .lead,.dawn .ph p{color:#4C5870}
+.split{display:grid;gap:30px}.split h2{font-size:42px;max-width:440px}.vow{list-style:none;margin:0;padding:0}.vow li{padding:20px 0;border-top:1px solid var(--line);color:var(--mute);font-size:18px}.vow b{display:block;color:var(--ink);font:700 25px/1.15 "Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;margin-bottom:4px}
 .peach{background:#FBD9BC}.navy{background:#1E355F;color:var(--paper)}.navy .lead{color:#C9D6EA}
 .vids{display:grid;grid-auto-flow:column;grid-auto-columns:min(270px,74vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px -22px 0;padding:0 22px 14px;scrollbar-width:none}.vids::-webkit-scrollbar{display:none}
 .vids figure{margin:0;scroll-snap-align:center}.vids video{width:100%;aspect-ratio:9/16;border-radius:28px;display:block;background:#142443;object-fit:cover}.vids .v{position:relative;cursor:pointer}.pl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .3s,transform .3s var(--ease)}.pl:hover{transform:scale(1.06)}.v.on .pl{opacity:0}.v.on .pl:focus-visible{opacity:1}.vids figcaption{font-weight:700;margin-top:12px}
@@ -70,11 +73,12 @@ section.s{padding:76px 0}section.s>.wrap>h2{font-size:42px;max-width:640px}secti
 .goal{background:#fff;border-radius:28px;padding:26px;margin-top:32px;max-width:640px}.goal .num{font-size:52px}.goal .t{height:16px;border-radius:9px;background:var(--sand);margin:16px 0;overflow:hidden}.goal .t i{display:block;height:100%;width:0;background:var(--coral);border-radius:9px;transition:width 1.2s var(--ease)}
 details{border-top:1px solid var(--line);padding:18px 0}summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}details[open] summary::after{transform:rotate(45deg)}details p{color:var(--mute);margin-top:8px;max-width:680px}
 footer{padding:44px 0 56px;font-size:15px;color:var(--mute)}footer a{color:var(--ink);font-weight:600}footer .l{display:flex;gap:20px;flex-wrap:wrap;margin:10px 0 14px}
+@media(max-width:899px){.swipe{grid-auto-flow:column;grid-auto-columns:min(290px,80vw);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px -22px 0;padding:0 22px 6px;scrollbar-width:none}.swipe::-webkit-scrollbar{display:none}.swipe .ph{scroll-snap-align:center}}
 @media(min-width:900px){
  .top{padding:28px 48px 0}.word{font-size:30px}
  .app{min-height:min(100svh,900px)}.app .in{flex:1;display:grid;grid-template-columns:1fr 470px;gap:40px;padding:0 48px 48px;align-items:center;max-width:1280px;width:100%;margin:0 auto}
  .stage{align-self:stretch;min-height:560px}.sheet{border-radius:36px;padding:34px;box-shadow:0 30px 70px rgba(20,36,67,.22)}
  .sheet h1{font-size:50px}.sheet h2{font-size:32px}#ride,.intro #ride{width:310px;right:50%;margin-right:-155px;bottom:60px}.owe{left:0;top:24px}.owe .num{font-size:92px}
- .phones{grid-template-columns:repeat(3,1fr);gap:28px}section.s{padding:110px 0}section.s>.wrap>h2{font-size:58px}.crew{grid-template-columns:repeat(4,1fr)}
+ .phones{grid-template-columns:repeat(3,1fr);gap:28px}.swipe{row-gap:64px}.split{grid-template-columns:1fr 1.15fr;gap:70px}.split h2{font-size:58px}section.s{padding:110px 0}section.s>.wrap>h2{font-size:58px}.crew{grid-template-columns:repeat(4,1fr)}
  .vids{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:44px 0 0;padding:0;gap:28px;overflow:visible}.vids video{max-width:330px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

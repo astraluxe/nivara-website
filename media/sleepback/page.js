@@ -132,11 +132,13 @@
     all('.crew button').forEach(function (b) { b.onclick = function () { who = b.dataset.w; store.set('sb_who', who); shownMood = ''; if (step === 8) drawRide('happy'); else setRide(step >= 2 && A.need ? debt() : 2); crew(); }; }); }
   crew(); goal();
   // Videos are kept off this website's host. Change this one address to move them.
-  var VIDEOS = 'https://astraluxe.github.io/adris-media/sleepback/';
+  var VIDEOS = 'https://astraluxe.github.io/adris-media/sleepback/', SPARE = 'https://cdn.jsdelivr.net/gh/astraluxe/adris-media@main/sleepback/';
   all('.vids .v').forEach(function (box) { var v = $('video', box); v.src = VIDEOS + v.getAttribute('data-src'); var b = $('.pl', box), name = b.getAttribute('aria-label').slice(5);
     function state(on) { box.classList.toggle('on', on); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); }
     v.addEventListener('play', function () { state(true); all('.vids video').forEach(function (o) { if (o !== v) o.pause(); }); });
-    v.addEventListener('pause', function () { state(false); }); v.addEventListener('ended', function () { v.load(); });
+    v.addEventListener('pause', function () { state(false); });
+    // if the first address ever fails, the same file is loaded from a second one
+    v.addEventListener('error', function () { state(false); if (v.dataset.spare) return; v.dataset.spare = 1; v.src = SPARE + v.getAttribute('data-src'); var p = v.play(); if (p) p.catch(function () { state(false); }); }); v.addEventListener('ended', function () { v.load(); });
     box.onclick = function () { if (v.paused) { var p = v.play(); if (p) p.catch(function () { state(false); }); } else v.pause(); }; });
   $('.top .skip').onclick = function () { A.need ? show(7) : (step = 7, $('.app').classList.remove('intro'), result()); };
   all('[data-start]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); if (step === 0) show(1); }; });
