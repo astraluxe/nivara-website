@@ -88,5 +88,5 @@ footer{padding:44px 0 56px;font-size:15px;color:var(--mute)}footer a{color:var(-
  .stage{align-self:stretch;min-height:560px}.sheet{border-radius:36px;padding:34px;box-shadow:0 30px 70px rgba(20,36,67,.22)}
  .sheet h1{font-size:50px}.sheet h2{font-size:32px}#ride,.intro #ride{width:310px;right:50%;margin-right:-155px;bottom:60px}.owe{left:0;top:24px}.owe .num{font-size:92px}
  .phones{grid-template-columns:repeat(3,1fr);gap:28px}.swipe{row-gap:64px}.split{grid-template-columns:1fr 1.15fr;gap:70px}.split h2{font-size:58px}section.s{padding:110px 0}section.s>.wrap>h2{font-size:58px}.crew{grid-template-columns:repeat(4,1fr)}
- .vids{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);margin:44px 0 0;padding:0;gap:34px 20px;overflow:visible}.vids video,.vids .v{border-radius:22px}.vids .pl{width:62px;height:62px;margin:-31px 0 0 -31px}}
+ .vids{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);margin:44px 0 0;padding:0;gap:34px 20px;overflow:visible}.vids video,.vids .v{border-radius:22px}.vids .pl{width:62px;height:62px;margin:-31px 0 0 -31px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
