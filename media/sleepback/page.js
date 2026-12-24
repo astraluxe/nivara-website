@@ -2,7 +2,7 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var URL_ = 'https://xkkqcqsacgdrfwbwdqsp.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
-  var APP = 'sleep-debt', GOAL = 300, PEND = 'adris_wl_pending';
+  var APP = 'sleep-debt', GOAL = 300, SHOW_FROM = 50, PEND = 'adris_wl_pending';
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
   var qs = new URLSearchParams(location.search), host = '';
   try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
@@ -83,7 +83,7 @@
     body.innerHTML = '<div class="step">' + top + '<form id="wf" novalidate><label class="f"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" /></label>'
       + (done ? '<label class="tick"><input type="checkbox" id="ck" /><span>Also send my sleep hours, to help you build the right app. Optional.</span></label>' : '')
       + '<button class="cta" id="sb" type="submit">Join the waitlist</button><div class="err" id="er" role="alert"></div></form><div class="or">or</div><button type="button" class="cta ghost" id="gg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.600 20.500H42V20H24v8h11.300C33.700 32.700 29.200 36 24 36c-6.600 0-12-5.400-12-12s5.400-12 12-12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.300-.1-2.400-.4-3.500z"/><path fill="#FF3D00" d="M6.300 14.700l6.600 4.800C14.700 15.100 19 12 24 12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 16.300 4 9.700 8.300 6.300 14.700z"/><path fill="#4CAF50" d="M24 44c5.200 0 9.900-2 13.400-5.200l-6.200-5.200C29.200 35.100 26.700 36 24 36c-5.200 0-9.600-3.300-11.300-8l-6.500 5C9.500 39.600 16.200 44 24 44z"/><path fill="#1976D2" d="M43.600 20.500H42V20H24v8h11.300c-.8 2.200-2.200 4.200-4.100 5.600l6.200 5.200C37 39.200 44 34 44 24c0-1.300-.1-2.400-.4-3.500z"/></svg>Continue with Google</button>'
-      + '<p class="fine">' + (done ? 'We save your email, phone type, what steals your sleep and your price answer. Your sleep hours stay on this device unless you tick the box. ' : '') + 'We only email about SleepBack, and you can leave any time. <a href="/privacy">Privacy policy</a></p>'
+      + '<p class="fine"><b>We need ' + GOAL + ' people or more to build and publish SleepBack.</b></p><p class="fine">' + (done ? 'We save your email, phone type, what steals your sleep and your price answer. Your sleep hours stay on this device unless you tick the box. ' : '') + 'We only email about SleepBack, and you can leave any time. <a href="/privacy">Privacy policy</a></p>'
       + (done ? '<p class="fine">A rough guide from your answers: five work nights and two days off. It is not medical advice.</p><p class="fine"><button type="button" class="skip" id="again" style="padding:0;font-size:14px;color:inherit">Change my answers</button></p>' : '') + '</div>';
     if (done && d > 0) count($('#rn'), d);
     var ag = $('#again'); if (ag) ag.onclick = function () { show(1); };
@@ -114,16 +114,71 @@
     step = 8; owe.classList.remove('on'); $('.app').classList.remove('intro'); celebrate(); goal();
     body.innerHTML = '<div class="step"><h2>' + (kind === 'again' ? 'You are already on the list.' : 'You are in.') + '</h2><p class="lead" id="pl">' + (kind === 'again' ? 'This email joined before, so nothing changed. Your place is safe.' : 'We will email you how the list is going and whether SleepBack gets built.') + '</p><div id="rw"></div></div>'; focusHead(); toSheet();
     rpc('wl_me', { p_app: APP, p_email: email }).then(function (me) {
-      var link = location.origin + '/waitlist/' + APP + (me && me.code ? '?ref=' + me.code : ''), n = me ? me.referrals || 0 : 0, msg = 'How much sleep do you owe? Six questions and you get your number: ';
+      myCode = me && me.code || null; var link = location.origin + '/waitlist/' + APP + (me && me.code ? '?ref=' + me.code : ''), n = me ? me.referrals || 0 : 0, msg = 'How much sleep do you owe? Six questions and you get your number: ';
       function tier(k, x) { return '<li class="' + (n >= k ? 'on' : '') + '"><b>' + (n >= k ? 'Unlocked' : k + (k === 1 ? ' friend' : ' friends')) + '</b><span>' + x + '</span></li>'; }
-      $('#rw').innerHTML = (me && me.position ? '<p style="margin-top:14px">You are <b>number ' + me.position + ' of ' + me.total + '</b>. Each friend who joins with your link moves you up one day.</p>' : '<p style="margin-top:14px">Know someone who is always tired? Send them the question.</p>')
-        + '<div class="copy"><input id="lk" readonly aria-label="Your link" value="' + link + '" /><button type="button" id="cp">Copy</button></div><div class="row" style="margin-top:0"><a class="cta" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + link) + '">WhatsApp</a>' + (navigator.share ? '<button type="button" class="cta ghost" id="sh">Share</button>' : '<a class="cta ghost" href="mailto:?subject=' + encodeURIComponent('How much sleep do you owe?') + '&body=' + encodeURIComponent(msg + link) + '">Email</a>') + '</div>'
+      $('#rw').innerHTML = (me && me.position ? '<p style="margin-top:14px">You are <b>' + (me.total < SHOW_FROM ? 'one of our first ' + SHOW_FROM + ' people' : 'number ' + me.position + ' of ' + me.total) + '</b>. Each friend who joins with your link moves you up one day.</p>' : '<p style="margin-top:14px">Know someone who is always tired? Send them the question.</p>')
+        + '<div class="need"><b>We need ' + GOAL + ' people to build it.</b> Send your card to someone who is always tired.</div><button type="button" class="cta" id="mk">Share my card</button><div class="copy"><input id="lk" readonly aria-label="Your link" value="' + link + '" /><button type="button" id="cp">Copy</button></div><p class="fine" style="margin-top:0">Or send just the link: <a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + link) + '">WhatsApp</a>, <a href="mailto:?subject=' + encodeURIComponent('How much sleep do you owe?') + '&body=' + encodeURIComponent(msg + link) + '">email</a></p>'
         + (me && me.code ? '<ul class="tiers">' + tier(1, 'Early-access badge and a higher place') + tier(3, 'You vote on the first feature') + tier(5, 'Founding member: first test group') + '</ul>' : '');
       $('#cp').onclick = function () { var i = $('#lk'); i.select(); if (navigator.clipboard) navigator.clipboard.writeText(i.value).catch(function () {}); this.textContent = 'Copied'; };
-      var s = $('#sh'); if (s) s.onclick = function () { navigator.share({ text: msg, url: link }).catch(function () {}); };
+      $('#mk').onclick = function () { openCard('goal'); };
     });
   }
-  function goal() { rpc('wl_stats', { p_app: APP }).then(function (r) { if (!r) { $('#gn').textContent = GOAL + ' people'; $('#gl').textContent = 'is the goal.'; return; } var t = r.total || 0; $('#gn').textContent = t + ' of ' + GOAL; $('#gl').textContent = 'people have joined.'; $('.goal .t i').style.width = Math.max(t ? 2 : 0, Math.min(100, t / GOAL * 100)) + '%'; }); }
+  // Below SHOW_FROM sign-ups the page says what is needed. From then on it shows the real count.
+  function goal() { rpc('wl_stats', { p_app: APP }).then(function (r) { var t = r && r.total || 0, n = $('#gn'), l = $('#gl'), box = $('.goal'), on = t >= SHOW_FROM;
+    box.classList.toggle('count', on);
+    if (!on) { n.textContent = GOAL + ' people'; l.textContent = 'or more, and SleepBack gets built and published.'; return; }
+    n.textContent = t < GOAL ? t + ' of ' + GOAL : t + ' people'; l.textContent = t < GOAL ? 'people have joined. ' + (GOAL - t) + ' to go.' : 'have joined. That is our goal of ' + GOAL + ' reached.';
+    $('.goal .t i').style.width = Math.min(100, t / GOAL * 100) + '%'; }); }
+
+  /* ---------- the card people can share ---------- */
+  var myCode = null, cardMode = 'goal', cardBlob = null, cardRun = 0, dlg = $('#card');
+  function cardLink() { return location.origin + '/waitlist/' + APP + '?' + (myCode ? 'ref=' + myCode + '&' : '') + 'src=card'; }
+  function cardText() { return (cardMode === 'mine' ? 'I owe ' + hm(debt()) + ' of sleep. What about you? Six quick questions: ' : 'This app only gets built if ' + GOAL + ' people want it. Find out how much sleep you owe: ') + cardLink(); }
+  function pic(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
+  function cardArt() {
+    var mine = cardMode === 'mine', d = mine ? debt() : 2, deep = mine && d >= 9, c = deep ? ['#5F86B5', '#2F5488', '#142443'] : mine && d >= 5 ? ['#FFD9AE', '#D9B4BE', '#5C83B5'] : ['#FFE7B0', '#FFCF9F', '#F6B79A'], b = [];
+    for (var i = 0; i < Math.min(8, Math.ceil(d)); i++) b.push({ i: i, rope: 1 });
+    var h = deep ? ['#223B66', '#1B2F55'] : mine && d >= 5 ? ['#4F74A6', '#3F6294'] : ['#EFA585', '#E08E74'];
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1">' + c.map(function (x, k) { return '<stop offset="' + k / 2 + '" stop-color="' + x + '"/>'; }).join('') + '</linearGradient></defs><rect width="1080" height="1350" fill="url(#cs)"/>'
+      + puff(-90, 640, 330, .6) + puff(800, 520, 360, .5) + puff(770, 900, 240, .45)
+      + '<path d="M0 1080C190 960 350 1120 560 1040S900 950 1080 1050V1350H0Z" fill="' + h[0] + '"/><path d="M0 1150C240 1070 420 1190 640 1130S940 1080 1080 1130V1350H0Z" fill="' + h[1] + '"/>'
+      + '<g transform="translate(' + (mine ? '470 520) scale(1.74' : (540 - 130 * 1.86) + ' 505) scale(1.86') + ') rotate(-2 130 90)">' + balloon(mine ? (d >= 9 ? 'asleep' : d >= 5 ? 'worried' : 'awake') : 'happy', b, { bar: b.length ? 1 : 0, who: WHO[who] }) + '</g></svg>';
+  }
+  function makeCard() {
+    var run = ++cardRun, cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = 1080; cv.height = 1350; cardBlob = null; busy(true);
+    var B = '"Bricolage Grotesque",sans-serif', F = 'Figtree,sans-serif', deep = cardMode === 'mine' && debt() >= 9, ink = deep ? '#FFF8EC' : '#1B2A44';
+    var fonts = document.fonts ? Promise.all(['700 100px "Bricolage Grotesque"', '600 40px Figtree', '700 40px Figtree'].map(function (f) { return document.fonts.load(f); })) : Promise.resolve();
+    return Promise.all([pic('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cardArt())), pic('/media/sleepback/icon.svg'), fonts]).then(function (r) {
+      if (run !== cardRun) return;
+      x.drawImage(r[0], 0, 0, 1080, 1350); x.drawImage(r[1], 70, 64, 76, 76); x.fillStyle = ink; x.textBaseline = 'alphabetic';
+      function t(s, px, py, f, sp) { x.font = f; try { x.letterSpacing = (sp || 0) + 'px'; } catch (e) {} x.fillText(s, px, py); }
+      t('SleepBack', 164, 118, '700 48px ' + B, -1.5);
+      if (cardMode === 'mine') { t('I owe', 68, 268, '700 92px ' + B, -3.5); t(hm(debt()), 62, 436, '700 176px ' + B, -9); t('of sleep. What about you?', 72, 500, '600 44px ' + F); }
+      else { t(GOAL + ' people', 62, 290, '700 164px ' + B, -8); t('and this balloon takes off.', 68, 376, '700 70px ' + B, -2.5); t('We only build SleepBack if enough of you want it.', 72, 444, '600 40px ' + F); }
+      x.fillStyle = '#FFF8EC'; x.beginPath(); x.moveTo(0, 1236); x.quadraticCurveTo(0, 1190, 46, 1190); x.lineTo(1034, 1190); x.quadraticCurveTo(1080, 1190, 1080, 1236); x.lineTo(1080, 1350); x.lineTo(0, 1350); x.fill();
+      x.fillStyle = '#1B2A44'; t('How much sleep do you owe?', 70, 1262, '700 50px ' + B, -1.5); x.fillStyle = '#566279'; t('Six questions, free: adris.tech/waitlist/sleep-debt', 70, 1312, '600 34px ' + F);
+      return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }).then(function (b) { if (run !== cardRun || !b) return; cardBlob = b; var im = $('#cim'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); im.alt = cardMode === 'mine' ? 'Card: I owe ' + hm(debt()) + ' of sleep. What about you?' : 'Card: ' + GOAL + ' people and this balloon takes off.'; busy(false); });
+    }).catch(function () { if (run === cardRun) { $('#cn').textContent = 'The picture could not be made. You can still copy the link.'; $('#csv').disabled = true; $('#csh').disabled = !navigator.share; } });
+  }
+  function busy(b) { $('#csh').disabled = $('#csv').disabled = b; }
+  function file() { try { return new File([cardBlob], 'SleepBack-card.png', { type: 'image/png' }); } catch (e) { return null; } }
+  function save() { if (!cardBlob) return; var a = document.createElement('a'); a.href = URL.createObjectURL(cardBlob); a.download = 'SleepBack-card.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+  function copyLink(note) { var done = function () { $('#cn').textContent = note; }, bad = function () { $('#cn').textContent = 'Your link: ' + cardLink(); }; if (navigator.clipboard) navigator.clipboard.writeText(cardLink()).then(done, bad); else bad(); }
+  function openCard(mode) {
+    var can = !!A.need && debt() > 0; cardMode = mode === 'mine' && can ? 'mine' : 'goal'; $('#cn').textContent = ''; $('.ctabs').hidden = !can;
+    all('.ctabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === cardMode); }); $('#cwa').href = 'https://wa.me/?text=' + encodeURIComponent(cardText());
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } makeCard();
+  }
+  all('[data-card]').forEach(function (b) { b.onclick = function () { openCard('goal'); }; });
+  all('.ctabs button').forEach(function (b) { b.onclick = function () { openCard(b.dataset.m); }; });
+  function shut() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  $('#cclose').onclick = shut; dlg.onclick = function (e) { if (e.target === dlg) shut(); };
+  $('#csv').onclick = function () { save(); $('#cn').textContent = 'Picture saved. Add your link when you post it.'; };
+  $('#ccp').onclick = function () { copyLink('Link copied.'); };
+  $('#csh').onclick = function () {
+    var f = cardBlob && file(), d = f && navigator.canShare && navigator.canShare({ files: [f] }) ? { files: [f], text: cardText() } : navigator.share ? { text: cardText() } : null;
+    if (d) navigator.share(d).catch(function () {}); else { save(); copyLink('Picture saved and link copied. Paste both where you like.'); }
+  };
 
   /* ---------- the rest of the page ---------- */
   $('.puffs').innerHTML = '<svg width="100%" height="100%" aria-hidden="true">' + puff(-30, 120, 130, .35) + puff(innerWidth - 90, 90, 150, .35) + puff(innerWidth * .3, 330, 120, .22) + '</svg>';
