@@ -209,6 +209,7 @@
         <div class="nav-dropdown">
           <div class="nav-dropdown-inner">
             <a href="/waitlist/sleep-debt"><span class="nav-dd-tag">01</span>SleepBack &middot; pay back your sleep &middot; waitlist open</a>
+            <a href="/waitlist/goodstub"><span class="nav-dd-tag">02</span>Goodstub &middot; phone minutes into free hours &middot; waitlist open</a>
           </div>
         </div>
       </li>
@@ -275,6 +276,7 @@
       <li><a href="/pricing" onclick="closeMobileNav()">Pricing</a></li>
       <li><a href="/apps" onclick="closeMobileNav()">Apps</a></li>
       <li style="padding-left:14px;border-left:2px solid var(--rule)"><a href="/waitlist/sleep-debt" onclick="closeMobileNav()" style="font-size:12px;color:var(--muted-2)">SleepBack</a></li>
+      <li style="padding-left:14px;border-left:2px solid var(--rule)"><a href="/waitlist/goodstub" onclick="closeMobileNav()" style="font-size:12px;color:var(--muted-2)">Goodstub</a></li>
       <li><a href="/skull" onclick="closeMobileNav()">SKULL security</a></li>
       <li><a href="/blog" onclick="closeMobileNav()">Blog</a></li>
       <li><a href="/contact" onclick="closeMobileNav()">Contact</a></li>
@@ -314,7 +316,7 @@ document.getElementById('themeToggle').addEventListener('click', function () {
     <div class="ad-word" aria-hidden="true">adris<b>.</b></div>
     <h1 class="ad-h1">Custom software that ships <span class="ad-serif">every Friday.</span></h1>
     <p class="ad-sub">Web applications, Android and Windows apps, automations and websites for small and mid sized companies. A fixed price in writing, a working demo every week, and code you own.</p>
-    <div class="sv-cta"><a class="sv-btn violet" href="/contact">Book a call</a><a class="sv-ghost" href="/pricing">See prices</a><a class="sv-ghost" href="/waitlist/sleep-debt">See SleepBack</a></div>
+    <div class="sv-cta"><a class="sv-btn violet" href="/contact">Book a call</a><a class="sv-ghost" href="/pricing">See prices</a><a class="sv-ghost" href="/apps">See our new apps</a></div>
     <div class="ad-chips"><span>Fixed price in writing</span><span>Weekly demo</span><span>You own the code</span></div>
   </div>
   <div class="ad-mark"><svg viewBox="0 0 26 24" fill="none" aria-hidden="true"><path d="M2 4 L9 4 L15 12 L9 20 L2 20 L8 12 Z" fill="#F2EFE9"/><path d="M12 4 L19 4 L25 12 L19 20 L12 20 L18 12 Z" fill="#F2EFE9"/></svg></div>
@@ -375,8 +377,9 @@ document.getElementById('themeToggle').addEventListener('click', function () {
 <section class="sv-sec"><div class="sv-wrap">
   <h2 class="sv-h2">Work we run ourselves</h2>
   <p class="sv-lead">We build the software our own company runs on, so what we sell is tested on us first.</p>
-  <div class="sv-grid">
+  <div class="sv-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
     <article class="sv-card sv-reveal"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div><h3>SleepBack</h3><p>A sleep debt app we are testing with a waitlist first. We build it if enough people want it.</p><a class="sv-more" href="/waitlist/sleep-debt">Find your number</a></article>
+    <article class="sv-card sv-reveal"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1.500 1.500 0 0 1 1.500 1.500V13a2 2 0 0 0 0 4v2.500A1.500 1.500 0 0 1 18 21H6a1.500 1.500 0 0 1 -1.500 -1.500V17a2 2 0 0 0 0 -4V4.500A1.500 1.500 0 0 1 6 3Z"/><path d="M8.500 15h7"/></svg></div><h3>Goodstub</h3><p>Leave some phone time unused and it adds up to three free hours. Also a waitlist first.</p><a class="sv-more" href="/waitlist/goodstub">Print your ticket</a></article>
     <article class="sv-card sv-reveal"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>SKULL</h3><p>Our security lab: outside checks of websites and email setup, plus open source tools.</p><a class="sv-more" href="/skull">Visit SKULL</a></article>
     <article class="sv-card sv-reveal"><div class="sv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></div><h3>Our own office</h3><p>The software that runs this company every day: mail, sales, research and video, built and maintained by us.</p><a class="sv-more" href="/blog">Read the blog</a></article>
   </div>

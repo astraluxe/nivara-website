@@ -14,11 +14,6 @@
       "permanent": false
     },
     {
-      "source": "/waitlist",
-      "destination": "/waitlist/sleep-debt",
-      "permanent": false
-    },
-    {
       "source": "/waitlist/team-focus",
       "destination": "/waitlist/sleep-debt",
       "permanent": false
@@ -30,7 +25,7 @@
     },
     {
       "source": "/apps",
-      "destination": "/waitlist/sleep-debt",
+      "destination": "/waitlist",
       "permanent": false
     },
     {

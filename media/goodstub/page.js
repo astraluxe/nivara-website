@@ -10,14 +10,14 @@
   var H_ = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
   function rpc(fn, b) { return fetch(URL_ + '/rest/v1/rpc/' + fn, { method: 'POST', headers: H_, body: JSON.stringify(b) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   var A = { goal: null, now: 120, fair: 60, when: [], phone: null }, step = 0, TOTAL = 5;
-  var SKY = { guitar: ['#FFC42E', '#FFD45E'], coast: ['#BFE6FF', '#D6EFFF'], book: ['#CBB6FF', '#D9C9FF'], supper: ['#BDF0D2', '#D2F6E0'], paint: ['#FFB3C7', '#FFC6D5'] };
+  var SKY = { guitar: ['#FFC42E', '#FFD45E'], coast: ['#BFE6FF', '#D6EFFF'], book: ['#CBB6FF', '#D9C9FF'], supper: ['#BDF0D2', '#D2F6E0'], paint: ['#FFB3C7', '#FFC6D5'], bike: ['#8CC28A', '#A9D6A7'], camp: ['#A9B4FF', '#C2CAFF'], bake: ['#A5D8D0', '#C2E8E2'], garden: ['#CDEBFF', '#DFF3FF'], dog: ['#FFC9A3', '#FFD9BD'], dance: ['#D9B8FF', '#E6D0FF'] };
   function pm(s) { return s.replace(/open until (\d\d):00/g, function (m, h) { return 'open until ' + ((+h + 11) % 12 + 1) + (+h > 11 ? ' pm' : ' am'); }).replace(/>(\d\d):(\d\d)</g, function (m, h, n) { return '>' + ((+h + 11) % 12 + 1) + ':' + n + '<'; }).replace('>16:00 to 19:00', '>4 to 7 pm').replace('from 22:30', 'from 10:30 pm'); }
   var LOW = { guitar: 'guitar', coast: 'coast walk', book: 'book', supper: 'supper', paint: 'painting' };
 
   /* ---------- the ticket: every answer prints a part of it ---------- */
   var cur = { p: .16, col: 0 }, raf = 0, box = $('#tk');
   /* before the first question the ticket keeps changing: each one fills with colour, then the next slides in */
-  var DEMO = ['guitar', 'coast', 'supper', 'book', 'paint'], di = 0, hold = false;
+  var DEMO = ['guitar', 'camp', 'bike', 'supper', 'dog', 'coast', 'dance', 'bake', 'book', 'garden', 'paint'], di = 0, hold = false;
   function cycle() { if (step !== 0 || calm || hold || document.hidden) return; box.classList.add('out'); setTimeout(function () { if (step !== 0) return box.classList.remove('out'); di = (di + 1) % DEMO.length; cur = { p: .16, col: 0 }; draw(); box.classList.remove('out'); box.classList.add('inn'); setTimeout(function () { box.classList.remove('inn'); }, 600); to(1, 0); }, 380); }
   setInterval(cycle, 3400); box.addEventListener('pointerenter', function () { hold = true; }); box.addEventListener('pointerleave', function () { hold = false; });
   function draw() { UID = 5000; var s = A.goal || DEMO[di], full = cur.p >= .999, ap = $('.app'); ap.style.setProperty('--a', SKY[s][0]); ap.style.setProperty('--b', SKY[s][1]); box.innerHTML = '<svg viewBox="-4 -4 616 880" role="img" aria-label="Your ticket: ' + NAMES[s] + '"><defs>' + TINT + '</defs>' + flat({ s: s, saved: Math.round(cur.p * 180), when: full ? 'Three hours, yours to book' : step === 0 ? 'Your answers print here' : 'Printing your ticket', right: hm(Math.round(cur.p * 18) * 10) }, 0, 0, 600) + '</svg>'; }
@@ -115,7 +115,18 @@
   /* ---------- the rest of the page ---------- */
   function paint() { UID = 1;
     all('[data-screen]').forEach(function (n) { var k = n.getAttribute('data-screen'); n.innerHTML = '<svg viewBox="-11 -11 412 866" role="img" aria-label="' + n.getAttribute('data-alt') + '">' + pm(phone2((V[k] || M[k])())).replace(MONO, TINT).replace(/#0B0B0B/g, Z.ink).replace('#57575A', '#6A5A8C') + '</svg>'; });
-    $('.rail').innerHTML = [['guitar', -2], ['coast', 1.500], ['book', -1], ['supper', 2], ['paint', -1.500]].map(function (r) { return '<svg viewBox="-20 -20 650 930" role="img" aria-label="Finished ticket: ' + NAMES[r[0]] + '" style="transform:rotate(' + r[1] + 'deg)"><defs>' + TINT + '</defs>' + flat({ s: r[0], when: 'Three hours, used' }, 0, 0, 600) + '</svg>'; }).join('');
+    var rail = $('.rail'), one = [['guitar', -2], ['camp', 1.500], ['bike', -1], ['supper', 2], ['dog', -1.500], ['coast', 1.200], ['dance', -2], ['bake', 1.600], ['book', -1.200], ['garden', 1.800], ['paint', -1.500]].map(function (r) { return '<svg viewBox="-20 -20 650 930" role="img" aria-label="Finished ticket: ' + NAMES[r[0]] + '" style="transform:rotate(' + r[1] + 'deg)"><defs>' + TINT + '</defs>' + flat({ s: r[0], when: 'Three hours, used' }, 0, 0, 600) + '</svg>'; }).join('');
+    /* the row drifts by itself, stops under a finger or mouse, and can be dragged */
+    if (calm) rail.innerHTML = '<div class="track">' + one + '</div>'; else {
+      rail.classList.add('auto'); rail.innerHTML = '<div class="track"><div class="set">' + one + '</div><div class="set" aria-hidden="true">' + one + '</div></div>';
+      var tr = rail.firstChild, x = 0, w = 0, last = 0, seen = false, over = false, drag = null, wait = 0, size = function () { w = tr.firstChild.offsetWidth; };
+      size(); addEventListener('resize', size); new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) { last = 0; requestAnimationFrame(go); } }).observe(rail);
+      var go = function (t) { var dt = last ? Math.min(50, t - last) : 0; last = t; if (!drag && !over && t > wait) x -= dt * .042; x = w ? ((x % w) - w) % w : 0; tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; if (seen) requestAnimationFrame(go); };
+      rail.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; }); rail.addEventListener('pointerleave', function () { over = false; });
+      rail.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, s: x }; rail.setPointerCapture(e.pointerId); }); rail.addEventListener('pointermove', function (e) { if (drag) x = drag.s + e.clientX - drag.x; });
+      var end = function () { drag = null; wait = performance.now() + 900; }; rail.addEventListener('pointerup', end); rail.addEventListener('pointercancel', end);
+      rail.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { x += e.key === 'ArrowRight' ? -260 : 260; wait = performance.now() + 2500; e.preventDefault(); } });
+    }
     $('.cards').innerHTML = [['one', 'I didn’t scroll. I played guitar.'], ['week', 'My week, not scrolled'], ['month', 'My December, in tickets'], ['two', 'Supper, Saturday. You in?']].map(function (c) { return '<svg viewBox="0 0 270 480" role="img" aria-label="Card: ' + c[1] + '"><defs>' + TINT + '</defs>' + SH[c[0]]() + '</svg>'; }).join(''); }
   paint(); Promise.all(['400 40px "Libre Caslon Condensed"', '600 20px "Instrument Sans"'].map(function (f) { return document.fonts.load(f); })).then(paint, function () {});
   goal();

@@ -5,14 +5,14 @@
 <link rel="icon" type="image/png" href="/icon.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>New apps from adris.tech: join a waitlist</title>
-<meta name="description" content="Three new apps we will build if enough people want them: SleepBack, Team Focus and a clinic app. Watch the previews and join a waitlist." />
+<meta name="description" content="Two new apps we will build if enough people want them: SleepBack and Goodstub. Watch the previews and join a waitlist." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="New apps from adris.tech: join a waitlist" />
-<meta property="og:description" content="Three new apps we will build if enough people want them: SleepBack, Team Focus and a clinic app. Watch the previews and join a waitlist." />
+<meta property="og:description" content="Two new apps we will build if enough people want them: SleepBack and Goodstub. Watch the previews and join a waitlist." />
 <meta property="og:url" content="https://www.adris.tech/waitlist" />
-<meta property="og:image" content="https://www.adris.tech/media/waitlist/sleep-debt.jpg" />
+<meta property="og:image" content="https://www.adris.tech/media/goodstub/og.jpg" />
 <link rel="canonical" href="https://www.adris.tech/waitlist" />
-<meta name="robots" content="noindex, follow" />
+<meta name="robots" content="index, follow" />
 <style>
 .q-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:start}
 .q-form{border:1px solid var(--rule);border-radius:16px;padding:32px;background:var(--paper)}
@@ -238,7 +238,7 @@
 .wl-pick label:has(input:checked){border-color:#7C5CFF;background:rgba(124,92,255,.08)}
 @media (max-width:900px){.wl-hero,.wl-points,.wl-cards{grid-template-columns:1fr}.wl-vid{max-width:280px}}
 </style>
-</head>
+<style>.wl-cards.two{grid-template-columns:1fr 1fr;gap:24px}.wl-card .wl-pic{margin:0;display:block;border-radius:12px;overflow:hidden}.wl-pic img{display:block;width:100%;height:auto}.wl-card .sv-btn{align-self:flex-start}@media(max-width:900px){.wl-cards.two{grid-template-columns:1fr}}</style></head>
 <body>
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -273,6 +273,7 @@
         <div class="nav-dropdown">
           <div class="nav-dropdown-inner">
             <a href="/waitlist/sleep-debt"><span class="nav-dd-tag">01</span>SleepBack &middot; pay back your sleep &middot; waitlist open</a>
+            <a href="/waitlist/goodstub"><span class="nav-dd-tag">02</span>Goodstub &middot; phone minutes into free hours &middot; waitlist open</a>
           </div>
         </div>
       </li>
@@ -326,23 +327,17 @@
 <main id="main">
 <section class="sv-hero"><div class="sv-wrap">
   <div class="sv-eyebrow">Waitlists · new apps</div>
-  <h1 class="sv-h1">Three new apps. Tell us which one to build.</h1>
+  <h1 class="sv-h1">Two new apps. Tell us which one to build.</h1>
   <p class="sv-sub">We test every idea before we build it. Watch the previews, join the list for the ones you want, and we will email you once when they are ready to try.</p>
 </div></section>
-<section class="sv-sec"><div class="sv-wrap"><div class="wl-cards"><div class="wl-card"><div class="wl-art" style="background:#F1EDFF"><img src="/images/mascots/nimbo.svg" alt="Nimbo, the SleepBack mascot" /></div>
-      <span class="wl-tag">iPhone and Android</span><h3>SleepBack</h3><p>See how much sleep you owe, and pay it back slowly.</p>
-      <a class="sv-btn violet" href="/waitlist/sleep-debt">See the preview</a></div><div class="wl-card"><div class="wl-art" style="background:#E6FBF7"><img src="/images/mascots/pip.svg" alt="Pip, the Team Focus mascot" /></div>
-      <span class="wl-tag">Web and Windows</span><h3>Team Focus</h3><p>Team workload and focus time, with no screenshots or keystroke logging.</p>
-      <a class="sv-btn violet" href="/waitlist/team-focus">See the preview</a></div><div class="wl-card"><div class="wl-art" style="background:#FFF3E6"><img src="/images/mascots/patch.svg" alt="Patch, the Clinic App mascot" /></div>
-      <span class="wl-tag">For clinics</span><h3>Clinic App</h3><p>Your clinic&#x27;s own branded app for booking, reminders and home exercises.</p>
-      <a class="sv-btn violet" href="/waitlist/clinic-app">See the preview</a></div></div></div></section>
+<section class="sv-sec"><div class="sv-wrap"><div class="wl-cards two"><div class="wl-card"><a href="/waitlist/sleep-debt" class="wl-pic"><img src="/media/sleepback/og.png" alt="SleepBack preview picture" width="1200" height="630" loading="lazy" /></a><span class="wl-tag">iPhone and Android &middot; waitlist open</span><h3>SleepBack</h3><p>See how much sleep you owe, and pay it back slowly.</p><a class="sv-btn violet" href="/waitlist/sleep-debt">Find your number</a></div><div class="wl-card"><a href="/waitlist/goodstub" class="wl-pic"><img src="/media/goodstub/og.jpg" alt="Goodstub preview picture" width="1200" height="630" loading="lazy" /></a><span class="wl-tag">iPhone first, then Android &middot; waitlist open</span><h3>Goodstub</h3><p>Your unspent phone minutes, turned into a ticket for something you love.</p><a class="sv-btn violet" href="/waitlist/goodstub">Print your ticket</a></div></div></div></section>
 <section class="sv-sec" id="join"><div class="sv-wrap q-grid">
   <div><form class="q-form" id="wl-form" novalidate>
   <div class="q-row">
     <div class="q-f"><label for="wl-name">Name <small>(optional)</small></label><input id="wl-name" autocomplete="name" /></div>
     <div class="q-f"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" required /><span class="err">Please enter a valid email.</span></div>
   </div>
-  <div class="q-legend">Which apps do you want to hear about?</div><div class="wl-pick" id="wl-apps"><label><input type="checkbox" value="sleep-debt" /> SleepBack</label><label><input type="checkbox" value="team-focus" /> Team Focus</label><label><input type="checkbox" value="clinic-app" /> Clinic App</label></div>
+  <div class="q-legend">Which apps do you want to hear about?</div><div class="wl-pick" id="wl-apps"><label><input type="checkbox" value="sleep-debt" /> SleepBack</label><label><input type="checkbox" value="goodstub" /> Goodstub</label></div>
   <button class="sv-btn violet q-send" id="wl-send" type="submit">Join the waitlist</button>
   <div class="wl-or">or</div>
   <button class="wl-g" id="wl-google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
@@ -414,7 +409,7 @@
   window.WL_NOTE_OK = true;
   var sb = window.supabase ? window.supabase.createClient(URL, KEY) : null;
   var PEND = 'adris_wl_pending';
-  var GOALS = {"sleep-debt": [300, "people", "SleepBack"], "team-focus": [10, "teams", "Team Focus"], "clinic-app": [10, "clinics", "Your Clinic App"]};
+  var GOALS = {"sleep-debt": [300, "people", "SleepBack"], "goodstub": [300, "people", "Goodstub"], "team-focus": [10, "teams", "Team Focus"], "clinic-app": [10, "clinics", "Your Clinic App"]};
   var DEADLINE = '15 January 2027';
   var qs = new URLSearchParams(location.search);
   var source = (qs.get('src') || qs.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'direct')).slice(0, 60);
