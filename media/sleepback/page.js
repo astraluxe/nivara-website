@@ -99,7 +99,7 @@
   function row(email, name, ex, src) { return { app: APP, email: email, name: name || null, source: (src || source).slice(0, 60), kind: ex.kind || null, wants: ex.wants || null, note: ex.note || null, referred_by: ref() }; }
   function post(r) { return fetch(URL_ + '/rest/v1/app_waitlist', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify(r) }).then(function (x) { if (x.status === 409) return 'again'; if (!x.ok) throw new Error(x.status); return 'new'; }); }
   function submit(e) {
-    e.preventDefault(); var em = $('#em').value.trim(), er = $('#er'), b = $('#sb');
+    e.preventDefault(); var em = $('#em').value.trim().toLowerCase(), er = $('#er'), b = $('#sb');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { er.textContent = 'That email does not look right. Please check it.'; $('#em').focus(); return; }
     er.textContent = ''; b.disabled = true; b.textContent = 'Joining...';
     post(row(em, null, extra())).then(function (k) { joined(em, k); }).catch(function () { b.disabled = false; b.textContent = 'Join the waitlist'; er.textContent = 'That did not go through. You are not signed up yet. Please check your connection and try again.'; });
@@ -114,7 +114,7 @@
     step = 8; owe.classList.remove('on'); $('.app').classList.remove('intro'); celebrate(); goal();
     body.innerHTML = '<div class="step"><h2>' + (kind === 'again' ? 'You are already on the list.' : 'You are in.') + '</h2><p class="lead" id="pl">' + (kind === 'again' ? 'This email joined before, so nothing changed. Your place is safe.' : 'We will email you how the list is going and whether SleepBack gets built.') + '</p><div id="rw"></div></div>'; focusHead(); toSheet();
     rpc('wl_me', { p_app: APP, p_email: email }).then(function (me) {
-      myCode = me && me.code || null; var link = location.origin + '/waitlist/' + APP + (me && me.code ? '?ref=' + me.code : ''), n = me ? me.referrals || 0 : 0, msg = 'How much sleep do you owe? Six questions and you get your number: ';
+      myCode = me && me.code || myCode; if (myCode) store.set('adris_sb_me', myCode); var link = location.origin + '/waitlist/' + APP + (myCode ? '?ref=' + myCode : ''), n = me ? me.referrals || 0 : 0, msg = 'How much sleep do you owe? Six questions and you get your number: ';
       function tier(k, x) { return '<li class="' + (n >= k ? 'on' : '') + '"><b>' + (n >= k ? 'Unlocked' : k + (k === 1 ? ' friend' : ' friends')) + '</b><span>' + x + '</span></li>'; }
       $('#rw').innerHTML = (me && me.position ? '<p style="margin-top:14px">You are <b>' + (me.total < SHOW_FROM ? 'one of our first ' + SHOW_FROM + ' people' : 'number ' + me.position + ' of ' + me.total) + '</b>. Each friend who joins with your link moves you up one day.</p>' : '<p style="margin-top:14px">Know someone who is always tired? Send them the question.</p>')
         + '<div class="need"><b>We need ' + GOAL + ' people to build it.</b> Send your card to someone who is always tired.</div><button type="button" class="cta" id="mk">Share my card</button><div class="copy"><input id="lk" readonly aria-label="Your link" value="' + link + '" /><button type="button" id="cp">Copy</button></div><p class="fine" style="margin-top:0">Or send just the link: <a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + link) + '">WhatsApp</a>, <a href="mailto:?subject=' + encodeURIComponent('How much sleep do you owe?') + '&body=' + encodeURIComponent(msg + link) + '">email</a></p>'
@@ -131,7 +131,7 @@
     $('.goal .t i').style.width = Math.min(100, t / GOAL * 100) + '%'; }); }
 
   /* ---------- the card people can share ---------- */
-  var myCode = null, cardMode = 'goal', cardBlob = null, cardRun = 0, dlg = $('#card');
+  var myCode = store.get('adris_sb_me'), cardMode = 'goal', cardBlob = null, cardRun = 0, dlg = $('#card');
   function cardLink() { return location.origin + '/waitlist/' + APP + '?' + (myCode ? 'ref=' + myCode + '&' : '') + 'src=card'; }
   function cardText() { return (cardMode === 'mine' ? 'I owe ' + hm(debt()) + ' of sleep. What about you? Six quick questions: ' : 'This app only gets built if ' + GOAL + ' people want it. Find out how much sleep you owe: ') + cardLink(); }
   function pic(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }

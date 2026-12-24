@@ -69,19 +69,19 @@
   /* ---------- sign-up ---------- */
   function row(email) { var ok = done(), n = ok ? 'survey g1 | wants: ' + A.goal + ' | now ' + hm(A.now) + ' | fair ' + hm(A.fair) + (A.when.length ? ' | phone wins: ' + A.when.join(', ') : '') : null; return { app: APP, email: email, name: null, source: source, kind: ok ? 'survey: ' + A.goal : 'skipped survey', wants: A.phone || null, note: n, referred_by: ref() }; }
   function submit(e) {
-    e.preventDefault(); var em = $('#em').value.trim(), er = $('#er'), b = $('#sb');
+    e.preventDefault(); var em = $('#em').value.trim().toLowerCase(), er = $('#er'), b = $('#sb');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { er.textContent = 'That email does not look right. Please check it.'; $('#em').focus(); return; }
     er.textContent = ''; b.disabled = true; b.textContent = 'Joining...';
     fetch(URL_ + '/rest/v1/app_waitlist', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H_), body: JSON.stringify(row(em)) }).then(function (x) { if (x.status === 409) return 'again'; if (!x.ok) throw new Error(x.status); return 'new'; })
       .then(function (k) { joined(em, k); }).catch(function () { b.disabled = false; b.textContent = 'Join the waitlist'; er.textContent = 'That did not go through. You are not signed up yet. Please check your connection and try again.'; });
   }
-  var code = null;
+  var code = store.get('adris_gs_me');
   function joined(email, kind) {
     step = 8; if (!A.goal) A.goal = 'guitar'; to(1, 1); pop(); goal();
     body.innerHTML = '<div class="step"><h2>' + (kind === 'again' ? 'You are already on the list.' : 'You are in.') + '</h2><p class="lead">' + (kind === 'again' ? 'This email joined before, so nothing changed. Your place is safe.' : 'We will email you how the list is going and whether Goodstub gets built.') + '</p><div id="rw"></div></div>'; focusHead(); toSheet();
     rpc('wl_me', { p_app: APP, p_email: email }).then(function (me) {
-      code = me && me.code || null; var link = location.origin + '/waitlist/' + APP + (code ? '?ref=' + code : '');
-      $('#rw').innerHTML = (me && me.position ? '<p style="margin-top:14px">You are <b>' + (me.total < SHOW_FROM ? 'one of our first ' + SHOW_FROM + ' people' : 'number ' + me.position + ' of ' + me.total) + '</b>. Each friend who joins with your link moves you up one day.</p>' : '')
+      code = me && me.code || code; if (code) store.set('adris_gs_me', code); var f = me && me.referrals || 0, link = location.origin + '/waitlist/' + APP + (code ? '?ref=' + code : '');
+      $('#rw').innerHTML = (me && me.position ? '<p style="margin-top:14px">You are <b>' + (me.total < SHOW_FROM ? 'one of our first ' + SHOW_FROM + ' people' : 'number ' + me.position + ' of ' + me.total) + '</b>. Each friend who joins with your link moves you up one day.' + (f ? ' <b>' + f + (f === 1 ? ' friend has' : ' friends have') + ' joined so far.</b>' : '') + '</p>' : '')
         + '<div class="need"><b>We need ' + GOAL + ' people to build it.</b> Send your ticket to the friend you would spend those hours with.</div><button type="button" class="cta" id="mk">Share my ticket</button><div class="copy"><input id="lk" readonly aria-label="Your link" value="' + link + '" /><button type="button" id="cp">Copy</button></div>';
       $('#cp').onclick = function () { var i = $('#lk'); i.select(); if (navigator.clipboard) navigator.clipboard.writeText(i.value).catch(function () {}); this.textContent = 'Copied'; }; $('#mk').onclick = openCard; });
   }
