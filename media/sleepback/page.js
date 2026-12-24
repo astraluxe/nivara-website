@@ -48,7 +48,7 @@
     { h: 'And on your days off?', l: 'Sleeping in pays some of it back.', b: function () { return slider(A.off); }, key: 'off' },
     { h: 'What steals your sleep?', l: 'Pick as many as you like.', multi: true, b: function () { return opts([['late work', 'Late work'], ['phone', 'My phone'], ['early starts', 'Early starts'], ['kids', 'Kids'], ['shifts', 'Shift work'], ['busy mind', 'A busy mind']], 'two', A.steals, true); } },
     { h: 'Which phone do you use?', b: function () { return opts([['ios', 'iPhone'], ['android', 'Android'], ['both', 'Both']], '', A.phone); }, pick: function (v) { A.phone = v; } },
-    { h: 'If the app clears your sleep debt, how would you rather pay?', l: 'Checking your number stays free either way.', b: function () { return opts([['once', 'Once, and keep it'], ['yearly', 'A smaller price each year'], ['free only', 'Only if it is free']], '', A.pay); }, pick: function (v) { A.pay = v; } }
+    { h: 'If the app really clears your sleep debt, would you pay for it?', l: 'An honest answer helps us most.', b: function () { return opts([['yes', 'Yes'], ['maybe', 'Maybe'], ['no', 'No']], '', A.pay); }, pick: function (v) { A.pay = v; } }
   ];
   function live() { var d = debt(); $('#oweN').textContent = hm(d); setRide(d); }
   function focusHead() { var h = $('h1,h2', body); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; } }
@@ -71,7 +71,7 @@
     if (n >= 2) live(); if (!quiet) { focusHead(); toSheet(); }
   }
   function intro() {
-    body.innerHTML = '<div class="step"><h1>How much sleep do you owe?</h1><p class="lead">Six quick questions and you get your number. Free, no sign-up needed to see it.</p><div class="row"><button type="button" class="cta" id="go">Find my number</button></div><p class="fine">SleepBack is a sleep debt app we want to build. iPhone first, then Android.</p></div>';
+    body.innerHTML = '<div class="step"><h1>How much sleep do you owe?</h1><p class="lead">Six quick questions and you get your number. No sign-up needed to see it.</p><div class="row"><button type="button" class="cta" id="go">Find my number</button></div><p class="fine">SleepBack is a sleep debt app we want to build. iPhone first, then Android.</p></div>';
     $('#go').onclick = function () { show(1); }; setRide(2);
   }
   function result() {
@@ -156,7 +156,7 @@
       if (cardMode === 'mine') { t('I owe', 68, 268, '700 92px ' + B, -3.5); t(hm(debt()), 62, 436, '700 176px ' + B, -9); t('of sleep. What about you?', 72, 500, '600 44px ' + F); }
       else { t(GOAL + ' people', 62, 290, '700 164px ' + B, -8); t('and this balloon takes off.', 68, 376, '700 70px ' + B, -2.5); t('We only build SleepBack if enough of you want it.', 72, 444, '600 40px ' + F); }
       x.fillStyle = '#FFF8EC'; x.beginPath(); x.moveTo(0, 1236); x.quadraticCurveTo(0, 1190, 46, 1190); x.lineTo(1034, 1190); x.quadraticCurveTo(1080, 1190, 1080, 1236); x.lineTo(1080, 1350); x.lineTo(0, 1350); x.fill();
-      x.fillStyle = '#1B2A44'; t('How much sleep do you owe?', 70, 1262, '700 50px ' + B, -1.5); x.fillStyle = '#566279'; t('Six questions, free: adris.tech/waitlist/sleep-debt', 70, 1312, '600 34px ' + F);
+      x.fillStyle = '#1B2A44'; t('How much sleep do you owe?', 70, 1262, '700 50px ' + B, -1.5); x.fillStyle = '#566279'; t('Six questions: adris.tech/waitlist/sleep-debt', 70, 1312, '600 34px ' + F);
       return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }).then(function (b) { if (run !== cardRun || !b) return; cardBlob = b; var im = $('#cim'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); im.alt = cardMode === 'mine' ? 'Card: I owe ' + hm(debt()) + ' of sleep. What about you?' : 'Card: ' + GOAL + ' people and this balloon takes off.'; busy(false); });
     }).catch(function () { if (run === cardRun) { $('#cn').textContent = 'The picture could not be made. You can still copy the link.'; $('#csv').disabled = true; $('#csh').disabled = !navigator.share; } });
   }
