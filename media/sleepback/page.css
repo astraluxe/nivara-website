@@ -91,3 +91,7 @@ footer{padding:44px 0 56px;font-size:15px;color:var(--mute)}footer a{color:var(-
  .phones{grid-template-columns:repeat(3,1fr);gap:28px}.swipe{row-gap:64px}.split{grid-template-columns:1fr 1.15fr;gap:70px}.split h2{font-size:58px}section.s{padding:110px 0}section.s>.wrap>h2{font-size:58px}.crew{grid-template-columns:repeat(4,1fr)}
  .vids{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);margin:44px 0 0;padding:0;gap:34px 20px;overflow:visible}.vids video,.vids .v{border-radius:22px}.vids .pl{width:62px;height:62px;margin:-31px 0 0 -31px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* way back to adris.tech */
+.tl{display:flex;align-items:center;gap:14px;min-width:0}.hm{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;border-radius:22px;text-decoration:none;font-weight:600;font-size:16px;background:var(--paper);color:var(--ink);transition:background .3s,color .3s}.hm span{display:none}@media(max-width:519px){.tl{gap:9px}.hm{margin-left:-8px;min-width:40px;height:40px}}@media(max-width:400px){.top{padding-left:16px;padding-right:14px}.top .word svg,.top .word img{display:none}.tr{gap:10px}}@media(min-width:700px){.hm{padding:0 18px 0 14px}.hm span{display:inline}.tl{gap:22px}}footer .l{flex-wrap:wrap}
+.hm:hover{background:#fff}

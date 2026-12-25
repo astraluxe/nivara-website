@@ -42,3 +42,11 @@ section.s{padding:128px 0}.s h2{font-size:88px}.phones{grid-template-columns:rep
 
 /* drifting row of tickets */
 .vio{overflow:hidden;overflow:clip}.rail{display:block;margin:44px calc(50% - 50vw) 0;padding:0;overflow-x:auto}.rail.auto{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.rail.auto:active{cursor:grabbing}.track{display:flex;width:max-content;will-change:transform;padding:10px 0 20px}.set{display:flex}.track svg{flex:none;width:min(238px,62vw);margin-right:20px}@media(min-width:900px){.rail{margin-top:60px}.track svg{width:252px;margin-right:26px}}
+
+/* room for the tails of p and g */
+.goal .num{line-height:1;padding-bottom:.2em}#gl{margin-top:0}
+h1,h2,.step h1,.step h2,.s h2{line-height:1!important}
+
+/* way back to adris.tech */
+.tl{display:flex;align-items:center;gap:14px;min-width:0}.hm{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;height:44px;border-radius:22px;text-decoration:none;font-weight:600;font-size:16px;border:1.5px solid currentColor;color:var(--ink,#1D1035);transition:background .3s,color .3s}.hm span{display:none}@media(max-width:519px){.tl{gap:9px}.hm{margin-left:-8px;min-width:40px;height:40px}}@media(max-width:400px){.top{padding-left:16px;padding-right:14px}.top .word svg,.top .word img{display:none}.tr{gap:10px}}@media(min-width:700px){.hm{padding:0 18px 0 14px}.hm span{display:inline}.tl{gap:22px}}footer .l{flex-wrap:wrap}
+.hm:hover{background:#1D1035;color:#FFFBF2;border-color:#1D1035}
