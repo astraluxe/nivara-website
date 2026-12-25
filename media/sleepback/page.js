@@ -188,6 +188,14 @@
   crew(); goal();
   // Videos are kept off this website's host. Change this one address to move them.
   var VIDEOS = 'https://astraluxe.github.io/adris-media/sleepback/', SPARE = 'https://cdn.jsdelivr.net/gh/astraluxe/adris-media@main/sleepback/';
+  /* ---------- feature clips: play without sound while they are on screen ---------- */
+  (function () { var vs = all('.fv video'); if (!vs.length) return;
+    vs.forEach(function (v) { var b = v.parentNode.querySelector('.sn'); v.src = VIDEOS + v.getAttribute('data-src');
+      v.addEventListener('error', function () { if (v.dataset.spare) return; v.dataset.spare = 1; v.src = SPARE + v.getAttribute('data-src'); });
+      b.onclick = function () { var on = v.muted; vs.forEach(function (o) { o.muted = true; var c = o.parentNode.querySelector('.sn'); c.setAttribute('aria-pressed', false); c.setAttribute('aria-label', 'Sound on'); }); if (on) { v.muted = false; v.currentTime = 0; b.setAttribute('aria-pressed', true); b.setAttribute('aria-label', 'Sound off'); } var p = v.play(); if (p) p.catch(function () {}); }; });
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { vs.forEach(function (v) { v.controls = true; }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }, { threshold: .35 }); vs.forEach(function (v) { io.observe(v); });
+  })();
   all('.vids .v').forEach(function (box) { var v = $('video', box); v.src = VIDEOS + v.getAttribute('data-src'); var b = $('.pl', box), name = b.getAttribute('aria-label').slice(5);
     function state(on) { box.classList.toggle('on', on); b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); }
     v.addEventListener('play', function () { state(true); all('.vids video').forEach(function (o) { if (o !== v) o.pause(); }); });
