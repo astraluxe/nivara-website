@@ -4,6 +4,11 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/sleep",
+      "destination": "/waitlist/sleep-debt?src=typed",
+      "permanent": false
+    },
+    {
       "source": "/gstflow",
       "destination": "/waitlist/sleep-debt",
       "permanent": false

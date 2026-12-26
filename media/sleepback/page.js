@@ -1,4 +1,4 @@
-/* SleepBack waitlist page: a six question survey that works out a rough sleep debt, then the sign-up. */
+/* SleepBack waitlist page: a three question survey that works out a rough sleep debt, then the sign-up. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var URL_ = 'https://xkkqcqsacgdrfwbwdqsp.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhra3FjcXNhY2dkcmZ3YndkcXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4OTU0NzQsImV4cCI6MjA4OTQ3MTQ3NH0.gD57n_392PovM1QBVRsstzL4EQM-jvVeTbu_O1f-3l0';
@@ -39,16 +39,15 @@
     setTimeout(function () { drawRide('happy'); shownMood = 'happy'; ride.style.transform = 'translateY(' + (innerWidth < 900 ? -14 : -80) + 'px)'; sky(0); }, 1500); }
 
   /* ---------- survey ---------- */
-  var body = $('#body'), owe = $('.owe'), TOTAL = 6;
+  var body = $('#body'), owe = $('.owe'), TOTAL = 3;
+  // counts page steps only, never answers or emails
+  function seen(p) { try { if (window.va) window.va('pageview', { path: '/waitlist/' + APP + '/' + p, route: '/waitlist/' + APP + '/' + p.split('/')[0] }); } catch (e) {} }
   function opts(list, cls, val, multi) { return '<div class="opts ' + cls + '">' + list.map(function (o) { var on = multi ? val.indexOf(o[0]) >= 0 : val === o[0]; return '<button type="button" class="opt" data-v="' + o[0] + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
   function slider(v) { return '<div class="slide"><div class="num" id="sv" aria-live="polite">' + hm(v) + '</div><div class="pick"><button type="button" data-d="-.5" aria-label="Less">&minus;</button><input type="range" id="sr" min="3" max="11" step=".5" value="' + v + '" aria-label="Hours of sleep" /><button type="button" data-d=".5" aria-label="More">+</button></div></div>'; }
   var Q = [
     { h: 'How much sleep do you need to feel good?', b: function () { return opts([[7, '7 hours'], [7.5, '7h 30m'], [8, '8 hours'], [8.5, '8h 30m'], [9, '9 hours'], ['?', 'Not sure']], 'two', A.unsure ? '?' : A.need); }, pick: function (v) { A.unsure = v === '?'; A.need = A.unsure ? 8 : +v; } },
     { h: 'On a work night, how much do you really get?', l: 'Think of this past week. No judgement.', b: function () { return slider(A.work); }, key: 'work' },
-    { h: 'And on your days off?', l: 'Sleeping in pays some of it back.', b: function () { return slider(A.off); }, key: 'off' },
-    { h: 'What steals your sleep?', l: 'Pick as many as you like.', multi: true, b: function () { return opts([['late work', 'Late work'], ['phone', 'My phone'], ['early starts', 'Early starts'], ['kids', 'Kids'], ['shifts', 'Shift work'], ['busy mind', 'A busy mind']], 'two', A.steals, true); } },
-    { h: 'Which phone do you use?', b: function () { return opts([['ios', 'iPhone'], ['android', 'Android'], ['both', 'Both']], '', A.phone); }, pick: function (v) { A.phone = v; } },
-    { h: 'If the app really clears your sleep debt, would you pay for it?', l: 'An honest answer helps us most.', b: function () { return opts([['yes', 'Yes'], ['maybe', 'Maybe'], ['no', 'No']], '', A.pay); }, pick: function (v) { A.pay = v; } }
+    { h: 'And on your days off?', l: 'Sleeping in pays some of it back.', b: function () { return slider(A.off); }, key: 'off' }
   ];
   function live() { var d = debt(); $('#oweN').textContent = hm(d); setRide(d); }
   function focusHead() { var h = $('h1,h2', body); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; } }
@@ -58,7 +57,7 @@
     if (n === 0) return intro();
     if (n > TOTAL) return result();
     var q = Q[n - 1], needNext = q.key || q.multi;
-    body.innerHTML = '<div class="step"><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="' + n + '" aria-label="Question ' + n + ' of 6"><i style="width:' + (n / TOTAL * 100) + '%"></i></div><h2>' + q.h + '</h2>' + (q.l ? '<p class="lead">' + q.l + '</p>' : '') + q.b()
+    body.innerHTML = '<div class="step"><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + TOTAL + '" aria-valuenow="' + n + '" aria-label="Question ' + n + ' of ' + TOTAL + '"><i style="width:' + (n / TOTAL * 100) + '%"></i></div><h2>' + q.h + '</h2>' + (q.l ? '<p class="lead">' + q.l + '</p>' : '') + q.b()
       + '<div class="row"><button type="button" class="cta back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M13.500 4.500 L7 11 L13.500 17.500" ' + st('currentColor', 3) + '/></svg></button>' + (needNext ? '<button type="button" class="cta" id="next">Next</button>' : '') + '</div></div>';
     $('.back', body).onclick = function () { show(n - 1); };
     if (needNext) $('#next').onclick = function () { show(n + 1); };
@@ -71,11 +70,11 @@
     if (n >= 2) live(); if (!quiet) { focusHead(); toSheet(); }
   }
   function intro() {
-    body.innerHTML = '<div class="step"><h1>How much sleep do you owe?</h1><p class="lead">Six quick questions and you get your number. No sign-up needed to see it.</p><div class="row"><button type="button" class="cta" id="go">Find my number</button></div><p class="fine">SleepBack is a sleep debt app we want to build. iPhone first, then Android.</p></div>';
-    $('#go').onclick = function () { show(1); }; setRide(2);
+    body.innerHTML = '<div class="step"><h1>How much sleep do you owe?</h1><p class="lead">Three quick questions and you get your number. No sign-up needed to see it.</p><div class="row"><button type="button" class="cta" id="go">Find my number</button></div><p class="fine">SleepBack is a sleep debt app we want to build. iPhone first, then Android.</p></div>';
+    $('#go').onclick = function () { seen('start'); show(1); }; setRide(2);
   }
   function result() {
-    var d = debt(), nights = Math.ceil(d * 60 / 45), done = step === 7 && A.need;
+    var d = debt(), nights = Math.ceil(d * 60 / 45), done = step === TOTAL + 1 && A.need;
     owe.classList.remove('on'); setRide(done ? d : 2);
     var top = !done ? '<h2>Join the waitlist</h2><p class="lead">You skipped the questions, and that is fine.</p>'
       : d <= 0 ? '<h2>You owe</h2><div class="num big">0h</div><p>Nothing to pay back this week. Enjoy the view.</p>'
@@ -83,9 +82,9 @@
     body.innerHTML = '<div class="step">' + top + '<form id="wf" novalidate><label class="f"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" /></label>'
       + (done ? '<label class="tick"><input type="checkbox" id="ck" /><span>Also send my sleep hours, to help you build the right app. Optional.</span></label>' : '')
       + '<button class="cta" id="sb" type="submit">Join the waitlist</button><div class="err" id="er" role="alert"></div></form><div class="or">or</div><button type="button" class="cta ghost" id="gg"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.600 20.500H42V20H24v8h11.300C33.700 32.700 29.200 36 24 36c-6.600 0-12-5.400-12-12s5.400-12 12-12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.300-.1-2.400-.4-3.500z"/><path fill="#FF3D00" d="M6.300 14.700l6.600 4.800C14.700 15.100 19 12 24 12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 16.300 4 9.700 8.300 6.300 14.700z"/><path fill="#4CAF50" d="M24 44c5.200 0 9.900-2 13.400-5.200l-6.200-5.200C29.200 35.100 26.700 36 24 36c-5.200 0-9.600-3.300-11.300-8l-6.500 5C9.500 39.600 16.200 44 24 44z"/><path fill="#1976D2" d="M43.600 20.500H42V20H24v8h11.300c-.8 2.200-2.200 4.200-4.100 5.600l6.200 5.200C37 39.200 44 34 44 24c0-1.300-.1-2.400-.4-3.500z"/></svg>Continue with Google</button>'
-      + '<p class="fine"><b>We need ' + GOAL + ' people or more to build and publish SleepBack.</b></p><p class="fine">' + (done ? 'We save your email, phone type, what steals your sleep and your price answer. Your sleep hours stay on this device unless you tick the box. ' : '') + 'We only email about SleepBack, and you can leave any time. <a href="/privacy">Privacy policy</a></p>'
+      + '<p class="fine"><b>We need ' + GOAL + ' people or more to build and publish SleepBack.</b></p><p class="fine">' + 'We save your email and phone type. ' + (done ? 'Your sleep hours stay on this device unless you tick the box. ' : '') + 'We only email about SleepBack, and you can leave any time. <a href="/privacy">Privacy policy</a></p>'
       + (done ? '<p class="fine">A rough guide from your answers: five work nights and two days off. It is not medical advice.</p><p class="fine"><button type="button" class="skip" id="again" style="padding:0;font-size:14px;color:inherit">Change my answers</button></p>' : '<p class="fine"><button type="button" class="skip" id="start" style="font-size:15px;color:inherit">Back to the start</button></p>') + '</div>';
-    if (done && d > 0) count($('#rn'), d);
+    seen(done ? 'result' : 'just-join'); if (done && d > 0) count($('#rn'), d);
     var ag = $('#again'); if (ag) ag.onclick = function () { show(1); };
     var sr0 = $('#start'); if (sr0) sr0.onclick = function () { show(0); focusHead(); }; $('#wf').onsubmit = submit; $('#gg').onclick = google; focusHead(); toSheet();
   }
@@ -93,8 +92,8 @@
 
   /* ---------- sign-up ---------- */
   function extra() {
-    var n = [], did = !!A.need; if (did) { n.push('survey v1'); if (A.pay) n.push('pay: ' + A.pay); if (A.steals.length) n.push('steals: ' + A.steals.join(', ')); var c = $('#ck'); if (c && c.checked) n.push('needs ' + hm(A.need) + (A.unsure ? ' (not sure)' : '') + ', work nights ' + hm(A.work) + ', days off ' + hm(A.off) + ', owes ' + hm(debt())); }
-    return { kind: did ? ('survey: ' + (A.steals[0] || 'done')).slice(0, 60) : 'skipped survey', wants: A.phone || null, note: n.join(' | ').slice(0, 1000) || null };
+    var n = [], did = !!A.need; if (did) { n.push('survey v2'); if (A.pay) n.push('pay: ' + A.pay); if (A.steals.length) n.push('steals: ' + A.steals.join(', ')); var c = $('#ck'); if (c && c.checked) n.push('needs ' + hm(A.need) + (A.unsure ? ' (not sure)' : '') + ', work nights ' + hm(A.work) + ', days off ' + hm(A.off) + ', owes ' + hm(debt())); }
+    return { kind: did ? ('survey: ' + (A.steals[0] || 'done')).slice(0, 60) : 'skipped survey', wants: A.phone || (/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : null), note: n.join(' | ').slice(0, 1000) || null };
   }
   function row(email, name, ex, src) { return { app: APP, email: email, name: name || null, source: (src || source).slice(0, 60), kind: ex.kind || null, wants: ex.wants || null, note: ex.note || null, referred_by: ref() }; }
   function post(r) { return fetch(URL_ + '/rest/v1/app_waitlist', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify(r) }).then(function (x) { if (x.status === 409) return 'again'; if (!x.ok) throw new Error(x.status); return 'new'; }); }
@@ -111,10 +110,10 @@
   var client; function sb() { return client || (client = window.supabase.createClient(URL_, KEY)); }
   function lib(ok, bad) { if (window.supabase) return ok(); var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'; s.onload = ok; s.onerror = bad || function () {}; document.head.appendChild(s); }
   function joined(email, kind) {
-    step = 8; owe.classList.remove('on'); $('.app').classList.remove('intro'); celebrate(); goal();
-    body.innerHTML = '<div class="step"><h2>' + (kind === 'again' ? 'You are already on the list.' : 'You are in.') + '</h2><p class="lead" id="pl">' + (kind === 'again' ? 'This email joined before, so nothing changed. Your place is safe.' : 'We will email you how the list is going and whether SleepBack gets built.') + '</p><div id="rw"></div></div>'; focusHead(); toSheet();
+    step = 8; seen(kind === 'again' ? 'again' : 'joined'); owe.classList.remove('on'); $('.app').classList.remove('intro'); celebrate(); goal();
+    body.innerHTML = '<div class="step"><h2>' + (kind === 'again' ? 'You are already on the list.' : 'You are in.') + '</h2><p class="lead" id="pl">' + (kind === 'again' ? 'This email joined before, so nothing changed. Your place is safe.' : 'We will email you how the list is going and whether SleepBack gets built.') + '</p>' + '<div id="rw"></div></div>'; focusHead(); toSheet();
     rpc('wl_me', { p_app: APP, p_email: email }).then(function (me) {
-      myCode = me && me.code || myCode; if (myCode) store.set('adris_sb_me', myCode); var link = location.origin + '/waitlist/' + APP + (myCode ? '?ref=' + myCode : ''), n = me ? me.referrals || 0 : 0, msg = 'How much sleep do you owe? Six questions and you get your number: ';
+      myCode = me && me.code || myCode; if (myCode) store.set('adris_sb_me', myCode); var link = location.origin + '/waitlist/' + APP + (myCode ? '?ref=' + myCode : ''), n = me ? me.referrals || 0 : 0, msg = 'How much sleep do you owe? Three questions and you get your number: ';
       function tier(k, x) { return '<li class="' + (n >= k ? 'on' : '') + '"><b>' + (n >= k ? 'Unlocked' : k + (k === 1 ? ' friend' : ' friends')) + '</b><span>' + x + '</span></li>'; }
       $('#rw').innerHTML = (me && me.position ? '<p style="margin-top:14px">You are <b>' + (me.total < SHOW_FROM ? 'one of our first ' + SHOW_FROM + ' people' : 'number ' + me.position + ' of ' + me.total) + '</b>. Each friend who joins with your link moves you up one day.</p>' : '<p style="margin-top:14px">Know someone who is always tired? Send them the question.</p>')
         + '<div class="need"><b>We need ' + GOAL + ' people to build it.</b> Send your card to someone who is always tired.</div><button type="button" class="cta" id="mk">Share my card</button><div class="copy"><input id="lk" readonly aria-label="Your link" value="' + link + '" /><button type="button" id="cp">Copy</button></div><p class="fine" style="margin-top:0">Or send just the link: <a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + link) + '">WhatsApp</a>, <a href="mailto:?subject=' + encodeURIComponent('How much sleep do you owe?') + '&body=' + encodeURIComponent(msg + link) + '">email</a></p>'
@@ -133,7 +132,7 @@
   /* ---------- the card people can share ---------- */
   var myCode = store.get('adris_sb_me'), cardMode = 'goal', cardBlob = null, cardRun = 0, dlg = $('#card');
   function cardLink() { return location.origin + '/waitlist/' + APP + '?' + (myCode ? 'ref=' + myCode + '&' : '') + 'src=card'; }
-  function cardText() { return (cardMode === 'mine' ? 'I owe ' + hm(debt()) + ' of sleep. What about you? Six quick questions: ' : 'This app only gets built if ' + GOAL + ' people want it. Find out how much sleep you owe: ') + cardLink(); }
+  function cardText() { return (cardMode === 'mine' ? 'I owe ' + hm(debt()) + ' of sleep. What about you? Three quick questions: ' : 'This app only gets built if ' + GOAL + ' people want it. Find out how much sleep you owe: ') + cardLink(); }
   function pic(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
   function cardArt() {
     var mine = cardMode === 'mine', d = mine ? debt() : 2, deep = mine && d >= 9, c = deep ? ['#5F86B5', '#2F5488', '#142443'] : mine && d >= 5 ? ['#FFD9AE', '#D9B4BE', '#5C83B5'] : ['#FFE7B0', '#FFCF9F', '#F6B79A'], b = [];
@@ -156,7 +155,7 @@
       if (cardMode === 'mine') { t('I owe', 68, 268, '700 92px ' + B, -3.5); t(hm(debt()), 62, 436, '700 176px ' + B, -9); t('of sleep. What about you?', 72, 500, '600 44px ' + F); }
       else { t(GOAL + ' people', 62, 290, '700 164px ' + B, -8); t('and this balloon takes off.', 68, 376, '700 70px ' + B, -2.5); t('We only build SleepBack if enough of you want it.', 72, 444, '600 40px ' + F); }
       x.fillStyle = '#FFF8EC'; x.beginPath(); x.moveTo(0, 1236); x.quadraticCurveTo(0, 1190, 46, 1190); x.lineTo(1034, 1190); x.quadraticCurveTo(1080, 1190, 1080, 1236); x.lineTo(1080, 1350); x.lineTo(0, 1350); x.fill();
-      x.fillStyle = '#1B2A44'; t('How much sleep do you owe?', 70, 1262, '700 50px ' + B, -1.5); x.fillStyle = '#566279'; t('Six questions: adris.tech/waitlist/sleep-debt', 70, 1312, '600 34px ' + F);
+      x.fillStyle = '#1B2A44'; t('How much sleep do you owe?', 70, 1262, '700 50px ' + B, -1.5); x.fillStyle = '#566279'; t('Three questions: adris.tech/sleep', 70, 1312, '600 34px ' + F);
       return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); }).then(function (b) { if (run !== cardRun || !b) return; cardBlob = b; var im = $('#cim'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); im.alt = cardMode === 'mine' ? 'Card: I owe ' + hm(debt()) + ' of sleep. What about you?' : 'Card: ' + GOAL + ' people and this balloon takes off.'; busy(false); });
     }).catch(function () { if (run === cardRun) { $('#cn').textContent = 'The picture could not be made. You can still copy the link.'; $('#csv').disabled = true; $('#csh').disabled = !navigator.share; } });
   }
@@ -203,10 +202,10 @@
     // if the first address ever fails, the same file is loaded from a second one
     v.addEventListener('error', function () { state(false); if (v.dataset.spare) return; v.dataset.spare = 1; v.src = SPARE + v.getAttribute('data-src'); var p = v.play(); if (p) p.catch(function () { state(false); }); }); v.addEventListener('ended', function () { v.load(); });
     box.onclick = function () { if (v.paused) { var p = v.play(); if (p) p.catch(function () { state(false); }); } else v.pause(); }; });
-  $('.top .skip').onclick = function () { A.need ? show(7) : (step = 7, $('.app').classList.remove('intro'), result()); };
+  $('.top .skip').onclick = function () { A.need ? show(TOTAL + 1) : (step = 99, $('.app').classList.remove('intro'), result()); };
   all('[data-start]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); if (step === 0) show(1); }; });
-  show(0, true);
+  show(0, true); seen('from/' + (source.toLowerCase().replace(/[^a-z0-9.-]+/g, '-').slice(0, 30) || 'direct'));
   var raw = store.get(PEND);
   if (raw) lib(function () { sb().auth.getSession().then(function (res) { var s = res && res.data && res.data.session; if (!s) return; var p = JSON.parse(raw); store.del(PEND); if (Date.now() - (p.at || 0) > 3600e3) return; var m = s.user.user_metadata || {};
-    post(row(s.user.email, m.full_name || m.name, p.extra || {}, 'google ' + (p.source || ''))).then(function (k) { joined(s.user.email, k); }).catch(function () { step = 7; $('.app').classList.remove('intro'); result(); $('#er').textContent = 'Google worked, but saving your place did not. Please try again.'; }); }); });
+    post(row(s.user.email, m.full_name || m.name, p.extra || {}, 'google ' + (p.source || ''))).then(function (k) { joined(s.user.email, k); }).catch(function () { step = 99; $('.app').classList.remove('intro'); result(); $('#er').textContent = 'Google worked, but saving your place did not. Please try again.'; }); }); });
 })();
